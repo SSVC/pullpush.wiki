@@ -1,3 +1,4 @@
 * [[Introduction|PullPush-introduction]]
- * [[Introduction2|PullPush-introduction2]]
-  * [[Introduction2|PullPush-introduction2]]
+ * [[Key aspects of web applications|PullPush-key-aspects-of-web-applications]]
+ * [[Development and deployment principles|PullPush-development-and-deployment-principles]]
+ * [[Tools|PullPush-tools]]
