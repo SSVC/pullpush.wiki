@@ -1,4 +1,4 @@
 [[Home]] *|* [[About|PullPush-overview]] *|*
-[[Project|PullPush-project-and-community]] *|*
+[[Project &amp; community|PullPush-project-and-community]] *|*
 [[Setup Guide|PullPush-setup-guide]] *|*
 [[User Guide|PullPush-user-guide]] *|* Copyright &copy; 2013 Services Sound & Vision Corporation
