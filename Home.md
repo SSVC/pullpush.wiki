@@ -1,6 +1,6 @@
-Welcome to **PullPush** - the open-source, web-scale analytics platform powered by [Hadoop](hadoop) and [Hive](hive).
+Welcome to **PullPush** - a web application development and deployment framework.
 
-This wiki is the main source of documentation for **developers** working with (or contributing to) the PullPush project. If this is your first time hearing about PullPush, we recommend starting with the [PullPush website][website].
+This wiki is the main source of documentation for **developers** working with (or contributing to) the PullPush project.
 
 ## Quick navigation
 
