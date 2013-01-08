@@ -8,15 +8,8 @@ Many modern websites allow website visitors to add data in the form of comments,
 
 
 
-
-
-
-
-
-  They also have content which is regularly updated by website editors.  These websites often use web applications called a Content Management Systems to enable non-technical website editors to update the site data such as pages, articles, etc.
-
-
-
 ### Teamwork needed
 
-Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together on maintaining and updating a common website
+Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together on maintaining and updating a common website.
+
+Modern websites very often use frameworks to separate the presentation of a website (what it look like to the user) from the functionality
