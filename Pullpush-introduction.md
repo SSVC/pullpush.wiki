@@ -6,10 +6,8 @@ All websites can be thought of as web applications.  On very simple websites the
 
 Many modern websites allow website visitors to add data in the form of comments, messages, etc.  They also use content management systems to enable non-technical website editors to be able to add and update content such as pages, articles etc.
 
-
-
 ### Teamwork needed
 
 Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together on maintaining and updating a common website.
 
-Modern websites very often use frameworks to separate the presentation of a website (what it look like to the user) from the functionality
+Modern websites very often use frameworks to separate the presentation of a website (what it look like to the visitor) from the functionality 
