@@ -26,15 +26,10 @@ Pullpush is a model and a set of tools which can be used for web application dev
 
 #### Development
 
-In some senses websites are never really 'finished'.  Usually the website stakeholders will want to keep the site content up-to-date and relevant.  Content management systems can be used to enable non-technical content editors to enhance and update website content.
+Developers may be asked to provide changes to a site's functionality or design.  These could range from relatively minor tweaks to complete overhauls.  Also, security vulnerabilities and bug fixes are regularly released for the tools and frameworks used to build websites.  These need to be applied regularly to help prevent sites from being compromised.
 
-In addition to updating the content other ongoing work will usually need to be carried out by developers.  Security vulnerabilities and bug fixes are regularly released for the tools and frameworks used to build a website.  These need to be applied regularly to help prevent sites from being compromised.
-
-The underlying services stack and server itself will need to be patched and upgraded to be kept up-to-date.  Any changes to the services stack could affect the website and may involve making changes to any websites hosted on these services.
-
-Developers may also be asked to provide changes to a site's functionality or design.  These could range from relatively minor tweaks to complete overhauls.
-
-The Pullpush system enables developers to carry out their work effectively by enabling them to be able to:
+The Pullpush system enables developers to carry out their work effectively by enabling them to:
 
 * Make a copy of the current version of a website for development and testing work.
 * Integrate updates and enhancements to either the live version of the website or to a beta version.
+
