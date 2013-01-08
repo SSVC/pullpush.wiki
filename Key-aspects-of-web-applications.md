@@ -1,14 +1,14 @@
-## Basic web application structure
+### Basic web application structure
 
 The underlying structure of most web application websites are relatively straightforward.  It consists of usually an underlying database and a large number of files (PHP, templates, code, CSS etc).  By making an exact copy of the underlying database and all the files it is possible to create an exact copy of most web applications.
 
-## Server platform
+### Server platform
 
 Obviously, the underlying LAMP platform needs to be considered when setting up development and deployment strategies.  This especially needs to be considered when migrating or deploying a site to a server which has different versions of the underlying services (Apache, MySql etc).
 
 Also, when a site is copied to another server there may be some issues with a website's specific setup such as hard-coded paths etc.  For development and deployment to work well there should be a minimal number of site specific settings.
 
-## Licensing
+### Licensing
 
 Since most LAMP based applications are licensed under open source licenses it is possible to make as many copies of the websites as required without any licensing issues.  This removes a whole area of concern when replicating websites as developers do not need to work within any licensing restrictions.
 
