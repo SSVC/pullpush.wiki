@@ -1,10 +1,10 @@
-= Key aspects of web applications =
+# Key aspects of web applications
 
-== Basic web application structure ==
+## Basic web application structure
 
 The underlying structure of most web application websites are relatively straightforward.  It consists of usually an underlying database and a large number of files (PHP, templates, code, CSS etc).  By making an exact copy of the underlying database and all the files it is possible to create an exact copy of most web applications.
 
-== Server platform ==
+## Server platform
 
 Obviously, the underlying LAMP platform needs to be considered when setting up development and deployment strategies.  This especially needs to be considered when migrating or deploying a site to a server which has different versions of the underlying services (Apache, MySql etc).
 
