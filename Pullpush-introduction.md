@@ -8,5 +8,6 @@ Many modern websites allow website visitors to add data in the form of comments,
 
 ### Teamwork needed
 
-Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together on maintaining and updating a common website.
+Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together to maintain and update the primary live website.
 
+Modern web application frameworks such as Drupal, Symfony, Code Igniter, etc use patterns such as Presentation–abstraction–control (PAC) and Model–view–controller (MVC) to separate the display 
