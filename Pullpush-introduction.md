@@ -34,7 +34,7 @@ The underlying services stack and server itself will need to be patched and upgr
 
 Developers may also be asked to provide changes to a site's functionality or design.  These could range from relatively minor tweaks to complete overhauls.
 
-To enable developers to be able to carry out their work effectively it is important that developers should be able to relatively easily:
+The Pullpush system enables developers to carry out their work effectively by enabling them to be able to:
 
-* Make a copy of the current version of a website to carry out development work and to carry out testing.
-* Upload changes to either the live version of the website or any current beta version.
+* Make a copy of the current version of a website for development and testing work.
+* Integrate updates and enhancements to either the live version of the website or to a beta version.
