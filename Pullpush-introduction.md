@@ -2,4 +2,4 @@ Web applications are now widely used across the internet to provide users with t
 
 All websites can be thought of as web applications.  On very simple websites the users request pages and the website serves up those pages.
 
-Many modern websites allow users to add data in the form form comments, messages etc and have have content which is regularly updated by website editors.  These websites very often use a Content Management System (CMS) to enable non-technical staff to update the site data.
+Many modern websites allow users to add data in the form form comments, messages, etc.  They also have content which is regularly updated by website editors.  These websites very often use a Content Management System (CMS) to enable non-technical website editors to update the site data.
