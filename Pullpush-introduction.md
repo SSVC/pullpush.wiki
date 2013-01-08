@@ -16,4 +16,4 @@ A development structure is needed to enable developers to work efficiently and e
 
 ### Live data
 
-Many websites contain a large amount of data which is supplied by website visitors (comments, messages, etc) or website editors (pages, articles, etc).  On busy sites this data may be being added and updated continuously.
+Many websites contain a large amount of data which is supplied by website visitors or website editors.  For example, a news organisation's website could have reporters located world-wide who are adding articles to its website at any time of day.
