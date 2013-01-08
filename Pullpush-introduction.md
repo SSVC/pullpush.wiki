@@ -1,10 +1,8 @@
 ### Web applications are everywhere
 
-Web applications are now widely used across the internet to provide users with the ability to interact with a website.  They also enable other systems to be able to update and consume data via the use of web technologies such as REST, SOAP, XML etc.
+Web applications are now widely used across the internet to provide users access to data and to enable data to be updated.  They also enable other systems to be able to update and consume data via the use of web technologies such as REST, SOAP, XML etc.
 
-All websites can be thought of as web applications.  On very simple websites the users request pages and the website serves up those pages.
-
-Many modern websites allow website visitors to add data in the form form comments, messages, etc.  They also have content which is regularly updated by website editors.  These websites very often use a Content Management System (CMS) to enable non-technical website editors to update the site data such as pages, articles, etc.
+All websites can be thought of as web applications.  On very simple websites the users request pages and the website serves up those pages.  Many modern websites allow website visitors to add data in the form of comments, messages, etc.  They also have content which is regularly updated by website editors.  These websites very often use web applications called a Content Management Systems to enable non-technical website editors to update the site data such as pages, articles, etc.
 
 
 
