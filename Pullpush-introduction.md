@@ -10,4 +10,7 @@ Many modern websites allow website visitors to add data in the form of comments,
 
 Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together to maintain and update the primary live website.
 
-Modern web application frameworks such as Drupal, Symfony, Code Igniter, etc use patterns such as Presentation–abstraction–control (PAC) and Model–view–controller (MVC) to cleanly separate certain functions of a web application.  However, for large teams these patterns do no provide enough separation on their own to enable developers to work efficiently together.  
+Modern web application frameworks such as Drupal, Symfony, Code Igniter, etc use patterns such as Presentation–abstraction–control (PAC) and Model–view–controller (MVC) to cleanly separate certain functions of a web application.  However, for large teams these patterns do no provide enough separation on their own to enable developers to work efficiently together.
+
+A development structure is needed to enable developers to work efficiently and enable them to be able to collaborate easily and safely.
+
