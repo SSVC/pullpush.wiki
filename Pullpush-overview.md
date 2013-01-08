@@ -1,3 +1,5 @@
+[[TOC]]
+
 * **[[Introduction|introduction]]**
 * **[[Key aspects of web applications|Key-aspects-of-web-applications]]**
 * **[[Development and deployment principles|PullPush-development-and-deployment-principles]]**
