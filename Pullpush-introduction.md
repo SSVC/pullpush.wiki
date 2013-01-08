@@ -23,3 +23,18 @@ Integrating large amounts of existing live data with substantial website changes
 ### Using Pullpush for development and deployment
 
 Pullpush is a model and a set of tools which can be used for web application development and deployment.
+
+#### Development
+
+In some senses websites are never really 'finished'.  Usually the website stakeholders will want to keep the site content up-to-date and relevant.  Content management systems can be used to enable non-technical content editors to enhance and update website content.
+
+In addition to updating the content other ongoing work will usually need to be carried out by developers.  Security vulnerabilities and bug fixes are regularly released for the tools and frameworks used to build a website.  These need to be applied regularly to help prevent sites from being compromised.
+
+The underlying services stack and server itself will need to be patched and upgraded to be kept up-to-date.  Any changes to the services stack could affect the website and may involve making changes to any websites hosted on these services.
+
+Developers may also be asked to provide changes to a site's functionality or design.  These could range from relatively minor tweaks to complete overhauls.
+
+To enable developers to be able to carry out their work effectively it is important that developers should be able to relatively easily:
+
+* Make a copy of the current version of a website to carry out development work and to carry out testing.
+* Upload changes to either the live version of the website or any current beta version.
