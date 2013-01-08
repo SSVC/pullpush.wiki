@@ -14,3 +14,6 @@ Modern web application frameworks such as Drupal, Symfony, Code Igniter, etc use
 
 A development structure is needed to enable developers to work efficiently and enable them to be able to collaborate easily and safely.
 
+### Live data
+
+Many websites contain a large amount of data which is supplied by website visitors or website editors.
