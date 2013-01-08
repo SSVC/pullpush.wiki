@@ -4,15 +4,15 @@ Here we will list several key principles which are important to development and 
  
 In general we can think in terms of there being three main groups of people who access a Drupal website.
 
-'''Site visitors'''
+**Site visitors
 
 These users view websites as a source of information.  They may add to the content of a site by posting comments or adding other simple content such as messages etc.
 
-'''Site editors'''
+**Site editors
 
 These users may not be technical but are responsible for updating website content.  Editors are generally responsible for more advanced content such as adding new articles or updating pages.
 
-'''Site developers and sysadmins'''
+**Site developers and sysadmins
 
 These people are responsible for building, maintaining and enhancing the websites.
 
