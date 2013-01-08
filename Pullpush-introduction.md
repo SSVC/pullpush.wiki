@@ -18,4 +18,4 @@ A development structure is needed to enable developers to work efficiently and e
 
 Many websites contain a large amount of data which is supplied by website visitors or website editors and this data is being continuously updated.  For example, a news organisation could have reporters located world-wide who are adding articles to its website at all times of day and night.
 
-Integrating large amounts of existing live data with substantial changes needs to be managed properly.
+Integrating large amounts of existing live data with substantial website changes needs to be managed properly to avoid data loss and site downtime.
