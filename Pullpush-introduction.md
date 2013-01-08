@@ -22,7 +22,7 @@ Integrating large amounts of existing live data with substantial website changes
 
 ### Using Pullpush for development and deployment
 
-Pullpush is a model and a set of tools which can be used for web application development and deployment.
+Pullpush is a system which can be used for web application development and deployment.
 
 #### Development
 
