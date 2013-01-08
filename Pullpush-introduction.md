@@ -31,5 +31,12 @@ Developers may be asked to provide changes to a site's functionality or design. 
 The Pullpush system enables developers to carry out their work effectively by enabling them to:
 
 * Make a copy of the current version of a website for development and testing work.
-* Integrate updates and enhancements to either the live version of the website or to a beta version.
+* Merge updates and enhancements to a beta version of the website for further testing.
 
+#### Deployment
+
+In this approach the existing live site is left untouched.  A beta copy of the site is worked on and developed, tested etc.  Procedures are then implemented which extract the live content data from the live site and then import this data into the beta site.  Once the data export/import has been completed DNS changes made to start using the beta site as the new live site.
+
+This approach has the advantage that large changes to the design and functionality can be implemented and tested on the beta site.  Also, if there is some unforeseen problem with switching the beta site to live then the DNS can be switched back to the existing live site.
+
+It is also possible to use this approach to move the website from one server to another server.
