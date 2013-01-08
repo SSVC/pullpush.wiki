@@ -39,5 +39,5 @@ The approach used by Pullpush is to leave the existing live site untouched durin
 
 A beta copy of the site will have been worked on during the development phase.  Pullpush implements procedures which extract the live content data from the live site and then imports this data into the beta site.  Once the data export/import has been completed changes are made to start using this merged site as the new live site.
 
-This approach has the advantage that large changes to the design and functionality can be implemented and tested on the beta site.  This beta site can then be tested with the full amount of live data imported.  If there is some unforeseen problem with the new merged version of the website then the existing live website can be reactivated.
+This approach has the advantage that large changes to the design and functionality can be implemented and tested on the beta site.  This beta site can be tested with the full amount of live data imported.  Another advantage is that if there is some unforeseen problem with the new merged version of the website then the existing live website can be reactivated.
 
