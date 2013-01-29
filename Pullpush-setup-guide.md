@@ -1,28 +1,27 @@
-x
-# Introduction
+## Introduction
 
-# LAMP set up
+## LAMP set up
 
-## Linux set up
+### Linux set up
 
-### Packages to install
+#### Packages to install
 
-## Apache 
+### Apache 
 
-### Virtual hosts
+#### Virtual hosts
 
-## MySQL
+### MySQL
+
+#### Phpmyadmin
+
+### PHP set up
+
+## Installation of development tools
+
+### Drush
 
 ### Phpmyadmin
 
-## PHP set up
+### Xdebug
 
-# Installation of development tools
-
-## Drush
-
-## Phpmyadmin
-
-## Xdebug
-
-## Open Atrium
+### Open Atrium
