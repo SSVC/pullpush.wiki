@@ -1,4 +1,4 @@
-# Introduction
+* **[[Introduction|introduction]]**
 
 # LAMP set up
 
