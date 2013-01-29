@@ -1,5 +1,3 @@
-# asdasd
-
 # Introduction
 
 # LAMP set up
