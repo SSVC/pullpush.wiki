@@ -1,5 +1,3 @@
-[[Pullpush - Web application development and deployment on the LAMP platform]]
-
 = Introduction =
 
 == Web applications ==
