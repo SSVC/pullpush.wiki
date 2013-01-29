@@ -9,4 +9,10 @@ This is a
 code block
 ```
 
+```ruby
+require 'redcarpet'
+markdown = Redcarpet.new("Hello World!")
+puts markdown.to_html
+```
+
 http://www.google.com
