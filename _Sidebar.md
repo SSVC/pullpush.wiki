@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](SnowPlow setup guide)
+[**HOME**](Home) > [**PUSHPULL SETUP GUIDE**](SnowPlow setup guide)
 
 **1. Trackers**  
 [Tracker setup: choosing a tracker](choosing-a-tracker)  
