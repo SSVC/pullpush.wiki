@@ -1,5 +1,3 @@
-# Title
-
 ## Introduction
 
 ## LAMP set up
