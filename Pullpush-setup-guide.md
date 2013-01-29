@@ -1,6 +1,6 @@
-* **[[Introduction|introduction]]**
+# Introduction
 
-# LAMP set up
+* **[[LAMP set up|lamp-set-up]]**
 
 ## Linux set up
 
