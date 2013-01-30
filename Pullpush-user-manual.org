@@ -1,4 +1,4 @@
-#+OPTIONS: TeX:t LaTeX:nil skip:f d:nil todo:t pri:nil tags:not-in-toc
+#+OPTIONS: skip:f 
 
 not a title but github wiki will use it as title
 
