@@ -1,6 +1,10 @@
-* cdc c
-* caca
+* First title
 
-     The Org homepage[fn:1] now looks a lot better than it used to.
-     ...
-     [fn:1] The link is: http://orgmode.org
+** Sub title a
+** Sub title b
+
+* Second title
+
+** one
+** two
+** three
