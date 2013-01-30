@@ -4,6 +4,8 @@
 
 ### Linux set up
 
+Things that are specific to the Linux set up needed.
+
 #### Packages to install
 
 ### Apache 
