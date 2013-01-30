@@ -1,7 +1,3 @@
-#+OPTIONS: toc:true
-
-
-
 * Ignore
 * First title
 [TABLE-OF-CONTENTS]
