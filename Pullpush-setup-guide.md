@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 ## LAMP set up
 
