@@ -1,11 +1,11 @@
-* Ignore
-* First title
+# Ignore
+# First title
 [TABLE-OF-CONTENTS]
-** Sub title a
-** Sub title b
+## Sub title a
+## Sub title b
 
-* Second title
+# Second title
 
-** one
-** two
-** three
+## one
+## two
+## three
