@@ -1,4 +1,7 @@
-#+OPTIONS: toc:2
+#+OPTIONS: toc:t        (no TOC at all)
+#+OPTIONS: toc:2          (only to two levels in TOC)
+
+
 
 * Ignore
 * First title
