@@ -1,3 +1,5 @@
+#+OPTIONS: TeX:t LaTeX:nil skip:t d:nil todo:t pri:nil tags:not-in-toc
+
 not a title but github wiki will use it as title
 
 text text text
