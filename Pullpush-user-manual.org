@@ -1,4 +1,4 @@
-#+OPTIONS: toc:t
+#+OPTIONS: toc:true
 #+OPTIONS: toc:2
 
 
