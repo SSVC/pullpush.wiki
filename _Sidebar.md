@@ -1,5 +1,3 @@
-'[[_TOC_]]
-
 [**HOME**](Home) > [**PUSHPULL SETUP GUIDE**](SnowPlow setup guide)
 
 **1. Trackers**  
