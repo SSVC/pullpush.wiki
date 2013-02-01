@@ -1,18 +1,14 @@
-[TABLE-OF-CONTENTS]
-[[_TOC_]]
+Precious::App.set(:wiki_options, {:universal_toc => true})
+
 * test 
-[[_TOC_]]
 test  
 
 sdfsfdsdfsd
 
 ** sdfsf sdfsdf sdfsdf
 
-[TABLE-OF-CONTENTS]
 * testsdssd
 assasa
-
-
 
 
 **  testomg
