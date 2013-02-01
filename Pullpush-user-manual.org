@@ -1,4 +1,5 @@
 * test first
+'[[_TOC_]]
 test  
 
 sdfsfdsdfsd
