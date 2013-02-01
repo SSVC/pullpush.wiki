@@ -1,5 +1,6 @@
-= test first
+= test first =
 test  
-= auto-gen TOC:
+= auto-gen =
+== auto-gen ==
 sdfsfdsdfsd
 
