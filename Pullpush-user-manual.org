@@ -1,5 +1,5 @@
 [TABLE-OF-CONTENTS]
-
+[[_TOC_]]
 * test 
 
 test  
