@@ -1,7 +1,8 @@
 * test first
 '[[_TOC_]]
 test  
-
+* auto-gen TOC:
+{:toc}
 sdfsfdsdfsd
 
 ** sdfsf sdfsdf sdfsdf
