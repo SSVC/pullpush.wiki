@@ -1,0 +1,195 @@
+== Introduction ==
+
+### Web applications are everywhere
+
+Web applications are now widely used across the internet to provide users access to data and to enable data to be updated.  They also enable other systems to be able to update and consume data via the use of web technologies such as REST, SOAP, XML etc.
+
+All websites can be thought of as web applications.  On very simple websites the users request pages and the website then serves up those pages to the user's web browser.
+
+Many modern websites allow website visitors to add data in the form of comments, messages, etc.  They also use content management systems to enable non-technical website editors to be able to add and update content such as pages, articles etc.  Most of the time these content management systems are web based and in many cases are closely integrated with the framework of the website.
+
+### Teamwork needed
+
+Many large websites and web applications need to be maintained by teams of developers and designers.  This means that there needs to be a structure for how the members of the team work together to maintain and update the primary live website.
+
+Modern web application frameworks such as Drupal, Symfony, Codeigniter, etc use patterns such as Presentation–abstraction–control (PAC) and Model–view–controller (MVC) to cleanly separate certain functions of a web application.  However, for large teams these patterns do no provide enough separation on their own to enable developers to work efficiently together.
+
+A development structure is needed to enable developers to work efficiently and enable them to be able to collaborate easily and safely.
+
+### Live data
+
+Many websites contain a large amount of data which is supplied by website visitors or website editors and this data is being continuously updated.  For example, a news organisation could have reporters located worldwide who are adding articles to its website at all times of day and night.
+
+Integrating large amounts of existing live data with substantial website changes needs to be managed properly to avoid data loss and site downtime.
+
+### Using Pullpush for development and deployment
+
+Pullpush is a system which can be used for web application development and deployment.
+
+#### Development
+
+Developers may be asked to provide changes to a site's functionality or design.  These could range from relatively minor tweaks to complete overhauls.  Also, security vulnerabilities and bug fixes are regularly released for the tools and frameworks used to build websites.  These need to be applied regularly to help prevent sites from being compromised.
+
+The Pullpush system enables developers to carry out their work effectively by enabling them to:
+
+* Make a copy of the current version of a website for development and testing work.
+* Merge updates and enhancements to a beta version of the website for further testing.
+
+#### Deployment
+
+The approach used by Pullpush is to leave the existing live site untouched during the deployment process.
+
+A beta copy of the site will have been worked on during the development phase.  Pullpush implements procedures which extract the live content data from the live site and then imports this data into a copy of the beta site.  Once the data export/import has been completed web server changes are made to start using this merged site as the new live site.
+
+This approach has the advantage that large changes to the design and functionality can be implemented and tested on the beta site.  This beta site can be tested with the full amount of live data imported.  Another advantage is that if there is some unforeseen problem with the new merged version of the website then the existing live website can be reactivated.
+
+== Key aspects of web applications ==
+
+### Basic web application structure
+
+The underlying structure of most web application websites are relatively straightforward.  It consists of usually an underlying database and a large number of files (PHP, templates, code, CSS etc).  By making an exact copy of the underlying database and all the files it is possible to create an exact copy of most web applications.
+
+### Server platform
+
+Obviously, the underlying LAMP platform needs to be considered when setting up development and deployment strategies.  This especially needs to be considered when migrating or deploying a site to a server which has different versions of the underlying services (Apache, MySql etc).
+
+Also, when a site is copied to another server there may be some issues with a website's specific setup such as hard-coded paths etc.  For development and deployment to work well there should be a minimal number of site specific settings.
+
+### Licensing
+
+Since most LAMP based applications are licensed under open source licenses it is possible to make as many copies of the websites as required without any licensing issues.  This removes a whole area of concern when replicating websites as developers do not need to work within any licensing restrictions.
+
+### Databases
+
+The databases behind web applications can be dumped to files and then reloaded to be used again behind the same website or behind another website.  With most web applications the ability to copy and move databases is relatively easy and no changes are normally needed to the database itself.
+
+### Data files
+
+Very often sites store data files as part of the site content.  It is important that these data files are taken into consideration when moving content data between sites.
+
+### Site settings
+
+Very often web applications have site specific settings stored in a file.  This can sometimes just be the database connection settings but can also be other site specific settings.  When carrying out development and deployment it is important that these files are handled carefully.
+
+
+== Development and deployment principles ==
+
+
+Here we will list several key principles which are important to development and deployment strategies.
+
+### User groups
+ 
+In general we can think in terms of there being three main groups of people who access a Drupal website.
+
+**Site visitors**
+
+These users view websites as a source of information.  They may add to the content of a site by posting comments or adding other simple content such as messages etc.
+
+**Site editors**
+
+These users may not be technical but are responsible for updating website content.  Editors are generally responsible for more advanced content such as adding new articles or updating pages.
+
+**Site developers and sysadmins**
+
+These people are responsible for building, maintaining and enhancing the websites.
+
+### Site continuity
+
+Websites are normally expected to be available at all times so any website downtime needs to be kept to an absolute minimum.  This may be less stringent for access by site editors to update content.
+
+Fallback plans should be in place in case there are problems with deployment to be able to get back to a known good working website.
+
+### Beta sites
+
+Once a website is live any further major development should be carried out on development/beta versions.  It may be possible to carry out small incremental changes directly on a live website - but any significant upgrades and updates need to be developed and tested on beta versions first.
+
+### Development copies
+
+It should be quick and easy for developers to be able to make copies of the website to work on.  This would normally be copies from the current live site or a beta version.  It makes it much easier for developers to try out different options if they know it is possible to run a script and quickly get back to a fresh development copy.
+
+Also, it should be possible for developers to be able to easily create extra copies which can be used as branch copies.  These are useful if developers are working on different aspects of development at the same time and do not want the various changes to conflict with each other.
+
+### Deployment of developer changes
+
+It should be quick and easy for developers to be able to deploy changes they have made.
+
+Ideally developers should deploy one site update at a time.  If it is easy to push up a set of changes then the developers would be able to deploy regularly.  This would help to keep the updates to the site atomic.
+
+### Documentation of updates
+
+All changes and development of a website should be properly documented.  The development and deployment strategy should make it easier for developers to document their changes.
+
+If the changes are regular and atomic then it should be possible to maintain documentation which relates to these changes.  Revision numbers can be used to relate the documentation to the code changes.
+
+Documentation is especially important when the changes are mainly implemented using the admin interface and involves minimal code changes.
+
+Documentation could also be linked to the logs used by any code versioning tools used.
+
+### Avoiding change conflicts
+
+Strategies will have to work in a way to avoid code conflicts between changes made by different developers.  Even though developers may be working on very different aspects of a website it is still possible for the changes to conflict and to cause serious problems.
+
+Proper testing should be used to test changes as much as possible.
+
+### Deploying a new website version
+
+It should be realtively easy and quick to upgrade a website to a new version.  If it is to be updated to a new beta version then the process should be properly tested and scripted as far as possible.
+
+This helps to make it possible to deploy to newer versions regularly - and regular deployment should lead to less issues and problems.
+
+### Incremental changes
+
+The strategies used should encourage changes to be atomic and frequent.  If is is easy for a developer pull down a copy of the beta site and to then push changes up to beta then they are more likely to make smaller changes more often.  This would make documentation easier as the beta site change log would show each new feature/bugfix etc as a new revision.
+
+Also, if it easy to update the live site regularly then tere is less likely to be changes which cause problems.  Also, features/enhancements requested would be more quickly incorporated to the live version of the site.
+
+== Tools ==
+
+To implement the development and deployment strategies various tools are used.
+
+### phpmyadmin
+
+Using the default settings on phpmyadmin it is easy to export a whole database to a single dump file and to load these database dump files.  It is also easy to delete all of the tables in a database.
+
+This makes it easy to revert a database to a previous state which can be useful during development or testing.  An initial database dump can be made and then the database can be reverted to this orginal state by deleting all of the tables and then importing the database dump file.  If the website files are also reverted to their initial state then the whole website will be back to its original state.
+
+### mysql command line client
+
+Using the mysqldump command and the mysql command line client it is possible to dump out an entire database to a file and to reload these database dump files.
+
+Although it is not easy to delete all tables in a database it is relatively easy to run commands to drop an entire database and then to recreate it again as a new (empty) database.
+
+Importantly, using these command line tools means that it is possible to script the commands required.  In fact, the more advanced strategies need to use command line tools as the procedures used will be scripted.
+
+### Drush
+
+Drush is a command line tool developed specifically for Drupal which can be used to carry out various tasks on Drupal websites.
+
+There are a large number of tasks which can be carried out by Drush on the command line.  The tasks which are useful for development and deployment include being able to sychronise databases and files between websites and being able to clear out caches.  Drush can also be used to install/enable/disable modules and to switch websites in and out of maintenance mode.
+
+### Subversion
+
+The code versioning tool subversion can be used to hold a central code repository.  This can be used to synchronise the files on Drupal websites.  
+
+Using Subversion it is possible to synchronise certain sections of the files in a Drupal site so that data files can be synchronised differently from code/module files.
+
+Subversion can also provide a basis for versioning and the revision numbers can be used as the basis for documenting development of websites.
+
+### Git
+
+The code versioning tool git can also be used to version and synchronise files.
+
+Git can also be used as a lightweight versioning system.  This means that a simple Drupal site being developed by a single developer can have its files easily added to a local git repository.  This avoids needing to set up a code repository server but still provides the developer with a full code versioning system.
+
+### Diff
+
+The command line tool diff can be used to see the differences between files or directories.  There are also various GUI implementations of diff available including Meld, Beyond Compare, DiffMerge etc.
+
+These tools enable files to be compared.  This includes the ability to compare database dump files to see exact differences between databases.
+
+### Data Export Import module
+
+This module enables the core Drupal data to be exported to files and for these files to be imported into Drupal sites.  The data exported includes Users, Taxonomy Terms and Nodes.  Normally, this module is used in development and deployment strategies to extract data from a live site and to then import this data into updated version of the site.
+
+It can also be used to dump out a known good set of data before development or testing is carried out.  This data can then be re-imported to revert the data back to its original state.
+
