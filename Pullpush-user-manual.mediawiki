@@ -1,7 +1,27 @@
+[[Pullpush - Web application development and deployment on the LAMP platform]]
 
-== test first ==
-test  
-== auto-gen ==
-=== auto-gen 2 ===
-sdfsfdsdfsd
+= Basic single developer strategy =
 
+== Overview ==
+
+This is a very basic strategy which can be used in a very simple web application site install.  Effectively there is just a single site set up and changes are carried out directly on the site after it has gone live.
+
+[[File:simple_site_strategy.png]]
+
+The files for the website are placed into a local git repository or a simple Subversion repository.  The database is backed up by dumping out database dump files.  Using the repository and the database dump files it is possible to quickly create restore points which can be reverted to if required.  The database dump files should be named in a similar way to the code revision to make it easier to associate dump files with the correct code revision.
+
+Obviously, it's not ideal for a developer to be working directly on a live copy of a website but at least with restore points it is possible to revert back to a known good version of the site.  This strategy is really only suitable for simple sites which are having simple changes carried out.
+
+== Preparation ==
+
+The code in the website should be added to a code repository.  This could be either a local git repository or a remote Subversion repository.
+
+Either phpmyadmin or a script using the mysqldump command should be made available so that database dumps can be made easily.
+
+== Workflow ==
+
+The developer workflow is:
+
+* Check current code into the code repository.
+* Make a database dump to file and mark this file with the current code revision number.
+* Carry out changes directly to the live site.
