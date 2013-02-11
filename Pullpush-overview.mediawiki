@@ -16,7 +16,7 @@ Modern web application frameworks such as Drupal, Symfony, Codeigniter, etc use 
 
 A development structure is needed to enable developers to work efficiently and enable them to be able to collaborate easily and safely.
 
-=== Live data ===
+=== Add live data to the mix ===
 
 Many websites contain a large amount of data which is supplied by website visitors or website editors and this data is being continuously updated.  For example, a news organisation could have reporters located worldwide who are adding articles to its website at all times of day and night.
 
@@ -26,7 +26,7 @@ Integrating large amounts of existing live data with substantial website changes
 
 Pullpush is a system which can be used for web application development and deployment.
 
-==== Developmenty ====
+==== Development ====
 
 Developers may be asked to provide changes to a site's functionality or design.  These could range from relatively minor tweaks to complete overhauls.  Also, security vulnerabilities and bug fixes are regularly released for the tools and frameworks used to build websites.  These need to be applied regularly to help prevent sites from being compromised.
 
@@ -39,47 +39,49 @@ The Pullpush system enables developers to carry out their work effectively by en
 
 The approach used by Pullpush is to leave the existing live site untouched during the deployment process.
 
-A beta copy of the site will have been worked on during the development phase.  Pullpush implements procedures which extract the live content data from the live site and then imports this data into a copy of the beta site.  Once the data export/import has been completed web server changes are made to start using this merged site as the new live site.
+A beta copy of the site will have been worked on during the development phase.  Pullpush implements procedures which extract the live content data from the live site and then imports this data into a copy of the beta site.  Once the data export/import has been completed the web server configuration is changed to make is use this merged site as the new live site.
 
 This approach has the advantage that large changes to the design and functionality can be implemented and tested on the beta site.  This beta site can be tested with the full amount of live data imported.  Another advantage is that if there is some unforeseen problem with the new merged version of the website then the existing live website can be reactivated.
 
 == Key aspects of web applications ==
 
-=== Basic web application structure ===
+There are various key aspects of websites and web applications which need to be considered when planning and implementing development and deployment strategies.
 
-The underlying structure of most web application websites are relatively straightforward.  It consists of usually an underlying database and a large number of files (PHP, templates, code, CSS etc).  By making an exact copy of the underlying database and all the files it is possible to create an exact copy of most web applications.
+=== General web application structure ===
 
-=== Server platform ===
+The underlying structure of most web applications/websites is relatively straightforward.  It usually consists of an underlying database and a collection of files (PHP files, templates, javascript files, CSS files etc).  By making an exact copy of the underlying database and all the files it is relatively easy to create an exact copy of most websites and web applications.
 
-Obviously, the underlying LAMP platform needs to be considered when setting up development and deployment strategies.  This especially needs to be considered when migrating or deploying a site to a server which has different versions of the underlying services (Apache, MySql etc).
+=== Server platform underneath the website ===
+
+The underlying LAMP platform needs to be considered when setting up development and deployment strategies.  This especially needs to be considered when migrating or deploying a site to a server which has different versions of the underlying services (Apache, MySql etc).
 
 Also, when a site is copied to another server there may be some issues with a website's specific setup such as hard-coded paths etc.  For development and deployment to work well there should be a minimal number of site specific settings.
 
-=== Licensing ===
+=== Licensing - help or hindrance ===
 
 Since most LAMP based applications are licensed under open source licenses it is possible to make as many copies of the websites as required without any licensing issues.  This removes a whole area of concern when replicating websites as developers do not need to work within any licensing restrictions.
 
-=== Databases ===
+=== Databases - can they be moved around? ===
 
 The databases behind web applications can be dumped to files and then reloaded to be used again behind the same website or behind another website.  With most web applications the ability to copy and move databases is relatively easy and no changes are normally needed to the database itself.
 
-=== Data files ===
+=== Data files - the data which is not in the database ===
 
-Very often sites store data files as part of the site content.  It is important that these data files are taken into consideration when moving content data between sites.
+Very often sites store data files as part of the site content.  These are usually image files which are used in the site content pages or can be files which are made available for download such as PDF files.
 
-=== Site settings ===
+It is important that these data files are taken into consideration when moving content data between sites.
 
-Very often web applications have site specific settings stored in a file.  This can sometimes just be the database connection settings but can also be other site specific settings.  When carrying out development and deployment it is important that these files are handled carefully.
+=== Site settings - a special file ===
 
+Very often web applications have site specific settings stored in a file.  This can sometimes just be the database connection settings but can also be other site specific settings.  When carrying out development and deployment it is important that these settings files are handled carefully.
 
 == Development and deployment principles ==
 
-
 Here we will list several key principles which are important to development and deployment strategies.
 
-=== User groups ===
+=== User groups - the types of people access the website ===
 
-In general we can think in terms of there being three main groups of people who access a Drupal website.
+In general we can think in terms of there being three main groups of people who access websites and web applications.
 
 **Site visitors**
 
@@ -93,33 +95,37 @@ These users may not be technical but are responsible for updating website conten
 
 These people are responsible for building, maintaining and enhancing the websites.
 
-=== Site continuity ===
+=== Site continuity - the website should always be there ===
 
 Websites are normally expected to be available at all times so any website downtime needs to be kept to an absolute minimum.  This may be less stringent for access by site editors to update content.
 
 Fallback plans should be in place in case there are problems with deployment to be able to get back to a known good working website.
 
-=== Beta sites ===
+=== Development copies - carry out development here ===
 
-Once a website is live any further major development should be carried out on development/beta versions.  It may be possible to carry out small incremental changes directly on a live website - but any significant upgrades and updates need to be developed and tested on beta versions first.
+It should be quick and easy for developers to be able to make copies of the website to carry out development work on.  This would normally be copied from the current beta version by running a script.  This makes it much easier for developers to try out different options as they know it is easy to re-run the script and get fresh development copy from the beta.
 
-=== Development copies ===
+=== Beta sites - the master copy ===
 
-It should be quick and easy for developers to be able to make copies of the website to work on.  This would normally be copies from the current live site or a beta version.  It makes it much easier for developers to try out different options if they know it is possible to run a script and quickly get back to a fresh development copy.
+Once a website is live any major development should be carried out on development copies.  It may be possible to carry out small incremental changes directly on a live website - but any significant upgrades and updates need to be developed and tested on separate development copies first.
 
-Also, it should be possible for developers to be able to easily create extra copies which can be used as branch copies.  These are useful if developers are working on different aspects of development at the same time and do not want the various changes to conflict with each other.
+Once a developer is satisfied with the changes which have been made then these changes should be pushed up to a beta version.  This beta version should be treated as the 'Gold standard' and only fully developed and tested changes should be pushed up to the beta version.
 
-=== Deployment of developer changes ===
+The beta version is used as the master copy when new developers join the team.  To eneble the new developers to start working they will be provided with a development copy which is a copy of the current beta version.
 
-It should be quick and easy for developers to be able to deploy changes they have made.
+=== Deployment to live - it should be made easy ===
 
-Ideally developers should deploy one site update at a time.  If it is easy to push up a set of changes then the developers would be able to deploy regularly.  This would help to keep the updates to the site atomic.
+So the beta site has been developed extensively and now has features and functions which need to be deployed to the live site.
 
-=== Documentation of updates ===
+It should be easy and for developers and systems adminitrators to be able to create a site which contains both the latest developments which have been pushed into the beta site and the current data from the live site.  These processes should be scripted so they are easy to run and they should be tried and tested.
 
-All changes and development of a website should be properly documented.  The development and deployment strategy should make it easier for developers to document their changes.
+If the update/upgrade process is made relatively easy then updates and upgrades will probably be carried out more frequently which is better for site stability than infrequent and huge changes.
 
-If the changes are regular and atomic then it should be possible to maintain documentation which relates to these changes.  Revision numbers can be used to relate the documentation to the code changes.
+=== Documentation of updates - introducing the change log ===
+
+All changes and development of a website should be properly documented.  The development and deployment strategy should make it easy for developers to document their changes.
+
+If the development changes are regular and atomic then it should be possible to maintain a comprehensive change log.  Revision numbers should be used to relate the documentation to the code changes.
 
 Documentation is especially important when the changes are mainly implemented using the admin interface and involves minimal code changes.
 
