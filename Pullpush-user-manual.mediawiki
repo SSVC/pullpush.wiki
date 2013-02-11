@@ -1,7 +1,7 @@
-= User manual =
-
 == Heading 1 ==
 
 Stuff...
 
 == Heading 2 ==
+
+More stuff...
