@@ -1,16 +1,16 @@
-# Introduction
+= Introduction =
 
 asdfasdxxxyyy
 
-## LAMP set up
+== LAMP set up ==
 
 asdfsd
 
-### Linux set up
+=== Linux set up ===
 
 Things that are specific to the Linux set up needed.
 
-#### Packages to install
+==== Packages to install ====
 
 asdfsd
 
