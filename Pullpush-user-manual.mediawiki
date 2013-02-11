@@ -1,7 +1,3 @@
-= Introduction to user manual =
-
-asdfasdxxxyyy
-
 == LAMP set up ==
 
 asdfsd
