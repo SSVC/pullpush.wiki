@@ -1,17 +1,7 @@
-=<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#sec-1">1 test</a>
-<ul>
-<li><a href="#sec-1-1">1.1 sdfsf sdfsdf sd</a></li>
-</ul>
-</li>
-<li><a href="#sec-2">2 testsdssd</a>
-<ul>
-<li><a href="#sec-2-1">2.1 testomg</a></li>
-</ul>
-</li>
-</ul>
-</div>
-</div>=
+<dl>
+  <dt>Definition list</dt>
+  <dd>Is something people use sometimes.</dd>
+
+  <dt>Markdown in HTML</dt>
+  <dd>Does *not* work **very** well. Use HTML <em>tags</em>.</dd>
+</dl>
