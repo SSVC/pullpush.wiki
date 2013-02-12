@@ -1,24 +1,23 @@
-Table of Contents
-=================
+## Table of etc
 1 test
-    1.1 sdfsf sdfsdf sd
+    1 sdfsf sdfsdf sd
 2 testsdssd
-    1.1 testomg
+    1 testomg
 
-* test 
+** test 
   
 test  
 
 sdfsfdsdfsd
 
-** sdfsf sdfsdf sd
+*** sdfsf sdfsdf sd
 
 asdasd
 
-* testsdssd
+** testsdssd
 
 assasa
 
-**  testomg
+***  testomg
 
 lcks djkiub hkvbdksvjbskdjvb skjdbv ksdjb vksdjbv
