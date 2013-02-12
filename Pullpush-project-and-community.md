@@ -1,4 +1,4 @@
-[_TOC_]
+[[_TOC_]]
 
 ## This is the project and community page
 
