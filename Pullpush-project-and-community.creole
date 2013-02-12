@@ -1,4 +1,0 @@
-
-== Large heading
-=== Medium heading
-==== Small heading
