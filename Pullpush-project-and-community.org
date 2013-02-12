@@ -4,7 +4,7 @@ test
 
 sdfsfdsdfsd
 
-*** sdfsf sdfsdf sd
+*** sdfsf <strong>sdfsdf sd</strong>
 
 ** testsdssd
 assasa
