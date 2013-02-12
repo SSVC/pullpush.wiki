@@ -3,7 +3,7 @@ Table of Contents
 1 test
     1.1 sdfsf sdfsdf sd
 2 testsdssd
-    2.1 testomg
+    1.1 testomg
 
 * test 
   
