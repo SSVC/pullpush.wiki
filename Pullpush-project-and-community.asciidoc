@@ -1,0 +1,50 @@
+AsciiDoc Home Page
+==================
+// Web page meta data.
+:keywords:    AsciiDoc, DocBook, EPUB, PDF, ebooks, slideshow, slidy, man page
+:description: AsciiDoc is a text document format for writing notes,  +
+              documentation, articles, books, ebooks, slideshows,    +
+              web pages, man pages and blogs.  AsciiDoc files can be +
+              translated to many formats including HTML, PDF, EPUB,  +
+              man page.
+
+
+.{revdate}: AsciiDoc {revnumber} Released
+************************************************************************
+Read the link:CHANGELOG.html[CHANGELOG] for release highlights and a
+full list of all additions, changes and bug fixes. Changes are
+documented in the updated link:userguide.html[User Guide]. See the
+link:INSTALL.html[Installation page] for downloads and and
+installation instructions.
+
+'Stuart Rackham'
+************************************************************************
+
+Introduction
+------------
+{description}
+
+AsciiDoc is highly configurable: both the AsciiDoc source file syntax
+and the backend output markups (which can be almost any type of
+SGML/XML markup) can be customized and extended by the user.
+
+AsciiDoc is free software and is licenced under the terms of the 'GNU
+General Public License version 2' (GPLv2).
+
+TIP: The pages you are reading were written using AsciiDoc, to view
+the corresponding AsciiDoc source click on the *Page Source* menu item
+in the left hand margin.
+
+
+Overview and Examples
+---------------------
+You write an AsciiDoc document the same way you would write a
+normal text document, there are no markup tags or weird format
+notations. AsciiDoc files are designed to be viewed, edited and
+printed directly or translated to other presentation formats using
+the asciidoc(1) command.
+
+The asciidoc(1) command translates AsciiDoc files to HTML, XHTML and
+DocBook markups.  DocBook can be post-processed to presentation
+formats such as HTML, PDF, EPUB, DVI, LaTeX, roff, and Postscript
+using readily available Open Source tools.
