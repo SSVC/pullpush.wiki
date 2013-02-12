@@ -1,5 +1,0 @@
-= head1 NAME
-
-Some test text.
-
-==podsample - A sample pod document
