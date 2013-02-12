@@ -1,5 +1,3 @@
-h1(#id). An HTML first-level heading
-
 h2. An HTML second-level heading
 
 h3. An HTML third-level heading
