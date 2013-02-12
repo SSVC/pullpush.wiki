@@ -1,12 +1,2 @@
-=head1 NAME
+==head1 NAME
 podsample - A sample pod document
-=head1 SYNOPSIS
-    $here->isa(Piece::Of::Code);
-    print <<"END";
-    This indented block will not be scanned for formatting
-    codes or directives, and spacing will be preserved.
-    END
-=head1 DESCRIPTION
-Here's some normal text.  It includes text that is
-B<bolded>, I<italicized>, U<underlined>, and
-C<$code>-formatted.
