@@ -1,25 +1,3 @@
-AsciiDoc Home Page
-==================
-// Web page meta data.
-:keywords:    AsciiDoc, DocBook, EPUB, PDF, ebooks, slideshow, slidy, man page
-:description: AsciiDoc is a text document format for writing notes,  +
-              documentation, articles, books, ebooks, slideshows,    +
-              web pages, man pages and blogs.  AsciiDoc files can be +
-              translated to many formats including HTML, PDF, EPUB,  +
-              man page.
-
-
-.{revdate}: AsciiDoc {revnumber} Released
-************************************************************************
-Read the link:CHANGELOG.html[CHANGELOG] for release highlights and a
-full list of all additions, changes and bug fixes. Changes are
-documented in the updated link:userguide.html[User Guide]. See the
-link:INSTALL.html[Installation page] for downloads and and
-installation instructions.
-
-'Stuart Rackham'
-************************************************************************
-
 Introduction
 ------------
 {description}
