@@ -1,3 +1,4 @@
+#+OPTIONS: toc:2
 [TABLE-OF-CONTENTS]
 
 ** This is the project and community page
