@@ -4,11 +4,11 @@ asdasd
 
 * testsdssd
 
-#. qwe
-#. wefwef
-#. wefwe f ewf
-#. efe fwe
-#. fewfw f
+- qwe
+- wefwef
+- wefwe f ewf
+- efe fwe
+- fewfw f
 
 assasa
 
