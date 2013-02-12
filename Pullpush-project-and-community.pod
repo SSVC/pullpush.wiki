@@ -1,2 +1,0 @@
-==head1 NAME
-podsample - A sample pod document
