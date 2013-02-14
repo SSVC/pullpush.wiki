@@ -194,7 +194,7 @@ makes it much easier for developers to try out different options as
 they know it is easy to re-run the script and get fresh development
 copy from the beta.
 
-=== Beta sites - the master copy ===
+=== Beta sites - the developer's shared master copy ===
 
 Once a website is live any major development should be carried out on
 development copies. It may be possible to carry out small incremental
