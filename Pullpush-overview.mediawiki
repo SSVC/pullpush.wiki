@@ -91,7 +91,7 @@ These users view websites as a source of information.  They may add to the conte
 
 These users may not be technical but are responsible for updating website content.  Editors are generally responsible for more advanced content such as adding new articles or updating pages.
 
-*Site developers and sysadmins*
+*Site developers and sysadmins
 
 These people are responsible for building, maintaining and enhancing the websites.
 
