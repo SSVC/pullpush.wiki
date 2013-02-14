@@ -1,7 +1,7 @@
 =Pretty Peonies=
 Peonies are a perennial plant that blooms with large showy flowers in early Spring.
 
-Embedded photo [[Image:Peony002_05.jpg]]
+Embedded photo [[Image:images/Peony002_05.jpg]]
 
 Link to photo (for example purposes):
 [[Media:Peony002_05.jpg|White Peonies Photo]]
