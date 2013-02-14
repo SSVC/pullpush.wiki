@@ -1,24 +1,304 @@
-=Pretty Peonies=
-Peonies are a perennial plant that blooms with large showy flowers in early Spring.
+{{pp-move-indef|small=yes}}<noinclude>{{pp-semi|small=yes}}</noinclude>
+<div align="center">
+{{Help pages header}}
+<!--COMMENT MARKUP. Displays:Edit mode only.-->
+{|align="center" style="width:100%; border:2px #a3b1bf solid; background:#f5faff; text-align:left;"
+|colspan="3" align="center" style="background:#cee0f2; text-align:center;" |{{shortcut|WP:CHEAT}}
+<h2 style="margin:.5em; margin-top:.1em; margin-bottom:.1em; border-bottom:0; font-weight:bold;">Wikipedia Cheatsheet</h2> 
+|-<!--WORKS ANYWHERE IN THE TEXT-->
+| colspan=3 style="background:#E6F2FF; border-top:2px #a3b1bf solid" |
+<center>'''Works anywhere in the text''' &nbsp; &nbsp; &nbsp; &nbsp;
+|-<!--COLUMN HEADINGS--> style="background:#E6F2FF; padding:0.3em; font-size: 0.9em; text-align:center;"
+| style="border-bottom:2px #a3b1bf solid" width="30%" | Description
+| style="border-bottom:2px #a3b1bf solid" | You type
+| style="border-bottom:2px #a3b1bf solid" width="30%" | You get
+|-<!--1ST ROW 1ST COLUMN-->
+|Italics{{Anchor|Italic text}}, bold{{Anchor|Bold text}}, and both{{Anchor|bold and italic}}
+|<!--2ND COLUMN-->
+<tt><nowiki>''italics'', '''bold''', and '''''both'''''</nowiki></tt>
+|<!--3RD COLUMN-->
+''italics'', '''bold''', and '''''both'''''
+|-<!--HORIZONTAL LINE-->
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-<!--2ND ROW 1ST COLUMN-->
+|[[Wikipedia:Manual of Style/Linking|Link]]{{Anchor|Internal link}} to another page
+|
+<tt><nowiki>[[copy edit]]</nowiki></tt><br />
+<tt><nowiki>[[copy edit]]ors</nowiki></tt>
+|
+[[copy edit]]<br />
+[[copy edit]]ors
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|
+"[[Wikipedia:Piped link|Pipe]]" a link to change the link's text
+|
+<tt><nowiki>[[Android (operating system)|Android]]</nowiki></tt>
+|
+[[Android (operating system)|Android]]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|
+Link to a section
+|
+<tt><nowiki>[[Frog#Jumping]]</nowiki></tt><br />
+<tt><nowiki>[[Frog#Jumping|the jumping of frogs]]</nowiki></tt>
+|
+[[Frog#Jumping]]<br />
+[[Frog#Jumping|the jumping of frogs]]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[WP:RED|Red link]]
+<div style="padding: 0.7em .5em; font-size:0.9em;">''red links can be good; they show desired pages''</div>
+|
+<tt><nowiki>[[something missing]]</nowiki></tt>
+|
+[[something missing]]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Help:Citations quick reference|References and footnotes]]
+<div style="padding: 0.7em .5em; font-size:0.9em;">''sources in the article will appear where <nowiki>{{reflist}}</nowiki> is put, typically under a level 2 section heading (see below) towards the bottom of the page; text between <nowiki>{{}}</nowiki> is for a [[Help:Template|template]]''</div>
+<div style="padding: 0.7em .5em; font-size:0.9em;"></div>
+|
+<tt><nowiki>Hello,<ref></nowiki></tt>Library of Congress<tt><nowiki></ref> World.<ref>http://www.w3.org/</ref></nowiki></tt>
+<br /><br />
+<tt><nowiki>
+References:
 
-Embedded photo [[images/Peony002_05.jpg]]
+{{reflist}}</nowiki>
 
-Link to photo (for example purposes):
-[[Media:Peony002_05.jpg|White Peonies Photo]]
-[[Image:Peony002_05.jpg|thumb|Thumbnail]] 
+</tt>
+|
+Hello,<ref>Library of Congress</ref> World.<ref>http://www.w3.org/</ref>
 
-A pretty peony from '''Flickr''': [http://farm1.static.flickr.com/193/505045451_341e1107de.jpg?v=0 Pink Peony] 
+References:
 
-===Taking care of peonies:===
-* Herbaceous peonies need at least six hours of full sun a day for good bloom.
-* Water peonies thoroughly and deeply once every 10 to 14 days
-* When you work around the plants in the early spring, be careful of the tender emerging shoots.
+{{reflist}}
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Signature{{Anchor|Signature}}
+<div style="padding: 0.7em .5em; font-size:0.9em;">''sign your contributions when posting to a [[Wikipedia:Tutorial (Talk pages)|talk page]]''</div>
+|
+<tt><nowiki>~~~~</nowiki></tt><br /><br /><span style="font-size:0.9em;">''do not sign in an article, only on talk pages''</span>
+|
+[[Special:Mypage|Username]] ([[Special:Mytalk|talk]]) {{CURRENTTIME}}, {{CURRENTDAY}} {{CURRENTMONTHNAME}} {{CURRENTYEAR}} (UTC)
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Plain website
+|
+<tt><nowiki>http://www.wikipedia.org</nowiki></tt>
+|
+http://www.wikipedia.org
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Link a website
+|
+<tt><nowiki>[http://www.wikipedia.org]</nowiki></tt>
+|
+[http://www.wikipedia.org]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Link and name a website
+|
+<tt><nowiki>[http://www.wikipedia.org Wikipedia]</nowiki></tt>
+|
+[http://www.wikipedia.org Wikipedia]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[WP:STRIKE|Strike]] your [[WP:TALK|talk page]] comment
+<div style="padding: 0.7em .5em; font-size:0.9em;">''to show you changed your mind''</div>
+|
+<tt><nowiki><s>This topic isn't [[WP:N|notable]].</s></nowiki></tt>
+|
+<s>This topic isn't [[WP:N|notable]].</s>
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Hide text somewhere for editors
+<div style="padding: 0.7em .5em; font-size:0.9em;">''[[WP:CON|consensus]] is how things are decided''</div>
+|
+<tt><nowiki><!--This had consensus, discuss at talk page--></nowiki></tt>
+|
+<!--This had consensus, discuss at talk page-->
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Wikipedia:Picture tutorial|Show an image]]{{Anchor|Thumbnail image}}
+|
+<tt><nowiki>[[</nowiki></tt>File:Wiki.png<tt>|thumb|</tt>Caption<tt><nowiki>]]</nowiki></tt>
+|
+[[File:Wiki.png|thumb|Caption]]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Template:Citation needed]]
+<div style="padding: 0.7em .5em; font-size:0.9em;">''one of many [[WP:TC|cleanup templates]]''</div>
+|
+<tt><nowiki>Hello, World.{{cn}}</nowiki></tt>
+|
+Hello, World.{{cn}}
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Add a page to a [[Wikipedia:FAQ/Categories|category]]{{Anchor|Add a page to a category}}
+|<tt><nowiki>[[Category:Category name]]</nowiki></tt><br /><br /><span style="font-size:0.9em;">''place near the bottom of a page''</span>
+|<span style="font-size:0.9em;">''shows''</span> "Category name" <span style="font-size:0.9em;">''in a bar at bottom when the page is previewed or saved''</span>
 
-* In the fall, after frost, cut back the dead stems of herbaceous peonies down to the soil surface.
-** NEVER cut back tree peonies. They are shrubs and will not grow back if cut down.
+|-<!--WORKS ONLY AT THE BEGINNING OF LINES-->
+| colspan="3" style="background:#E6F2FF; border-top:2px #a3b1bf solid" |
+<center>'''Works only at the beginning of lines''' &nbsp; &nbsp;
+|-<!--COLUMN HEADINGS--> style="background:#E6F2FF; padding:0.3em; font-size: 0.9em; text-align:center;"
+| style="border-bottom:2px #a3b1bf solid" width="30%" | Description
+| style="border-bottom:2px #a3b1bf solid" | You type
+| style="border-bottom:2px #a3b1bf solid" width="30%" | You get
+|-
+|[[Wikipedia:Redirect|Redirect to another page]]{{Anchor|Redirect to another page}}
+<div style="padding: 0.7em .5em; font-size:0.9em;">''redirects must be placed at the start of the first line''</div>
+|
+<tt><nowiki>#REDIRECT [[Target page]]</nowiki></tt>
+|
+[[Image:Redirect arrow without text.svg|30px|link=]] [[Target page]]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Wikipedia:Redirect|Redirect to a section of another page]]
+|
+<tt><nowiki>#REDIRECT [[</nowiki></tt>Target page#anchorName<tt><nowiki>]]</nowiki></tt>
+|
+[[Image:Redirect arrow without text.svg|30px|link=]] [[Target page#anchorName]]
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Help:Section|Section headings]]{{Anchor|Section headings}}<br />
+<div style="padding: 0.7em .5em; font-size:0.9em;">''a Table of Contents will automatically be generated when four headings are added to an article''</div>
+|
+<tt><nowiki>==Level 2==</nowiki></tt><br />
+<tt><nowiki>===Level 3===</nowiki></tt><br />
+<tt><nowiki>====Level 4====</nowiki></tt><br />
+<tt><nowiki>=====Level 5=====</nowiki></tt><br />
+<tt><nowiki>======Level 6======</nowiki></tt><br /><br />
+<span style="font-size:0.9em">''do not use''&nbsp; =Level 1=&nbsp; ''as it is for page titles''</span>
+|
 
-''For more about Peonies, see'' http://en.wikipedia.org/wiki/Peony
-----
-[[Main Page|<< Introduction to Wikis]]
+==Level 2==
+===Level 3===
+====Level 4====
+=====Level 5=====
+======Level 6======
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Nonindexed headers <div style="font-size:0.9em;">
+<div style="padding: 0.7em .5em; font-size:0.9em;">''left out of Table of Contents''</div>
+|
+<tt><nowiki>; Header name</nowiki></tt><br />
+<div style="font-size:0.9em;">''has a leading semicolon'' ";" ''in front''</div>
+|
+'''Header name'''<br />
+<div style="padding: 0.7em .5em; font-size:0.9em;">''will not appear in Table of Contents''</div>
 
-~~~~
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Help:List|Bulleted list]]{{Anchor|Bulleted list}}
+|
+<tt>* One</tt><br />
+<tt>* Two</tt><br />
+<tt>** Two point one</tt><br />
+<tt>* Three</tt>
+|
+* One
+* Two
+** Two point one
+* Three
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|[[Help:List|Numbered list]]{{Anchor|Numbered list}}
+|
+<tt># One</tt><br />
+<tt># Two</tt><br />
+<tt>## Two point one</tt><br />
+<tt># Three</tt>
+|
+# One
+# Two
+## Two point one
+# Three
+|-
+|colspan="3" style="border-top:1px solid #cee0f2;"|
+|-
+|Indenting text{{Anchor|Indenting text}}
+<div style="padding: 0.7em .5em; font-size:0.9em;">''this is used when replying on a [[Wikipedia:Tutorial (Talk pages)|talk page]], to make it easier to follow conversations''</div>
+|
+<tt><nowiki>no indent (normal)</nowiki></tt><br />
+<tt><nowiki>:first indent</nowiki></tt><br />
+<tt><nowiki>::second indent</nowiki></tt><br />
+<tt><nowiki>:::third indent</nowiki></tt>
+|
+no indent (normal)<br />
+:first indent
+::second indent
+:::third indent
+|}
+</div>
+<noinclude>
+==See also==
+<!--Please keep this uncluttered. If you wish to add a link, discuss it on the talk page first.-->
+[[File:Welcome2WP English Flap 081810.pdf|thumb|Wiki markup quick reference (PDF download)]]
+* For a full list of editing commands, see [[Help:Wiki markup|Wiki markup]]
+* To experiment with editing, use the [[Wikipedia:Sandbox|sandbox]]
+* For a guide to editing, see [[Wikipedia:How to edit a page|How to edit a page]]
+* For a PDF, printable cheatsheet, see [[m:WMDOC/Cheatsheet]]
+* For a pre-formatted collapsible cheatsheet with the most commonly used templates, see [[Template:Quicktemplates]]
+* For more quick introductions, see [[:Category:Wikipedia quick introductions]]
+
+{{Help navigation}}
+__NOTOC__ __NOEDITSECTION__
+
+[[Category:Wikipedia basic information|{{PAGENAME}}]]
+[[Category:Article Feedback 5 Additional Articles]]
+
+[[ar:مساعدة:أساسيات التحرير]]
+[[as:ৱিকিপিডিয়া:নকলৰ পুৰীয়া]]
+[[bg:Уикипедия:Наръчник/Уикипищов]]
+[[ca:Viquipèdia:Apunts d'ajuda]]
+[[cs:Nápověda:Rychlý přehled]]
+[[cy:Wicipedia:Tudalendwyllo]]
+[[de:Hilfe:Bearbeitungshilfe]]
+[[et:Juhend:Spikker]]
+[[es:Ayuda:Referencia rápida]]
+[[fa:ویکی‌پدیا:آموزش سریع]]
+[[gl:Wikipedia:Referencia rápida]]
+[[ko:위키백과:위키문법 요약]]
+[[hr:Wikipedija:Šalabahter]]
+[[id:Wikipedia:Menyunting sebuah halaman#Markah wiki]]
+[[is:Hjálp:Svindlsíða]]
+[[ka:ვიკიპედია:ცნობარი]]
+[[lo:ຊ່ວຍເຫຼືອ:ເຈ້ຍກ່າຍ]]
+[[mk:Википедија:Помошна табела]]
+[[mr:विकिपीडिया:टाचण]]
+[[ms:Wikipedia:Rujukan pantas]]
+[[nl:Wikipedia:Spiekbriefje]]
+[[ja:Help:早見表]]
+[[ro:Ajutor:Wikizare]]
+[[ru:Википедия:Шпаргалка]]
+[[sl:Wikipedija:Plonkceglc]]
+[[nso:Wikipedia:Cheatsheet]]
+[[th:วิธีใช้:การแก้ไขหน้าพื้นฐาน]]
+[[tr:Vikipedi:Hızlı rehber]]
+[[uk:Вікіпедія:Шпаргалка]]
+[[ur:منصوبہ:مبادیات تدوین]]
+[[vi:Wikipedia:Học wiki nhanh]]
+[[zh-yue:Wikipedia:出貓紙]]
+[[zh:Wikipedia:備忘單]]
+</noinclude>
