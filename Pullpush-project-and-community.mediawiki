@@ -1,7 +1,4 @@
-==Sample wiki markup and rendered page sample==
-
-Here is sample Wiki markup (below that is the rendered version):
-<pre>=Pretty Peonies=
+=Pretty Peonies=
 Peonies are a perennial plant that blooms with large showy flowers in early Spring.
 
 Embedded photo [[Image:Peony002_05.jpg]]
@@ -24,35 +21,4 @@ A pretty peony from '''Flickr''': [http://farm1.static.flickr.com/193/505045451_
 ----
 [[Main Page|<< Introduction to Wikis]]
 
-~~~~</pre>
-
-----
-Here is the rendered page:
-
-==Pretty Peonies==
-
-Peonies are a perennial plant that blooms with large showy flowers in early Spring.
-
-Embedded photo [[Image:Peony002_05.jpg]]
-
-Link to photo (for example purposes):
-[[Media:Peony002_05.jpg|White Peonies Photo]]
-[[Image:Peony002_05.jpg|thumb|Thumbnail]] 
-
-A pretty peony from '''Flickr''': [http://farm1.static.flickr.com/193/505045451_341e1107de.jpg?v=0 Pink Peony]
-
-====Taking care of peonies:====
-* Herbaceous peonies need at least six hours of full sun a day for good bloom.
-* Water peonies thoroughly and deeply once every 10 to 14 days
-* When you work around the plants in the early spring, be careful of the tender emerging shoots.
-* In the fall, after frost, cut back the dead stems of herbaceous peonies down to the soil surface.
-** NEVER cut back tree peonies. They are shrubs and will not grow back if cut down.
-
-''For more about Peonies, see'' http://en.wikipedia.org/wiki/Peony
-----
-[[Main Page|<< Introduction to Wikis]]
-
-[[User:Sroushdy|Sharon]] 16:57, 17 October 2007 (EDT)
-----
-
-[[How_to|<< Go to Quick Tips]]
+~~~~
