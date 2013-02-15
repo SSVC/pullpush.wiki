@@ -14,57 +14,57 @@ Things that are specific to the Linux set up needed.
 
 
 
-=== Apache 
+=== Apache ===
 
 
 
-==== Virtual hosts
+==== Virtual hosts ====
 
 
 
-=== MySQL
+=== MySQL ===
 
 
 
-==== Phpmyadmin
+==== Phpmyadmin ====
 
 
 
-=== PHP set up
+=== PHP set up ===
 
 
 
-== Installation of development tools
+== Installation of development tools ==
 
 
 
-=== Drush
+=== Drush ===
 
 
 
-=== Phpmyadmin
+=== Phpmyadmin ===
 
 
 
-=== Xdebug
+=== Xdebug ===
 
 
 
-=== Open Atrium
+=== Open Atrium ===
 
 
 
-== Installation of Pullpush
+== Installation of Pullpush ==
 
 
 
-=== Setting up of Pullpush users
+=== Setting up of Pullpush users ===
 
 
 
-=== Install Pullpush scripts
+=== Install Pullpush scripts ===
 
 
 
-=== Install configuration files
+=== Install configuration files ===
 
