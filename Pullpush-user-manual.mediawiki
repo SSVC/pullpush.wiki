@@ -1,10 +1,10 @@
-= Introduction to user manual =
+== Introduction to user manual ==
 
-asdfasdxxxyyy
+
 
 == LAMP set up ==
 
-asdfsd
+
 
 === Linux set up ===
 
@@ -12,58 +12,57 @@ Things that are specific to the Linux set up needed.
 
 ==== Packages to install ====
 
-asdfsd
 
-### Apache 
 
-asdsd
+=== Apache 
 
-#### Virtual hosts
 
-asdfsdf sdf sdf
 
-### MySQL
+==== Virtual hosts
 
-asdf sd
 
-#### Phpmyadmin
 
-dfas
+=== MySQL
 
-### PHP set up
 
-dfas
 
-## Installation of development tools
+==== Phpmyadmin
 
-dfas
 
-### Drush
 
-dfas
+=== PHP set up
 
-### Phpmyadmin
 
-dfas
 
-### Xdebug
+== Installation of development tools
 
-dfas
 
-### Open Atrium
 
-dfas
+=== Drush
 
-## Installation of Pullpush
 
-dfs
 
-### Setting up of Pullpush users
+=== Phpmyadmin
 
-s
 
-### Install Pullpush scripts
 
-dfsa
+=== Xdebug
 
-### Install configuration files
+
+
+=== Open Atrium
+
+
+
+== Installation of Pullpush
+
+
+
+=== Setting up of Pullpush users
+
+
+
+=== Install Pullpush scripts
+
+
+=== Install configuration files
