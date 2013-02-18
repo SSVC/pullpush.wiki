@@ -2,6 +2,8 @@
 
 Pullpush is a framework for developing web applications.  It is designed to be used on a development server to enable a team of web developers to work together on websites and web applications.
 
+Although Pullpush has been developed primarily to develop and deploy Drupal sites it can be used for simple PHP/database based sites as well.
+
 === Web applications are everywhere ===
 
 Web applications are now widely used across the internet to provide access to data and to enable data to be updated. They also enable other systems to be able to update and consume data via the use of web technologies such as REST, SOAP, XML etc.
