@@ -90,7 +90,7 @@ Very often web applications have site specific settings stored in a file. This c
 
 Here we will make clear some of the key principles which are important to the Pullpush framework.
 
-=== User groups - the types of people access the website ===
+=== User groups - the types of people who access the website ===
 
 In general we can think in terms of there being three main groups of people who access websites and web applications.
 
