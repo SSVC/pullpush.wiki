@@ -16,7 +16,7 @@ In fact, all websites can be thought of as web applications. On very simple webs
 
 Many large websites and web applications need to be maintained by teams of developers and designers. This means that there needs to be a development/deployment structure in place to enable the team members to be able to work together to maintain and update the primary live websites.
 
-Modern web application frameworks such as Drupal, Symfony, Codeigniter, etc use patterns such as Presentation–abstraction–control (PAC) and Model–view–controller (MVC) to cleanly separate certain functions of a web application. However, for large teams these patterns do no provide enough separation on their own to enable developers to work efficiently together.
+Modern web application frameworks such as Drupal, Symfony, Codeigniter, etc use patterns such as Presentation–abstraction–control (PAC) and Model–view–controller (MVC) to cleanly separate certain functions of a web application. However, for large teams these patterns do not provide enough separation on their own to enable developers to work efficiently together.
 
 A development/deployment structure is needed to enable developers to work efficiently and enable them to be able to collaborate easily and safely.
 
