@@ -1,44 +1,55 @@
-Please note that this is currently being developed.
+Please note that this document is currently being developed.
 
-== Overview ==
+== Overview - where do we install Pullpush? ==
 
-This section describes how to set up a development server
+The Pullpush framework is designed to be deployed on a dedicated development server.  Very often developers will develop sites locally on a laptop or PC and then push changes/updates/etc up to a live server.  The Pullpush framework has been designed to encourage developers to work in a more collaborative way.  By working to a common beta version there is an emphasis on atomic and documented updates which are easily listed in a change log.
 
-== LAMP set up ==
+Another advantage to using a development server is that versions at various stages of development can be shown to project stakeholders within the company.  This encourages regular feedback and testing by the stakeholders which keeps them more closely involved in the development process.
 
+Obviously, projects benefit from having ticket and documentation systems available.  Project managers particularly appreciate ticket systems which enable them to review project feature requests and to be able to prioritise these requests.  As a suggestion there is an open source documenation and ticket system which is built on the Drupal framework available from [[http://drupal.org/project/openatrium|Open Atrium]].  This can be easily installed on to a Pullpush development server which is using the LAMP stack.
 
+== Project types ==
 
-=== Linux set up ===
+Obviously there can be many different types of web application projects.  These will differ on the types of databases used, the settings files, the location of data files, etc.
 
-Things that are specific to the Linux set up needed.
+Pullpush groups projects into project types so that the scripts know how to handle each specific project.
 
-==== Packages to install ====
+Currently Pullpush is designed to work with two project types.  These are:
 
+* drupal6 - Sites built on the Drupal 6 platform.
+* drupal7 - Sites built on the Drupal 7 platform.
 
+It is hoped that a generic PHP/MySQL project can be developed which would be able to work with simple PHP based sites.  This may allow for settings files to be configured on a per project basis.
+
+== Server platform - what can Pullpush run on? ==
+
+Pullpush is based on scripts written in the [[http://en.wikipedia.org/wiki/Bash_(Unix_shell)|bash]] scripting language.  Theoretically this means that Pullpush can be deployed on any platform which supports Bash.  However, Pullpush has been primarily been developed on the [[http://en.wikipedia.org/wiki/LAMP_(software_bundle)|LAMP]] stack.
+
+== LAMP development platform - what we all use ==
+
+Pullpush has been developed to be used primarily on the LAMP stack.
+
+=== Linux ===
+
+Pullpush was originally developed on Suse Linux Enterprise Linus (SLES) but any modern Linux distro should be suitable for Pullpush; Debian, Red Hat, SUSE, etc.  Certainly the intention is that Pullpush will be developed to be platform agnostic.
+
+Certain tools are not available on all platforms.  As an example, SLES does not have the password generating tools gpw or pwgen available.  Pullpush uses an algorithm based on simple bash commands to generate suitable passwords so that it will work on SLES.
 
 === Apache ===
 
+Pullpush is currently developed to use the Apache web server.  In the future Pullpush could be further enhanced to work with other web servers.
 
-
-==== Virtual hosts ====
-
-
+Pullpush is designed to use virtual hosts as the way of hosting the different the different sites used; developer, beta, deploy, livecopy etc.
 
 === MySQL ===
 
+The MySQL database is very popular and is used behind a large number of web applications.
 
+Pullpush currently supports two Drupal project types.  It uses a Drupal specific tool called Drush to copy and synchronise the underlying MySQL databases.
 
-==== Phpmyadmin ====
+Pullpush could be enhanced to use generic tools to manipulate MySQL and this would mean that other project types could be added.
 
-
-
-=== PHP set up ===
-
-
-
-== Installation of development tools ==
-
-
+== Development tools ==
 
 === Drush ===
 
