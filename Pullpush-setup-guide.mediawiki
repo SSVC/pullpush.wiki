@@ -1,8 +1,8 @@
 Please note that this is currently being developed.
 
-== Introduction ==
+== Overview ==
 
-
+This section describes how to set up a development server
 
 == LAMP set up ==
 
