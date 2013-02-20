@@ -1,6 +1,16 @@
-Please note that this document is currently being developed.
+== Introduction ==
 
-== Overview - where do we install Pullpush? ==
+The Pullpush framework needs to be set up on a development server.  It is planned that Pullpush should be fairly generic and should be able to work on a wide range of platforms and be used for a variety of projects.
+
+To enable it to work on a range of platforms it is based on using common tools and a widely available scripting language.  Enhancements may need to be made to accommodate different server platforms.
+
+To make it easier to work with a wide range of projects Pullpush groups projects by project type.  Currently the two supported project types are Drupal 6 and Drupal 7.
+
+== Overview - general points about the Pullpush setup ==
+
+As Pullpush is designed to be generic we will explain some general principles of how it is set up.
+
+=== Development server - this is where we install Pullpush ===
 
 The Pullpush framework is designed to be deployed on a dedicated development server.  Very often developers will develop sites locally on a laptop or PC and then push changes/updates/etc up to a live server.  The Pullpush framework has been designed to encourage developers to work in a more collaborative way.  By working to a common beta version there is an emphasis on atomic and documented updates which are easily listed in a change log.
 
@@ -8,7 +18,39 @@ Another advantage to using a development server is that versions at various stag
 
 Obviously, projects benefit from having ticket and documentation systems available.  Project managers particularly appreciate ticket systems which enable them to review project feature requests and to be able to prioritise these requests.  As a suggestion there is an open source documenation and ticket system which is built on the Drupal framework available from [[http://drupal.org/project/openatrium|Open Atrium]].  This can be easily installed on to a Pullpush development server which is using the LAMP stack.
 
-== Project types ==
+=== Server platform - what can Pullpush run on? ===
+
+Pullpush is based on scripts written in the [[http://en.wikipedia.org/wiki/Bash_(Unix_shell)|bash]] scripting language.  Theoretically this means that Pullpush can be deployed on any platform which supports Bash.  However, Pullpush has been primarily been developed on the [[http://en.wikipedia.org/wiki/LAMP_(software_bundle)|LAMP]] stack.
+
+==== LAMP - what we all use ====
+
+Pullpush has been developed to be used primarily on the LAMP stack.
+
+===== Linux =====
+
+Pullpush was originally developed on Suse Linux Enterprise Linus (SLES) but any modern Linux distro should be suitable for Pullpush; Debian, Red Hat, SUSE, etc.  Certainly the intention is that Pullpush will be developed to be platform agnostic.
+
+Certain tools are not available on all platforms.  As an example, SLES does not have the password generating tools gpw or pwgen available.  Pullpush uses an algorithm based on simple bash commands to generate suitable passwords so that it will work on SLES.
+
+===== Apache =====
+
+Pullpush is currently developed to use the Apache web server.  In the future Pullpush could be further enhanced to work with other web servers.
+
+Pullpush is designed to use virtual hosts as the way of hosting the different the different sites used; developer, beta, deploy, livecopy etc.
+
+===== MySQL =====
+
+Pullpush currently supports two Drupal project types and these normally use MySQL databases.  It uses a Drupal specific tool called Drush to copy and synchronise the underlying MySQL databases.
+
+Pullpush could be enhanced to use generic tools to manipulate MySQL and this would mean that other project types could be added.
+
+===== PHP - and CSS and Javascript as well =====
+
+The files which are used in a web application are usually contain code written in a particular language.  Many different languages are used for building web applications with PHP being one of the most popular.  As well as the primary code files other file types are used such as CSS for styling and Javascript which is used to add client side (browser) functionality.
+
+Pullpush is fairly language agnostic and as long as the files are text based then Pullpush can work with them.
+
+=== Project types ===
 
 Obviously there can be many different types of web application projects.  These will differ on the types of databases used, the settings files, the location of data files, etc.
 
@@ -21,63 +63,79 @@ Currently Pullpush is designed to work with two project types.  These are:
 
 It is hoped that a generic PHP/MySQL project can be developed which would be able to work with simple PHP based sites.  This may allow for settings files to be configured on a per project basis.
 
-== Server platform - what can Pullpush run on? ==
-
-Pullpush is based on scripts written in the [[http://en.wikipedia.org/wiki/Bash_(Unix_shell)|bash]] scripting language.  Theoretically this means that Pullpush can be deployed on any platform which supports Bash.  However, Pullpush has been primarily been developed on the [[http://en.wikipedia.org/wiki/LAMP_(software_bundle)|LAMP]] stack.
-
-== LAMP development platform - what we all use ==
-
-Pullpush has been developed to be used primarily on the LAMP stack.
-
-=== Linux ===
-
-Pullpush was originally developed on Suse Linux Enterprise Linus (SLES) but any modern Linux distro should be suitable for Pullpush; Debian, Red Hat, SUSE, etc.  Certainly the intention is that Pullpush will be developed to be platform agnostic.
-
-Certain tools are not available on all platforms.  As an example, SLES does not have the password generating tools gpw or pwgen available.  Pullpush uses an algorithm based on simple bash commands to generate suitable passwords so that it will work on SLES.
-
-=== Apache ===
-
-Pullpush is currently developed to use the Apache web server.  In the future Pullpush could be further enhanced to work with other web servers.
-
-Pullpush is designed to use virtual hosts as the way of hosting the different the different sites used; developer, beta, deploy, livecopy etc.
-
-=== MySQL ===
-
-The MySQL database is very popular and is used behind a large number of web applications.
-
-Pullpush currently supports two Drupal project types.  It uses a Drupal specific tool called Drush to copy and synchronise the underlying MySQL databases.
-
-Pullpush could be enhanced to use generic tools to manipulate MySQL and this would mean that other project types could be added.
-
-== Development tools ==
-
-=== Drush ===
-
-
-
-=== Phpmyadmin ===
-
-
-
-=== Xdebug ===
-
-
-
-=== Open Atrium ===
-
-
+Each project set up will have its project type set in its configuration file.
 
 == Installation of Pullpush ==
 
+At some point it is hoped that Pullpush should be packaged up for the main Linux distributions.  In the meantime Pullpush and its requirements will need to be installed manually.
 
+It is hoped that an installation script could be developed soon.  This would first of all check that the Pullpush dependencies are all available and then set up the users and the scripts.
+
+=== Pullpush prerequisites - what does Pullpush need? ===
+
+These is a list of what needs to be installed, available or set up on the development server so that the Pullpush scripts can do their work.
+
+==== Sudo or a wheel group ====
+
+Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to add all developers to a 'wheel' group which allows them to use sudo to carry out any root level tasks.  Not all Linux distributions install sudo by default so it my be necessary to install sudo and to grant to appropriate rights to the developers.
+
+==== MySQL and its tools ====
+
+For the currently supported project types MySQL will need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
+
+==== Subversion - yes, we will use a code repository ====
+
+The current Pullpush scripts are designed to work with Subversion.  The subversion code repository could be installed on the development server although having a remote repository would provide an extra level of backup.  The subversion command line tools will need to be made available.
+
+It is hoped that Pullpush is developed further to be able to work with Git repositories.
+
+==== Drush - the Swiss army knife for Drupal ====
+
+The two currently supported project types are Drupal 6 and Drupal 7.  Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
+
+Drush needs to be installed server wide so that all Pullpush scritps can access it easily.
 
 === Setting up of Pullpush users ===
 
+Each developer should have a local account set up on the development server.  In addition to these accounts Pullpush needs to have some accounts set up for its own purposes - these are:
 
+* beta - this is the user account which holds the beta copies of the projects.
+* deploy - this is the user account which holds the sites which are ready to be deployed as they are a merge of the beta site and the live data.
+* livecopy - this is the user account which holds sites which are copies of the current live site.  These are used to extract the live data from.
+
+Obviously, these should be thought of as reserved names and developer accounts should not use these names.
 
 === Install Pullpush scripts ===
 
+The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed in a server wide location.  These would normally be installed to 
 
+<code>
+/usr/local/bin
+</code>
 
 === Install configuration files ===
+
+It is planned to have a general configuration file at:
+
+<code>
+/etc/pullpush/pullpush.conf
+</code>
+
+but this is currently not used.
+
+The project configuration files should be created by the script pushinitialsitetobeta but note this this script is not available yet.
+
+For each project there will be a general configuration file at:
+
+<code>
+/etc/pullpush/projects/project1
+</code>
+
+and this will hold details for the beta, deploy and livecopy sites.
+
+Also, each developer will have a project configuration file at:
+
+<code>
+~/.pullpush/project1
+</code>
 
