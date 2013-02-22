@@ -20,3 +20,8 @@ It should be noted that various parts of the Pullpush framework can be used in d
 
 Here we will break the framework down into the stages which make up the workflow.  Each script will be examined in more detail.
 
+=== pullinitialsitefromsource ===
+
+[[/images/pullinitialsitefromsource.png]]
+
+
