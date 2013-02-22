@@ -20,7 +20,7 @@ Obviously, projects benefit from having ticket and documentation systems availab
 
 === Server platform - what can Pullpush run on? ===
 
-Pullpush is based on scripts written in the [[http://en.wikipedia.org/wiki/Bash_(Unix_shell)|bash]] scripting language.  Theoretically this means that Pullpush can be deployed on any platform which supports Bash.  However, Pullpush has been primarily been developed on the [[http://en.wikipedia.org/wiki/LAMP_(software_bundle)|LAMP]] stack.
+Pullpush is based on scripts written in the [http://en.wikipedia.org/wiki/Bash_(Unix_shell) bash] scripting language.  Theoretically this means that Pullpush can be deployed on any platform which supports Bash.  However, Pullpush has been primarily been developed on the [http://en.wikipedia.org/wiki/LAMP_(software_bundle) LAMP] stack.
 
 ==== LAMP - what we all use ====
 
