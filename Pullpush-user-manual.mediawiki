@@ -24,19 +24,30 @@ Here we will break the framework down into the stages which make up the workflow
 
 [[/images/pullinitialsitefromsource.png]]
 
-
-=== pushinitialsitetobeta  ===
+=== pushinitialsitetobeta ===
 
 [[/images/pushinitialsitetobeta.png]]
 
-=== pulldevfrombeta  ===
+=== pulldevfrombeta ===
 
-=== pushdevtobeta  ===
+[[/images/pulldevfrombeta.png]]
 
-=== pulldeployfrombeta  ===
+=== pushdevtobeta ===
 
-=== pulllivecopyfromdatadump  ===
+[[/images/pushdevtobeta.png]]
 
-=== pushlivecopydataintodeploy  ===
+=== pulldeployfrombeta ===
 
-=== pushdeploytodatadump  ===
+[[/images/pulldeployfrombeta.png]]
+
+=== pulllivecopyfromdatadump ===
+
+[[/images/pulllivecopyfromdatadump.png]]
+
+=== pushlivecopydataintodeploy ===
+
+[[/images/pushlivecopydataintodeploy.png]]
+
+=== pushdeploytodatadump ===
+
+[[/images/pushdeploytodatadump.png]]
