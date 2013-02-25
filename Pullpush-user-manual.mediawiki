@@ -12,29 +12,89 @@ This is the overview diagram for the Pullpush framework.
 
 This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial vanilla copies of web frameworks all the way through to live sites.
 
-== Modular design - some parts are useful on their own ==
+
+
+=== Modular design - some parts are useful on their own ===
 
 It should be noted that various parts of the Pullpush framework can be used in different ways to suit different workflows.
+
+
 
 == Scripts ==
 
 Here we will break the framework down into the stages which make up the workflow.  Each script will be examined in more detail.
 
+=== Overview ===
+
+The Pullpush scripts are written in bash and should be easily understood by web team leaders and systems administrators.  
+
+The running of the scripts is designed to be relatively robust and some safeguards are in place to help with any issues.  These include:
+
+* The output from running a script is logged to local log files for each developer.  This means that if there is an issue with running a script then the log file from running the script can be checked.
+* Each script makes backups of the relavant sites first.  This means that even if there is a serious issue then the original sites can be rebuilt.
+* All code is transferred via the code repository.  This means tha the code repository always holds the latest beta version of the code.
+* NOT CURRENTLY IMPLEMENTED.  It is planned to dump out the database to a text file and upload this to the code repository.  Issues RE blob fields and database sizes will need to be looked into.
+
 === pullinitialsitefromsource ===
 
 [[/images/pullinitialsitefromsource.png]]
+
+This script will create an initial website for a developer.  It makes the task of setting up a new site based on a framework extremely easy for a developer.
+
+In general each time this script is run it will pull down the framework files, create a database to be used by the site and set up a vhost for the site.  In the case of Drupal sites the script will also set up the administrator account and generate a password.
+
+When the script has finished it will display the URL of the new site, the database details and other details which may be relevant such as the adminstrator credentials.  This means, for example, that a developer can have a fully functional Drupal site set up in a couple of minutes.
+
+An important point to note is that initial sites belong to the individual developers so each developer will have their own set of initial sites.
+
+Although the idea is that an initial site will be pushed up the chain and a beta site created this does not necessarily need to happen.  It may be useful for developers just to be able to quickly create sites for testing purposes.
+
+A script will be developed called pushintialsitetotrash which will be used to delete initial sites which are no longer needed.
+
+ 
+
+
+
 
 === pushinitialsitetobeta ===
 
 [[/images/pushinitialsitetobeta.png]]
 
+This is the point in the workflow where the developer has decided that an initial site should be used as the basis for a project.  This script will take a copy of an initial site and will create a beta site from it.  The beta site is held under the user account 'beta' and as a beta site it is available to be pulled down by other developers to a development copy of their own.
+
+An important part of what this script does is to put the code into the code repository which is being used.  Also, it will set up a new vhost to hold the beta site as well as creating the underlying database.
+
+Once the site has been pushed up and a beta site created then the initial site is no longer needed.  If the developer needs to carry out work on the site then they would need to run pulldevfrombeta to get their own development copy from the beta.
+
 === pulldevfrombeta ===
 
 [[/images/pulldevfrombeta.png]]
 
+This is a key script which is used by the developers.  When a developer runs this script a copy of the beta site is pulled down and a development copy is created.  The files and the underlying database is copied so the developer's site becomes an exact copy of the beta site.
+
+The important point to note is that this script can be run repeatedly as many times as needed.  This makes it much easier for developers to try out different approaches to implement the updates/fixes/enhancements they are working on.  An approach can be quickly tried and if it is not suitable then by simply running pulldevfrombeta again they will have their development copy overwritten with a fresh copy from beta.
+
+Generally developers will try out different approaches until they have found a clean, elegant solution.  Once they have decided on a solution then the changes needed should be listed and documented.
+
 === pushdevtobeta ===
 
 [[/images/pushdevtobeta.png]]
+
+Once a developer has decided that a set of changes is ready to be deployed to the beta site they should then request that other developer's do not run any scripts involving the beta site.  In future this should be implemented by running a script which will implement some sort of lock on the beta site.
+
+So, a developer has tried out different approaches and now is ready to update the beta site with their changes.  The process followed should be:
+
+* Request exclusive access to the beta site.  On relatively small development teams (up to about 8-10 developers) it is sufficient to use standard communication tools to request exclusive access.
+* Make a fresh copy of beta down to dev by running the pulldevfrombeta script.
+* Implement the changes to code and configuration needed to update the site.
+* Run the pushdevtobeta script to copy the developer's copy over the beta site.
+* Add the changes made to the change log for the site.
+
+One advantage is that if the developer had created test data or test code changes then these will be removed when making the fresh copy from beta.  
+
+Also, it is easier to have an accurate change log if the changes are planned and atomic.
+
+It's important to note that the beta version of the site should be treated as the 'Gold Standard' and should only contain well implemented changes.  The developer copies are where different approaches can be tested - it is only when an update/fix/enhancement is fully tested that it should be pushed into the beta copy.
 
 === pulldeployfrombeta ===
 
