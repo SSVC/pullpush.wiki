@@ -1,19 +1,10 @@
 == Introduction ==
 
-Pullpush is designed to allow developers to work on a day-to-day basis.
+This manual is intended to be used by site developers and system administrators to manage development and deployment of web applications.
 
-
-Needs to be powerful system for deplymentr
-
-
+The Pullpush framework should be set up on a development server as described in the [[Pullpush-setup-guide|Setup Guide]].
 
 == Overview ==
-
-
-
-=== Development server ===
-
-Separation between live systems and devlopment systems.
 
 This is the overview diagram for the Pullpush framework.
 
@@ -21,17 +12,24 @@ This is the overview diagram for the Pullpush framework.
 
 This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial vanilla copies of web frameworks all the way through to live sites.
 
-=== Fast scripts  ===
+== Workflow ==
 
-=== Modular design - some parts are useful on their own ===
+The are two main work flows used in the Pullpush framework:
 
-It should be noted that various parts of the Pullpush framework can be used in different ways to suit different workflows.
+* Development - This is where developers work from their own development copies and push their changes up to a common beta site.
+* Deployment - This is where the beta site is copied to a deploy site and live data is merged in to create a new live site.
 
+It should be noted, however, that the various scripts are independent and developers and sysadmins may use them in any way that suites their requirements. 
 
-== Development workflow ==
+=== Development workflow ==
 
+[[/images/development_workflow.png]]
 
-== Deployment workflow ==
+=== Deployment workflow ==
+
+[[/images/deployment_workflow.png]]
+
+Fast scripts
 
 
 == Scripts ==

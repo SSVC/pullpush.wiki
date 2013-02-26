@@ -16,6 +16,8 @@ The Pullpush framework is designed to be deployed on a dedicated development ser
 
 Another advantage to using a development server is that versions at various stages of development can be shown to project stakeholders.  This encourages regular feedback and testing by the stakeholders which keeps them more closely involved in the development process.
 
+It is important to note that the development server needs to be a substantial machine and in many ways it should be equivalent in capability to the server used for the live sites.  The server will at times be hosting a complete copy of the live site and during same data export/import processes it will at times be carrying out fairly intensive tasks.
+
 Obviously, projects benefit from having ticket and documentation systems available.  Project managers particularly appreciate ticket systems which enable them to review project feature requests and to be able to prioritise these requests.  As a suggestion there is an open source documenation and ticket system which is built on the Drupal framework available from [http://drupal.org/project/openatrium Open Atrium].  This can be easily installed on to a Pullpush development server which is using the LAMP stack.
 
 === Server platform - what can Pullpush run on? ===
