@@ -1,6 +1,4 @@
-Please note that this is currently being developed.
-
-== Introduction to user manual ==
+== Introduction ==
 
 Pullpush is designed to allow developers to work on a day-to-day basis.
 
@@ -11,6 +9,10 @@ Needs to be powerful system for deplymentr
 
 == Overview ==
 
+
+
+=== Development server ===
+
 Separation between live systems and devlopment systems.
 
 This is the overview diagram for the Pullpush framework.
@@ -19,7 +21,7 @@ This is the overview diagram for the Pullpush framework.
 
 This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial vanilla copies of web frameworks all the way through to live sites.
 
-
+=== Fast scripts  ===
 
 === Modular design - some parts are useful on their own ===
 
