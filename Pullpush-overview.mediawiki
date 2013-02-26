@@ -10,7 +10,9 @@ Pullpush is basically a set of scripts which are put on to a (usually LAMP type)
 
 Once a new version of a site is ready to be deployed the scripts are used to merge live data with this latest version.  This new merged site (latest site version merged with live data) is then made available to be the new live site.
 
-This diagram gives an overview of the framework and processes.  More details are available in the [[Pullpush-setup-guide|Setup Guide]] and the [[Pullpush-user-guide|User Guide]].
+This diagram gives an overview of the framework and processes.  More details are available in the [[Pullpush-setup-guide|Setup Guide]] and the [[Pullpush-user-manual|User Manual]].
+
+[[/images/pullpush_overview8_2.png]]
 
 === Web applications are everywhere ===
 
