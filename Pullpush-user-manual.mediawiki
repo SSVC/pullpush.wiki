@@ -4,7 +4,14 @@ Please note that this is currently being developed.
 
 Pullpush is designed to allow developers to work on a day-to-day basis.
 
+
+Needs to be powerful system for deplymentr
+
+
+
 == Overview ==
+
+Separation between live systems and devlopment systems.
 
 This is the overview diagram for the Pullpush framework.
 
@@ -18,6 +25,11 @@ This may look complicated but this is the whole Pullpush framework.  It shows ho
 
 It should be noted that various parts of the Pullpush framework can be used in different ways to suit different workflows.
 
+
+== Development workflow ==
+
+
+== Deployment workflow ==
 
 
 == Scripts ==
@@ -100,14 +112,49 @@ It's important to note that the beta version of the site should be treated as th
 
 [[/images/pulldeployfrombeta.png]]
 
+This script simply copies the beta site to a new site under the 'deploy' user.  This is for two main purposes.
+
+Firstly it means there is a copy of the beta site which can be used by stakeholders such as site editors to carry out testing.  All testing can be carried out without any concerns RE data integrity or data quality.  This is because the deploy site can be overwritten any time required.
+
+The second use for the script is as the first stage of the deployment process.  This copy will have live data merged in and will become the new live version of the site.
+
 === pulllivecopyfromdatadump ===
 
 [[/images/pulllivecopyfromdatadump.png]]
+
+This script is part of the deployment process.
+
+A live copy of the site would previsously have been dumped out to dump files which would have been uploaded to the dev server.  These dump files would normally be put into a directory under the livecopy user.
+
+This script then simply creates a copy of this live site on the dev server.  This is set up so that live data can be then be extracted to be merged into the deploy caopy.
 
 === pushlivecopydataintodeploy ===
 
 [[/images/pushlivecopydataintodeploy.png]]
 
+This is a key script to the deployment process.  Before this script is used two of the other scripts will have been run.
+
+* pulldeployfrombeta - This will have created an exact copy of beta and put in into the deploy location.
+* pulllivecopyfromdatadump - This will have created an exact copy of the current live site.
+
+The pushlivecopydataintodeploy script will extract the live data from the live site and import it into the deploy copy.  It should also remove any data which is not part of the live data - i.e. any data which may have been created during development and testing.
+
+The idea is that the deploy site then becomes a merged site containing the design, structure and functionality of the beta site with data from the live site.
+
+For Drupal sites the [http://drupal.org/project/data_export_import Data Export Import] module is used to extract live data from the livecopy site into dataset files and the module then imports these datasets into the deploy site.
+
+Live data may vary between different types of web applications.  In general for Drupal sites the data is made up of users, taxonomy terms and nodes.
+
+Other frameworks will need to use different techniques to extract and import the data from livecopy to deploy.  Many simple frameworks may need to simply copy the whole database from livecopy to deploy - but some frameworks such as Drupal put site configuration data into the database and that is why a module such as [http://drupal.org/project/data_export_import Data Export Import] is needed.
+
+Some projects may have been customised and may have extra data held in the database or in the file system which is not a normal part of the framework.  For example, a Drupal database may have extra tables which are referenced by the [http://drupal.org/project/data Data].  If there is extra custom data in a project then extra scripts may need to be run before or after the pushlivecopydataintodeploy script to export and import this data.
+
 === pushdeploytodatadump ===
 
 [[/images/pushdeploytodatadump.png]]
+
+This is a simple script which dumps out the deploy site to data dump files.  This is used as part of the deployment process.
+
+Once the dump has finished the live system administrators should then import these dump files to the live server and create a new site from them.
+
+After testing has been completed this site can then become the new live site.
