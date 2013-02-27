@@ -14,4 +14,4 @@
 | align="center" | [[Pullpush-user-manual|User Manual]]
 |}
 
-[[/images/icon-with-question-mark-th.png|50px|http://example.com]]
+[[/images/icon-with-question-mark-th.png|link=http://www.google.com]]
