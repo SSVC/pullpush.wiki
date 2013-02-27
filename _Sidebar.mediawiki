@@ -7,7 +7,7 @@
 |}
 
 {|
-| align="center" width="100px" | [[/images/setup.png]]
+| align="center" | [[/images/setup.png]]
 | align="center" | [[/images/manual.png]]
 |-
 | align="center" | [[Pullpush-setup-guide|Setup Guide]]
