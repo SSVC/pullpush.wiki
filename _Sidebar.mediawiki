@@ -4,9 +4,10 @@
 |-
 | align="center" | [[PullPush-overview|About PullPush]]
 | align="center" | [[Pullpush-project-and-community|Community]]
+|-
+|
+|
 |}
-
-
 
 {|
 | align="center" | [[/images/setup.png]]
