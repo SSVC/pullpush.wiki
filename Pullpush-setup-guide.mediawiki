@@ -1,8 +1,8 @@
 {|
 ! [[PullPush-overview|About PullPush]]
-| [[Pullpush-project-and-community|Project & Community]]
-| [[Pullpush-setup-guide|Setup Guide]]
-| [[Pullpush-user-manual|User Manual]]
+! [[Pullpush-project-and-community|Project & Community]]
+! [[Pullpush-setup-guide|Setup Guide]]
+! [[Pullpush-user-manual|User Manual]]
 |-
 | [[/images/icon-with-question-mark-th.png]]
 | [[/images/users.png]]
