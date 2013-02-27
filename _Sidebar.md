@@ -1,6 +1,12 @@
+<table>
+<tr>
+<td>
 [[/images/icon-with-question-mark-th.png]]
+</td>
+</tr>
+</table>
 
-<strong>[[About PullPush|PullPush-overview]]</strong>
+[[About PullPush|PullPush-overview]]
 
 [[/images/users.png]]
 
