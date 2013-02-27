@@ -1,3 +1,5 @@
+= Pullpush Setup Guide =
+
 {|
 ! [[PullPush-overview|About PullPush]]
 ! [[Pullpush-project-and-community|Community]]
@@ -9,8 +11,6 @@
 | [[/images/setup.png]]
 | [[/images/manual.png]]
 |}
-
-= Pullpush Setup Guide =
 
 == Introduction ==
 
