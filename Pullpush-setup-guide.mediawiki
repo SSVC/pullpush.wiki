@@ -10,26 +10,6 @@
 | [[/images/manual.png]]
 |}
 
-
----
-
-| About PullPush | Project & Community | Setup Guide | User Manual |
-|:----------------------------:|:---------------------------------:|:-------------------------------:|:---------------------------:|
-| [[/images/icon-with-question-mark-th.png]] | [[/images/users.png]] | [[/images/setup.png]] | [[/images/manual.png]] |
-| [[About PullPush|PullPush-overview]] | [[Project & Community|PullPush-project-and-community]]       | [[Setup Guide|PullPush-setup-guide]] | [[User Manual|PullPush-user-manual]]|
-|Introducing PullPush - why we built it and what it does |About this project, our community and how to contribute |A step-by-step guide to setting up PullPush |A developers User Guide for PullPush |
-
-
-
-{| style="color: black; background-color: #ffffcc;" width="85%"
-| colspan="2" | This column width is 85% of the screen width (and has a background color)
-|-
-| style="width: 30%; background-color: white;"|
-'''This column is 30% counted from 85% of the screen width'''
-| style="width: 70%; background-color: orange;"|
-'''This column is 70% counted from 85% of the screen width (and has a background color)'''
-|}
-
 == Introduction ==
 
 The Pullpush framework needs to be set up on a development server.  It is planned that Pullpush should be fairly generic and should be able to work on a wide range of platforms and be used for a variety of projects.
