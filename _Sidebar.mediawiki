@@ -15,3 +15,5 @@
 |}
 
 [[/images/icon-with-question-mark-th.png|link=http://www.google.com]]
+
+[Link Text](WikiPage)
