@@ -1,6 +1,6 @@
 {|
 | align="center" | [[File:/images/icon-with-question-mark-th.png|50px|link=http://www.google.com]]
-| align="center" | [[/images/users.png]]
+| align="center" | [[Pullpush-project-and-community|/images/users.png]]
 |-
 | align="center" | [[PullPush-overview|About PullPush]]
 | align="center" | [[Pullpush-project-and-community|Community]]
