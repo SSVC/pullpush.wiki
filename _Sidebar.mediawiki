@@ -1,15 +1,15 @@
 {|
-! [[PullPush-overview|About PullPush]]
-! [[Pullpush-project-and-community|Community]]
-|-
 | [[/images/icon-with-question-mark-th.png]]
 | [[/images/users.png]]
+|-
+| [[PullPush-overview|About PullPush]]
+| [[Pullpush-project-and-community|Community]]
 |}
 
 {|
-! [[Pullpush-setup-guide|Setup Guide]]
-! [[Pullpush-user-manual|User Manual]]
-|-
 | [[/images/setup.png]]
 | [[/images/manual.png]]
+|-
+| [[Pullpush-setup-guide|Setup Guide]]
+| [[Pullpush-user-manual|User Manual]]
 |}
