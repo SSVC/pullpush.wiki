@@ -2,14 +2,14 @@
 | [[/images/icon-with-question-mark-th.png]]
 | [[/images/users.png]]
 |-
-| align="center"| [[PullPush-overview|About PullPush]]
-| align="center"| [[Pullpush-project-and-community|Community]]
+| align="center" | [[PullPush-overview|About PullPush]]
+| align="center" | [[Pullpush-project-and-community|Community]]
 |}
 
 {|
 | [[/images/setup.png]]
 | [[/images/manual.png]]
 |-
-| align="center" font-weight:bold;| [[Pullpush-setup-guide|Setup Guide]]
-| align="center"| [[Pullpush-user-manual|User Manual]]
+| align="center" | [[Pullpush-setup-guide|Setup Guide]]
+| align="center" | [[Pullpush-user-manual|User Manual]]
 |}
