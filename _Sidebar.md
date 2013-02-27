@@ -1,6 +1,6 @@
 [[/images/icon-with-question-mark-th.png]]
 
-[[About PullPush|PullPush-overview]]
+<strong>[[About PullPush|PullPush-overview]]</strong>
 
 [[/images/users.png]]
 
