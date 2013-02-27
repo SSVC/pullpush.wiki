@@ -1,8 +1,6 @@
 == Introduction ==
 
-This manual is intended to be used by site developers and system administrators to manage development and deployment of web applications.
-
-The Pullpush framework should be set up on a development server as described in the [[Pullpush-setup-guide|Setup Guide]].
+This manual is intended to be used by site developers and system administrators to manage development and deployment of web applications.  The Pullpush framework should be set up on a development server as described in the [[Pullpush-setup-guide|Setup Guide]]
 
 == Overview ==
 
@@ -21,16 +19,15 @@ The are two main work flows used in the Pullpush framework:
 
 It should be noted, however, that the various scripts are independent and developers and sysadmins may use them in any way that suites their requirements. 
 
-=== Development workflow ==
+=== Development workflow ===
 
 [[/images/development_workflow.png]]
 
-=== Deployment workflow ==
+=== Deployment workflow ===
 
 [[/images/deployment_workflow.png]]
 
 Fast scripts
-
 
 == Scripts ==
 
@@ -62,11 +59,6 @@ An important point to note is that initial sites belong to the individual develo
 Although the idea is that an initial site will be pushed up the chain and a beta site created this does not necessarily need to happen.  It may be useful for developers just to be able to quickly create sites for testing purposes.
 
 A script will be developed called pushintialsitetotrash which will be used to delete initial sites which are no longer needed.
-
- 
-
-
-
 
 === pushinitialsitetobeta ===
 
