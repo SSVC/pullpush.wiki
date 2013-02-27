@@ -1,5 +1,5 @@
 {|
-|+ Quick links
+|+ align="left" Quick links
 ! [[PullPush-overview|About PullPush]]
 ! [[Pullpush-project-and-community|Community]]
 ! [[Pullpush-setup-guide|Setup Guide]]
