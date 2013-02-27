@@ -1,6 +1,6 @@
 {|
-| [[/images/icon-with-question-mark-th.png|About PullPush]]
-| [[/images/users.png|Community]]
+| [[PullPush-overview|/images/icon-with-question-mark-th.png]]
+| [[Pullpush-project-and-community|/images/users.png]]
 |-
 | [[PullPush-overview|About PullPush]]
 | [[Pullpush-project-and-community|Community]]
