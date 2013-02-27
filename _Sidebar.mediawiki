@@ -1,5 +1,5 @@
 {|
-| align="center" | [[File:/images/icon-with-question-mark-th.png|link=http://www.google.com]]
+| align="center" | [[File:/images/icon-with-question-mark-th.png|50px|link=http://www.google.com]]
 | align="center" | [[/images/users.png]]
 |-
 | align="center" | [[PullPush-overview|About PullPush]]
