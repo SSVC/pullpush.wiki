@@ -10,6 +10,6 @@
 | [[/images/setup.png]]
 | [[/images/manual.png]]
 |-
-| align="center"| [[Pullpush-setup-guide|Setup Guide]]
+| align="center" font-weight:bold;| [[Pullpush-setup-guide|Setup Guide]]
 | align="center"| [[Pullpush-user-manual|User Manual]]
 |}
