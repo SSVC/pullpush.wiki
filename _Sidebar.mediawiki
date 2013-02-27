@@ -1,5 +1,5 @@
 {|
-! style="text-align: center; color: green;" | [[PullPush-overview|About PullPush]]
+! [[PullPush-overview|About PullPush]]
 ! [[Pullpush-project-and-community|Community]]
 |-
 | [[/images/icon-with-question-mark-th.png]]
