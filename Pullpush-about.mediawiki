@@ -10,11 +10,11 @@
 | align="center" | '''[[Pullpush-manual|User Manual]]'''
 |}
 
+== Introduction ==
+
 This page describes the Pullpush framework.
 
 Thanks are due to [http://www.ssvc.com SSVC] for sponsoring this project and to [http://www.linkedin.com/in/karimkronfli Karim Kronfli] for commissioning the project.
-
-== Introduction ==
 
 Pullpush is a framework for developing web applications.  It is designed to be used on a development server to enable a team of web developers to work together on websites and web applications.
 
