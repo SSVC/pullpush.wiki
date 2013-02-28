@@ -1,5 +1,7 @@
 {| align="right"
-| align="center" | xxx
+| align="center" |
+
+xxx
 [[/images/pullpush_40_40.png]]
 yyy
 
