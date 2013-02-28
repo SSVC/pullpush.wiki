@@ -2,19 +2,23 @@
 | align="center" | [[/images/about_40_40.png]]
 |-
 | align="center" | '''[[Home|Home]]'''
-|-
+|}
+{| align="right"
 | align="center" | [[/images/about_40_40.png]]
 |-
 | align="center" | '''[[PullPush-about|About PullPush]]'''
-|-
+|}
+{| align="right"
 | align="center" | [[/images/community_40_40.png]]
 |-
 | align="center" | '''[[Pullpush-community|Community]]'''
-|-
+|}
+{| align="right"
 | align="center" | [[/images/setup_40_40.png]]
 |-
 | align="center" | '''[[Pullpush-setup|Setup Guide]]'''
-|-
+|}
+{| align="right"
 | align="center" | [[/images/manual_40_40.png]]
 |-
 | align="center" | '''[[Pullpush-manual|User Manual]]'''
