@@ -12,7 +12,7 @@ This wiki is the main source of documentation for the PullPush system.
 
 ## Questions or need help?
 
-Check out our [[Talk to us]] page for different ways of getting in touch.
+Check out our [[Community|Pullpush-community]] page for different ways of getting in touch.
 
 [website]: http://PullPushanalytics.com
 [hadoop]: http://hadoop.apache.org/
