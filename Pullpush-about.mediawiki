@@ -10,11 +10,7 @@
 | align="center" | '''[[Pullpush-manual|User Manual]]'''
 |}
 
-xxx
-
-xxxx
-
-xxx
+This page describes the Pullpush framework.
 
 == Introduction ==
 
