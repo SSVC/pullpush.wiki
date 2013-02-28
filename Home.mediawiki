@@ -2,7 +2,7 @@ Welcome to **PullPush** - a web application development and deployment framework
 
 This wiki is the main source of documentation for the PullPush system.
 
-## Quick navigation
+== Quick navigation ==
 
 {| align="right" 
 | align="center" | [[PullPush-about|About PullPush]]
@@ -17,7 +17,9 @@ This wiki is the main source of documentation for the PullPush system.
 |}
 
 
-*************
+xxxxxx
+
+
 
 | About PullPush | Community | Setup Guide | User Manual |
 |:----------------------------:|:---------------------------------:|:-------------------------------:|:---------------------------:|
@@ -26,9 +28,7 @@ This wiki is the main source of documentation for the PullPush system.
 |Introducing PullPush - why we built it and what it does  |About our community and how to contribute  |A step-by-step guide to setting up PullPush  |A developers User Guide for PullPush  |
 
 
-
-
-## Questions or need help?
+== Questions or need help? ==
 
 Check out our [[Community|Pullpush-community]] page for different ways of getting in touch.
 
