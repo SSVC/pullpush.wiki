@@ -1,5 +1,5 @@
 {| align="right"
-| align="center" | [[/images/about_40_40.png]]
+| align="center" | [[/images/pullpush_40_40.png]]
 |-
 | align="center" | '''[[Home|Home]]'''
 |-
