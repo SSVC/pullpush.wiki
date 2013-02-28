@@ -6,9 +6,9 @@ This wiki is the main source of documentation for the PullPush system.
 
 {|
 | align="center" | '''[[PullPush-about|About PullPush]]'''
-| align="center" | [[Pullpush-community|Community]]
-| align="center" | [[Pullpush-setup|Setup Guide]]
-| align="center" | [[Pullpush-manual|User Manual]]
+| align="center" | '''[[Pullpush-community|Community]]'''
+| align="center" | '''[[Pullpush-setup|Setup Guide]]'''
+| align="center" | '''[[Pullpush-manual|User Manual]]'''
 |-
 | align="center" | [[/images/about_100_100.png]]
 | align="center" | [[/images/community_100_100.png]]
