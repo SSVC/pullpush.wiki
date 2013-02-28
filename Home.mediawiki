@@ -15,7 +15,7 @@ This wiki is the main source of documentation for the PullPush system.
 | align="center" | [[/images/setup_100_100.png]]
 | align="center" | [[/images/manual_100_100.png]]
 |-
-| Introducing PullPush - why we built it and what it does
+| Introducing [[PullPush-about|PullPush]] - why we built it and what it does
 | About our community and how to contribute
 | A step-by-step guide to setting up PullPush
 | A developers User Guide for PullPush
