@@ -1,4 +1,4 @@
-{|
+{| align="right" 
 | align="center" | [[/images/about_40_40.png]]
 | align="center" | [[/images/users_40_40.png]]
 | align="center" | [[/images/setup_40_40.png]]
