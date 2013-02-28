@@ -10,8 +10,6 @@
 | align="center" | [[Pullpush-manual|User Manual]]
 |}
 
-[[/images/about_40_40.png|40px|link=PullPush-about]]
-
 == Introduction ==
 
 This manual is intended to be used by site developers and system administrators to manage development and deployment of web applications.  The Pullpush framework should be set up on a development server as described in the [[Pullpush-setup-guide|Setup Guide]]
