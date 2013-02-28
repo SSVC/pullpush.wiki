@@ -5,9 +5,13 @@
 |-
 |
 |-
+|
+|-
 | align="center" | [[/images/about_40_40.png]]
 |-
 | align="center" | '''[[PullPush-about|About PullPush]]'''
+|-
+|
 |-
 |
 |-
@@ -17,9 +21,13 @@
 |-
 |
 |-
+|
+|-
 | align="center" | [[/images/setup_40_40.png]]
 |-
 | align="center" | '''[[Pullpush-setup|Setup Guide]]'''
+|-
+|
 |-
 |
 |-
