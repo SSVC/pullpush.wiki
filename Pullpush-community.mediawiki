@@ -10,7 +10,7 @@
 | align="center" | '''[[Pullpush-manual|User Manual]]'''
 |}
 
-Pullpush has been developed by [SSVC](http://www.ssvc.com) to manage the development of the many Drupal sites run by SSVC.
+Pullpush has been developed by [[http://www.ssvc.com|SSVC]] to manage the development of the many Drupal sites run by SSVC.
 
 It has been made into an open source project to encourage collaboration to help improve the scripts and documentation.
 
