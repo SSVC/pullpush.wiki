@@ -90,7 +90,7 @@ There are various key aspects of websites and web applications which need to be 
 
 The underlying structure of most web applications is relatively straightforward. It usually consists of a collection of website files (PHP files, templates, javascript files, CSS files etc) and an underlying database. By making an exact copy of the files and the underlying database it is relatively easy to create an exact copy of most websites and web applications.
 
-=== Server setup - the platform underneath web applications ===
+=== Server setup ===
 
 The underlying server setup platform needs to be considered when setting up development and deployment procedures. This especially needs to be considered when deploying a site to a server which has different versions of the underlying services (Apache, MySql etc).
 
@@ -104,7 +104,7 @@ Since most web applications run on software which is licensed under open source 
 
 The databases behind web applications can usually be dumped to files and then reloaded into other databases which are used behind the same website or behind another website. With most web applications the ability to copy and move databases is relatively easy and no changes are normally needed to the database itself.
 
-=== Data files - the data which is not in the database ===
+=== Data files - non database data ===
 
 Very often sites store data files as part of the site content. These are usually image files which are used in the site content pages or can be files which are made available for download such as PDF files.
 
@@ -134,13 +134,13 @@ These users may not be technical but are responsible for updating website conten
 
 These people are responsible for building, maintaining and enhancing the websites.
 
-=== Site continuity - the website should always be there ===
+=== Site continuity ===
 
 Websites are normally expected to be available at all times so any website downtime needs to be kept to an absolute minimum. This may be less stringent for access by site editors to update content.
 
 Fallback plans should be in place in case there are problems with deployment to be able to get back to a known good working website.
 
-=== Development copies - carry out development here ===
+=== Development copies ===
 
 It should be quick and easy for developers to be able to make copies of the website to carry out development work on. This would normally be copied from the current beta version by running a script. This makes it much easier for developers to try out different options as they know it is easy to re-run the script and get a fresh development copy from the beta.
 
@@ -168,7 +168,7 @@ It should be easy for developers and systems adminitrators to be able to create 
 
 If the update/upgrade process is made relatively easy then updates and upgrades will be carried out more frequently which is better for site stability than infrequent, large changes.
 
-=== Documentation of updates - introducing the change log ===
+=== Documentation of updates and changes ===
 
 All changes and development of a website should be properly documented. The development and deployment strategy should make it easy for developers to document their changes.
 
@@ -180,7 +180,7 @@ Documentation should also be linked to the logs used by any code versioning tool
 
 Strategies will have to work in a way which avoids code conflicts between changes made by different developers. Even though developers may be working on very different aspects of a website it is still possible for the changes to conflict and to cause serious problems.
 
-=== Frequent updates and changes - little and often is better than Big Bang ===
+=== Frequent updates and changes ===
 
 The strategies used should encourage changes to be atomic and frequent. If is is easy for a developer to pull down a copy of the beta site and to then push development changes up to the beta site then they are more likely to make smaller changes more often. This would make documentation easier as the beta site change log would show each new feature/bugfix etc as a new revision.
 
