@@ -1,21 +1,9 @@
 {| align="right"
-| align="center" |
-
-
-xxx
-
-
-[[/images/pullpush_40_40.png]]
-
-
-yyy
-
-
-
+| align="center" | [[/images/pullpush_40_40.png]]
 |-
 | align="center" | '''[[Home|Home]]'''
 |-
-| align="center" | [[/images/about_40_40.png]]
+| align="center" | [[/images/about_40_80.png]]
 |-
 | align="center" | '''[[PullPush-about|About PullPush]]'''
 |-
