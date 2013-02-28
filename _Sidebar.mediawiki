@@ -1,11 +1,16 @@
 {|
-! [[PullPush-overview|About PullPush]]
-! [[Pullpush-project-and-community|Community]]
-! [[Pullpush-setup-guide|Setup Guide]]
-! [[Pullpush-user-manual|User Manual]]
+| align="center" | [[/images/about_40_40.png]]
+| align="center" | [[/images/users_40_40.png]]
 |-
-| [[/images/icon-with-question-mark-th.png]]
-| [[/images/users.png]]
-| [[/images/setup.png]]
-| [[/images/manual.png]]
+| align="center" | [[PullPush-overview|About PullPush]]
+| align="center" | [[Pullpush-project-and-community|Community]]
 |}
+
+{|
+| align="center" | [[/images/setup_40_40.png]]
+| align="center" | [[/images/manual_40_40.png]]
+|-
+| align="center" | [[Pullpush-setup-guide|Setup Guide]]
+| align="center" | [[Pullpush-user-manual|User Manual]]
+|}
+
