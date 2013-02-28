@@ -21,10 +21,6 @@ This wiki is the main source of documentation for the PullPush system.
 | A developer's and system administrator's [[Pullpush-manual|User Manual]] for PullPush.
 |}
 
-
-xxxxxx
-
-
 == Questions or need help? ==
 
 Check out our [[Community|Pullpush-community]] page for different ways of getting in touch.
