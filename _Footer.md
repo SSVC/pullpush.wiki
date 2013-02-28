@@ -3,4 +3,4 @@
 [[Setup Guide|PullPush-setup]] |
 [[User Manual|PullPush-manual]] |
 
-| Copyright &copy; 2013 Services Sound & Vision Corporation |
+Copyright &copy; 2013 Services Sound & Vision Corporation
