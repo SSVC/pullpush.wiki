@@ -1,5 +1,5 @@
 {| align="right" 
-| align="center" | [[/images/about_40_40.png|link=PullPush-about]]
+| align="center" | [[/images/about_40_40.png|40px|link=PullPush-about]]
 | align="center" | [[/images/community_40_40.png]]
 | align="center" | [[/images/setup_40_40.png]]
 | align="center" | [[/images/manual_40_40.png]]
