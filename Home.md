@@ -8,7 +8,7 @@ This wiki is the main source of documentation for the PullPush system.
 |:----------------------------:|:---------------------------------:|:-------------------------------:|:---------------------------:|
 | [[/images/about_100_100.png]] | [[/images/community_100_100.png]] | [[/images/setup_100_100.png]] | [[/images/manual_100_100.png]] |
 | [[About PullPush|PullPush-about]] | [[Project & Community|PullPush-community]]       | [[Setup Guide|PullPush-setup]] | [[User Manual|PullPush-manual]]|
-|Introducing PullPush - why we built it and what it does |About our community and how to contribute |A step-by-step guide to setting up PullPush |A developers User Guide for PullPush |
+|Introducing PullPush - why we built it and what it does  |About our community and how to contribute  |A step-by-step guide to setting up PullPush  |A developers User Guide for PullPush  |
 
 ## Questions or need help?
 
