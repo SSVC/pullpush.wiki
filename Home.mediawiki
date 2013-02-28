@@ -1,3 +1,5 @@
+[[/images/pullpush_100_100.png]]
+
 Welcome to '''PullPush''' - a web application development and deployment framework.
 
 This wiki is the main source of documentation for the PullPush system.
