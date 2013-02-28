@@ -17,8 +17,8 @@ This wiki is the main source of documentation for the PullPush system.
 |-
 | Introducing [[PullPush-about|PullPush]] - why we built it and what it does
 | About our [[Pullpush-community|community]] and how to contribute
-| A step-by-step guide to setting up PullPush
-| A developers User Guide for PullPush
+| A step-by-step [[Pullpush-setup|guide]] to setting up PullPush
+| A developer's and system administrator's [[Pullpush-manual|User Manual]] for PullPush
 |}
 
 
