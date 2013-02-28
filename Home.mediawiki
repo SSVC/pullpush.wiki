@@ -4,7 +4,7 @@ This wiki is the main source of documentation for the PullPush system.
 
 == Quick navigation ==
 
-{| align="right" 
+{|
 | align="center" | [[PullPush-about|About PullPush]]
 | align="center" | [[Pullpush-community|Community]]
 | align="center" | [[Pullpush-setup|Setup Guide]]
