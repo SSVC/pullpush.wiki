@@ -27,7 +27,7 @@ This is the overview diagram for the Pullpush framework.
 
 [[/images/pullpush_overview.png]]
 
-This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial vanilla copies of web frameworks all the way through to live sites.
+This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial sites through to live sites.  The initial sites can either be vanilla copies pulled down from framework repositories or an existing site.
 
 == Development server users ==
 
