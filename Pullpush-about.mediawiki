@@ -20,6 +20,8 @@
 | align="center" | '''[[Pullpush-manual|User Manual]]'''
 |}
 
+= About Pullpush =
+
 == Introduction ==
 
 This page describes the Pullpush framework.
