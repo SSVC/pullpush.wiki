@@ -22,12 +22,10 @@
 
 '''If you are using Pullpush and want to be listed here, please email kevin.bailey@ssvc.com.'''
 
-== Use Cases ==
-
 {| class="wikitable"
 ! Company Name !! Pullpush Use Case
 |-
-| Your company here! || Please email kevin.bailey@ssvc.com if you want to be listed here.
+| Your company here! || Please email [kevin.bailey@ssvc.com] if you want to be listed here.
 |-
 |}
 
