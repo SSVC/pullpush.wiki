@@ -1,3 +1,5 @@
+= About Pullpush =
+
 {| align="right"
 | align="center" | [[/images/pullpush_40_60.png]]
 |-
@@ -19,8 +21,6 @@
 |-
 | align="center" | '''[[Pullpush-manual|User Manual]]'''
 |}
-
-= About Pullpush =
 
 == Introduction ==
 
