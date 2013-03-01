@@ -31,5 +31,5 @@ Are you using Pullpush in your company? Add your site [[Pullpush-Users|to our li
 
 === Improve Pullpush ===
 
-* [[/issues]] - report bugs and make feature requests.
+* [https://github.com/SSVC/pullpush/issues Issues] - report bugs and make feature requests.
 * [Pullpush wiki] [wiki] - contribute tips and documentation.
