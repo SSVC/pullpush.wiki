@@ -35,7 +35,7 @@ We would expect system administrators to set up and maintain Pullpush on the dev
 
 NB - The developers would have to be trusted users as they need to have administrator rights on the server to be able to run the scripts.  These rights would normally be assigned by sudo or by the use of the wheel group.
 
-== Workflow ==
+== Workflows ==
 
 The are two main work flows used in the Pullpush framework:
 
