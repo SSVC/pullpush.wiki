@@ -115,19 +115,19 @@ The running of the scripts is designed to be relatively robust and some safeguar
 
 === pullinitialsitefromsource ===
 
-[[/images/pullinitialsitefromsource.png]]
-
 This script will create an initial website for a developer.  It makes the task of setting up a new site based on a framework extremely easy for a developer.
+
+[[/images/pullinitialsitefromsource.png]]
 
 In general each time this script is run it will pull down the framework files, create a database to be used by the site and set up a vhost for the site.  In the case of Drupal sites the script will also set up the administrator account and generate a password.
 
-When the script has finished it will display the URL of the new site, the database details and other details which may be relevant such as the adminstrator credentials.  This means, for example, that a developer can have a fully functional Drupal site set up in a couple of minutes.
+When the script has finished it will display the URL of the new site, the database details and other details which may be relevant such as the administrator credentials.  This means, for example, that a developer can have a fully functional Drupal site set up in a couple of minutes.
 
 An important point to note is that initial sites belong to the individual developers so each developer will have their own set of initial sites.
 
 Although the idea is that an initial site will be pushed up the chain and a beta site created this does not necessarily need to happen.  It may be useful for developers just to be able to quickly create sites for testing purposes.
 
-A script will be developed called pushintialsitetotrash which will be used to delete initial sites which are no longer needed.
+NB - An initial site could also be created as a copy from an existing site.  This is very important as it means that site which have already been developed can be brought into a Pullpush development server and then developed using the full set of Pullpush tools.
 
 === pushinitialsitetobeta ===
 
