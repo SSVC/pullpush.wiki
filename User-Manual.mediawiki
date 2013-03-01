@@ -56,9 +56,7 @@ Fast scripts
 
 == Scripts ==
 
-Here each script will be examined in more detail.
-
-=== Overview ===
+Here each the scripts will be examined in more detail.
 
 The Pullpush scripts are written in bash and should be easily understood by web team leaders and systems administrators.  
 
