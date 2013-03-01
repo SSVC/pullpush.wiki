@@ -46,13 +46,59 @@ It should be noted, however, that the various scripts are independent and develo
 
 === Development workflow ===
 
+The general idea is that developers work on their own copy of the beta version.  When they are ready to implement a change it is then pushed up to the beta site.
+
 [[/images/development_workflow.png]]
+
+The development workflow starts from an initial site.  This initial site should be a normal web application and can be created in different ways.
+
+An easy way to create the initial site is to use the pullinitialsitefromsource script.  This will create a vanilla copy of a web application from the framework repositories.  The script will create the database, the vhost and set up settings files to link the website to the database.  It will also output the URL and admin login details for the newly created website.
+
+It is important to note that developers are also able to copy an existing site to an initial site.  This would mean that an existing website/web application could be developed under the Pullpush framework.
+
+In fact, it is fairly normal practice to use the pullinitialsitefromsource script to create an initial site (database, vhost etc) and to then copy the existing site into the initial site location.  That way the script can do the heavy lifting of setting up the database and vhost which are then used by the new initial site.
+
+It is important to note that a developer can have as many initial sites as they need.  These can be set up for initial testing or for any other reason.
+
+If a site is to be worked on by other developers then an initial site needs to have a beta version created.  This is achieved by running the pushinitialsitetobeta script.  This script will create the beta version and will set up various configuration files.
+
+Ok, so now the site is an official beta on the development server.
+
+Now it is possible for developers to pull down a development copy which is their very own copy of the beta by running pulldevfrombeta.  This development copy can be played around with, broken, stress tested. etc in the full knowledge that by simply running the script again the developer will have a fresh copy pulled down from beta.
+
+So a developer can work on what they need to change/update to implement the change they have been requested to make.  After trying out various approaches they then work out exactly how they are going to make their changes and so they are ready to push their changes up to beta.
+
+At this point they request that no-one else in the team carries out any pushing or pulling from beta, they then carry out a fresh pull from beta to dev (to make sure they have everyone's latest changes), carry out their changes and then run pushdevtobeta to push their changes up to the beta site.
+
+(At this point the developer should note their changes in the change log).
+
+So a developers changes are now part of the beta site and when other developers pull from beta to dev they will be pulling down a copy which contains the latest changes.
+
+This is how the beta site will progress and improve over time.
+
+Once the beta site is ready for deployment as the new live site the next deployment workflow is then followed to merge the beta site with the current live data.
 
 === Deployment workflow ===
 
+This is the workflow used when a beta site os to be deployed as a live site.  This is especially useful if there is already a live version of the site being used.
+
 [[/images/deployment_workflow.png]]
 
-Fast scripts
+It is important to note that the initial stages of this workflow can be run on their own without needing to run through the whole workflow.  This means that developers and stakeholders can carry out extensive testing before running the whole process and making the beta site the new live site.
+
+In this workflow the developers will need to liaise with the sysadmins who are responsible for maintaining the live systems.  Of course, the developers may also maintain the live systems but very often there is a separation between the two.
+
+To keep site downtime to a minimum all steps should be scripted so they can be tested and timed before the actual update to live is carried out.  In fact, the scripts on the development server can all be called from a master script to make things easier.
+
+These are the main steps:
+
+* The script pulldeployfrombeta is run to create the deploy copy.  
+* The system admins on th elive server run a script to dump the live site to files on the dev server.
+* The script pushlivecopydataintodeploy is run to merge in the live data to the deploy copy.
+* The script pushdeploytodatadump is run to create dump files of the new merged site.
+* The live system admins will then run a script to load this data into the new live site and switch to the new site.
+
+If all these processes are scripted then time taken to update the live site can be kept to a minimum.  Also, the scripts can be run many times before the final run and tested and the sites produced can be tested.
 
 == Scripts ==
 
