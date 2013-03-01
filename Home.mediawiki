@@ -1,4 +1,4 @@
-[[/images/pullpush_300_205.png]]
+[[/images/pullpush_200_137.png]]
 
 Welcome to '''PullPush''' - a web application development and deployment framework.
 
