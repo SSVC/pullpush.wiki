@@ -56,7 +56,7 @@ Fast scripts
 
 == Scripts ==
 
-Here we will break the framework down into the stages which make up the workflow.  Each script will be examined in more detail.
+Here each script will be examined in more detail.
 
 === Overview ===
 
