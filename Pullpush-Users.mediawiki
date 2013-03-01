@@ -20,7 +20,7 @@
 | align="center" | '''[[User-Manual|User Manual]]'''
 |}
 
-_If you are using Pullpush and want to be listed here, please email kevin.bailey@ssvc.com._
+'''If you are using Pullpush and want to be listed here, please email kevin.bailey@ssvc.com.'''
 
 == Use Cases ==
 
