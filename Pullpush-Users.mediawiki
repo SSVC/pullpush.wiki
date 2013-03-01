@@ -23,7 +23,7 @@
 '''If you are using Pullpush and want to be listed here, please email kevin.bailey@ssvc.com.'''
 
 {| class="wikitable"
-! Company Name !! Pullpush Use Case
+! Company Name !! Pullpush usage description
 |-
 | align="left" | Your company here! || align="left" | Please email [kevin.bailey@ssvc.com] if you want to be listed here.
 |-
