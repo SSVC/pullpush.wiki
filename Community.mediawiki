@@ -5,20 +5,21 @@
 |-
 | align="center" | [[/images/about_40_60.png]]
 |-
-| align="center" | '''[[PullPush-about|About PullPush]]'''
+| align="center" | '''[[About-Pullpush|About PullPush]]'''
 |-
 | align="center" | [[/images/community_40_60.png]]
 |-
-| align="center" | '''[[Pullpush-community|Community]]'''
+| align="center" | '''[[Community|Community]]'''
 |-
 | align="center" | [[/images/setup_40_60.png]]
 |-
-| align="center" | '''[[Pullpush-setup|Setup Guide]]'''
+| align="center" | '''[[Setup-Guide|Setup Guide]]'''
 |-
 | align="center" | [[/images/manual_40_60.png]]
 |-
-| align="center" | '''[[Pullpush-manual|User Manual]]'''
+| align="center" | '''[[User-Manual|User Manual]]'''
 |}
+
 
 Pullpush has been developed by [http://www.ssvc.com SSVC] to manage the development of the many Drupal sites run by SSVC.
 
