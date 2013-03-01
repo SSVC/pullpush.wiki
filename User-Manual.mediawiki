@@ -25,7 +25,7 @@ This manual is intended to be used by site developers and system administrators 
 
 This is the overview diagram for the Pullpush framework.
 
-[[/images/pullpush_overview8_2.png]]
+[[/images/pullpush_overview.png]]
 
 This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial vanilla copies of web frameworks all the way through to live sites.
 
