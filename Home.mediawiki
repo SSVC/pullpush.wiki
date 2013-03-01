@@ -7,22 +7,22 @@ This wiki is the main source of documentation for the PullPush system.
 == Quick navigation ==
 
 {|
-| align="center" | '''[[PullPush-about|About PullPush]]'''
-| align="center" | '''[[Pullpush-community|Community]]'''
-| align="center" | '''[[Pullpush-setup|Setup Guide]]'''
-| align="center" | '''[[Pullpush-manual|User Manual]]'''
+| align="center" | '''[[About-Pullpush|About PullPush]]'''
+| align="center" | '''[[Community|Community]]'''
+| align="center" | '''[[Setup-Guide|Setup Guide]]'''
+| align="center" | '''[[User-Manual|User Manual]]'''
 |-
 | align="center" | [[/images/about_100_100.png]]
 | align="center" | [[/images/community_100_100.png]]
 | align="center" | [[/images/setup_100_100.png]]
 | align="center" | [[/images/manual_100_100.png]]
 |-
-| Introducing [[PullPush-about|PullPush]] - why we built it and what it does.
-| About our [[Pullpush-community|community]] and how to contribute.
-| A step-by-step [[Pullpush-setup|guide]] to setting up PullPush.
-| A developer's and system administrator's [[Pullpush-manual|User Manual]] for PullPush.
+| Introducing [[About-Pullpush|PullPush]] - why we built it and what it does.
+| About our [[Community|community]] and how to contribute.
+| A step-by-step [[Setup-Guide|guide]] to setting up PullPush.
+| A developer's and system administrator's [[User-Manual|User Manual]] for PullPush.
 |}
 
 == Questions or need help? ==
 
-Check out our [[Pullpush-community|Community]] page for different ways of getting in touch.
+Check out our [[Community|Community]] page for different ways of getting in touch.
