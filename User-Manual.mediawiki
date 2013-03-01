@@ -42,7 +42,7 @@ The are two main work flows used in the Pullpush framework:
 * Development - This is where developers work from their own development copies and push their changes up to a common beta site.
 * Deployment - This is where the beta site is copied to a deploy site and live data is merged in to create a new live site.
 
-It should be noted, however, that the various scripts are independent and developers and sysadmins may use them in any way that suites their requirements. 
+It should be noted, however, that the various scripts are independent and developers and sysadmins may use them in any way that suits their requirements. 
 
 === Development workflow ===
 
