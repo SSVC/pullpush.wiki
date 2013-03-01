@@ -25,6 +25,6 @@
 {| class="wikitable"
 ! Company Name !! Pullpush usage description
 |-
-| align="left" | Your company here! || align="left" | Please email [kevin.bailey@ssvc.com] if you want to be listed here.
+| align="left" | Your company here! || align="left" | Please email [mailto:kevin.bailey@ssvc.com] if you want to be listed here.
 |-
 |}
