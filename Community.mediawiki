@@ -31,5 +31,5 @@ Are you using Pullpush in your company? Add your site [[Pullpush-Users|to our li
 
 === Improve Pullpush ===
 
-* [Ticket system] [issues] - report bugs and make feature requests.
+* [[issues]] - report bugs and make feature requests.
 * [Pullpush wiki] [wiki] - contribute tips and documentation.
