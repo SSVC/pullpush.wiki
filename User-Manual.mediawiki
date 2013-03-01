@@ -29,7 +29,7 @@ This is the overview diagram for the Pullpush framework.
 
 This may look complicated but this is the whole Pullpush framework.  It shows how sites are developed from initial vanilla copies of web frameworks all the way through to live sites.
 
-== Users ==
+== Development server users ==
 
 We would expect system administrators to set up and maintain Pullpush on the development server.  Then developers would each have an account on the server and would use the Pullpush scripts as required.
 
