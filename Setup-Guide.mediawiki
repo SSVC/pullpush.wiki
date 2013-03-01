@@ -1,8 +1,4 @@
 {| align="right"
-| align="center" | [[/images/pullpush_40_60.png]]
-|-
-| align="center" | '''[[Home|Home]]'''
-|-
 | align="center" | [[/images/about_40_60.png]]
 |-
 | align="center" | '''[[About-Pullpush|About PullPush]]'''
