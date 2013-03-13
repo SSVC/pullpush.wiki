@@ -118,9 +118,19 @@ And to allow members of the sudo group to run commands without a password prompt
 %sudo ALL = NOPASSWD : ALL
 </code>
 
-==== MySQL and its tools ====
+==== LAMP services ====
 
-For the currently supported project types MySQL will need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
+Apache will be installed as well as some related libraries.
+
+For the currently supported project types MySQL will also need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
+
+For the currently supported project types various PHP libraries will be needed.
+
+For Debian the following packages will set up the main LAMP services and libraries.
+
+<code>
+# apt-get install apache2-mpm-itk mysql-server php5-mysql
+</code>
 
 ==== Subversion - yes, we will use a code repository ====
 
