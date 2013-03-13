@@ -100,6 +100,14 @@ These is a list of what needs to be installed, available or set up on the develo
 
 Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to add all developers to a 'wheel' group which allows them to use sudo to carry out any root level tasks.  Not all Linux distributions install sudo by default so it my be necessary to install sudo and to grant to appropriate rights to the developers.
 
+To set up sudo on Debian run:
+
+<code>
+# apt-get install sudo
+</code>
+
+Then add the developers to the sudo group.
+
 ==== MySQL and its tools ====
 
 For the currently supported project types MySQL will need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
