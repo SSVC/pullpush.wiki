@@ -112,6 +112,12 @@ Then add the developers to the sudo group.
 # adduser developer1 sudo
 </code>
 
+And to allow members of the sudo group to run commands without a password prompt use the command visudo and add the line:
+
+<code>
+%sudo ALL = NOPASSWD : ALL
+</code>
+
 ==== MySQL and its tools ====
 
 For the currently supported project types MySQL will need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
