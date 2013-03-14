@@ -142,7 +142,15 @@ It is hoped that Pullpush is developed further to be able to work with Git repos
 
 The two currently supported project types are Drupal 6 and Drupal 7.  Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
 
-Drush needs to be installed server wide so that all Pullpush scritps can access it easily.
+Drush needs to be installed server wide so that all Pullpush scripts can access it easily.
+
+On most Linux systems Drush can be installed with:
+
+<code>
+# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | sudo tar -zxf - -C /usr/local/share
+# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
+# drush
+</code>
 
 === Setting up of Pullpush users ===
 
