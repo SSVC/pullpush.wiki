@@ -132,6 +132,22 @@ For Debian the following packages will set up the main LAMP services and librari
 # apt-get install apache2-mpm-itk mysql-server php5-mysql
 </code>
 
+After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
+
+<nowiki>
+[mysqladmin]
+user=root
+password=xxxxxx
+
+[mysql]
+user=root
+password=xxxxxx
+
+[mysqldump]
+user=root
+password=xxxxxx
+</nowiki>
+
 ==== Subversion - yes, we will use a code repository ====
 
 The current Pullpush scripts are designed to work with Subversion.  The subversion code repository could be installed on the development server although having a remote repository would provide an extra level of backup.  The subversion command line tools will need to be made available.
