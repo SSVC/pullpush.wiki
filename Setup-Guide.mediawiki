@@ -148,7 +148,9 @@ On most Linux systems Drush can be installed with:
 
 <code>
 # wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | sudo tar -zxf - -C /usr/local/share
+
 # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
+
 # drush
 </code>
 
