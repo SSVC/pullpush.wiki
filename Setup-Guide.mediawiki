@@ -129,8 +129,17 @@ For the currently supported project types various PHP libraries will be needed.
 For Debian the following packages will set up the main LAMP services and libraries.
 
 <code>
-# apt-get install apache2-mpm-itk mysql-server php5-mysql
+# apt-get install apache2-mpm-itk mysql-server php5-mysql php5-gd
 </code>
+
+There may be other packages needed dependent on the projects being hosted.
+
+For most web applications it is necessary to make sure that the mod rewrite module is enabled.  On Debian this is achieved with:
+
+<nowiki>
+# a2enmod rewrite
+# apache2ctl restart
+</nowiki>
 
 After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
 
