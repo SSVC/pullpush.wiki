@@ -195,6 +195,15 @@ The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) sh
 /usr/local/bin
 </code>
 
+This is how to install the scripts from the Github repository on a Debian server.
+
+The scripts will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
+
+<code>
+# cd /usr/local/share
+# git clone https://github.com/SSVC/pullpush.git
+</code>
+
 === Install configuration files ===
 
 It is planned to have a general configuration file at:
