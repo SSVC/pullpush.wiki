@@ -102,21 +102,21 @@ Since developers will be working with beta, deploy and livecopy versions of the 
 
 To set up sudo on Debian run:
 
-<code>
+```
 # apt-get install sudo
-</code>
+```
 
 Then add the developers to the sudo group.
 
-<code>
+```
 # adduser developer1 sudo
-</code>
+```
 
 And to allow members of the sudo group to run commands without a password prompt use the command visudo and add the line:
 
-<code>
+```
 %sudo ALL = NOPASSWD : ALL
-</code>
+```
 
 ==== LAMP services ====
 
@@ -128,22 +128,22 @@ For the currently supported project types various PHP libraries will be needed.
 
 For Debian the following packages will set up the main LAMP services and libraries.
 
-<code>
+```
 # apt-get install apache2-mpm-itk mysql-server php5-mysql php5-gd
-</code>
+```
 
 There may be other packages needed dependent on the projects being hosted.
 
 For most web applications it is necessary to make sure that the mod rewrite module is enabled.  On Debian this is achieved with:
 
-<code>
+```
 # a2enmod rewrite
 # apache2ctl restart
-</code>
+```
 
 After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
 
-<nowiki>
+```
 [mysqladmin]
 user=root
 password=xxxxxx
@@ -155,7 +155,7 @@ password=xxxxxx
 [mysqldump]
 user=root
 password=xxxxxx
-</nowiki>
+```
 
 ==== Subversion - yes, we will use a code repository ====
 
@@ -191,26 +191,26 @@ Obviously, these should be thought of as reserved names and developer accounts s
 
 The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed in a server wide location.  These would normally be installed to 
 
-<code>
+```
 /usr/local/bin
-</code>
+```
 
 This is how to install the scripts from the Github repository on a Debian server.
 
 The scripts will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
 
-<code>
+```
 # cd /usr/local/share
 # git clone https://github.com/SSVC/pullpush.git
-</code>
+```
 
 === Install configuration files ===
 
 It is planned to have a general configuration file at:
 
-<code>
+```
 /etc/pullpush/pullpush.conf
-</code>
+```
 
 but this is currently not used.
 
@@ -218,14 +218,14 @@ The project configuration files should be created by the script pushinitialsitet
 
 For each project there will be a general configuration file at:
 
-<code>
+```
 /etc/pullpush/projects/project1
-</code>
+```
 
 and this will hold details for the beta, deploy and livecopy sites.
 
 Also, each developer will have a project configuration file at:
 
-<code>
+```
 ~/.pullpush/project1
-</code>
+```
