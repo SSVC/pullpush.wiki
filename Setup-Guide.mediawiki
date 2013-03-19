@@ -211,7 +211,7 @@ etc
 We also need to set up the configuration file:
 
 ```
-# cp /usr/share/pullush/pullpush-dist.conf /etc/pullpush.conf
+# cp /usr/share/pullush/pullpush-example.conf /etc/pullpush.conf
 etc
 ```
 
