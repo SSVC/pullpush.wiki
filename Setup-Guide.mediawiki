@@ -189,12 +189,11 @@ Obviously, these should be thought of as reserved names and developer accounts s
 
 === Install Pullpush scripts ===
 
-The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed in a server wide location.  These would normally be installed to 
+The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed in a server wide location.  These would normally be installed to:
 
 ```
 /usr/local/bin
 ```
-
 This is how to install the scripts from the Github repository on a Debian server.
 
 The scripts will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
@@ -203,6 +202,20 @@ The scripts will be pulled down to the directory /usr/local/share and then links
 # cd /usr/local/share
 # git clone https://github.com/SSVC/pullpush.git
 ```
+
+```
+# ln -s /usr/share/pullush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
+# ln -s /usr/share/pullush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
+etc
+```
+We also need to set up the configuration file:
+
+```
+# cp /usr/share/pullush/pullpush-dist.conf /etc/pullpush.conf
+etc
+```
+
+
 
 === Install configuration files ===
 
