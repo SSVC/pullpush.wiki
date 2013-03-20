@@ -171,7 +171,7 @@ For the currently supported project types various PHP libraries will be needed.
 These packages were needed on a Debian server:
 
 ```
-apt-get install php5-intl php5-apc curl php5-gd 
+apt-get install php5-intl curl php5-gd 
 ```
 
 ==== Subversion - yes, we will use a code repository ====
