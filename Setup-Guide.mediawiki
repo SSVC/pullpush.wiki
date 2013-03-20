@@ -204,7 +204,6 @@ The scripts will be pulled down to the directory /usr/local/share and then links
 ```
 
 ```
-<<<<<<< HEAD
 # ln -s /usr/share/pullush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
 # ln -s /usr/share/pullush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
 
@@ -214,7 +213,8 @@ etc and then
 # chmod 755 /usr/share/pullush/pulldevfrombeta
 ```
 We also need to set up the configuration file.  First we make a copy of the file...
-=======
+
+```
 # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
 # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
 etc
@@ -229,7 +229,6 @@ etc
 ```
 
 We also need to set up the configuration file:
->>>>>>> d305dbbc9aa010f48d87035255a5b486d7c78d50
 
 ```
 # mkdir /etc/pullpush
@@ -239,7 +238,6 @@ We also need to set up the configuration file:
 ...and then change the configuration settings as required.
 
 === Install configuration files ===
-
 
 NB - This section is not finished yet.
 
