@@ -127,7 +127,7 @@ For Debian the following packages will set up the main LAMP services and librari
 Apache will be installed as well as some related libraries.
 
 ```
-# apt-get install apache2-mpm-itk mysql-server php5-mysql php5-gd
+# apt-get install apache2-mpm-itk 
 ```
 
 There may be other packages needed dependent on the projects being hosted.
@@ -142,6 +142,11 @@ For most web applications it is necessary to make sure that the mod rewrite modu
 ===== MySQL =====
 
 For the currently supported project types MySQL will also need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
+
+```
+# apt-get install mysql-server php5-mysql
+```
+
 
 After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
 
@@ -166,7 +171,7 @@ For the currently supported project types various PHP libraries will be needed.
 These packages were needed on a Debian server:
 
 ```
-php5-intl php5-apc
+apt-get install php5-intl php5-apc curl php5-gd 
 ```
 
 ==== Subversion - yes, we will use a code repository ====
