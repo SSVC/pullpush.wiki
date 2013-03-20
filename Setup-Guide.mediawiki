@@ -120,13 +120,11 @@ And to allow members of the sudo group to run commands without a password prompt
 
 ==== LAMP services ====
 
-Apache will be installed as well as some related libraries.
-
-For the currently supported project types MySQL will also need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
-
-For the currently supported project types various PHP libraries will be needed.
-
 For Debian the following packages will set up the main LAMP services and libraries.
+
+===== Apache =====
+
+Apache will be installed as well as some related libraries.
 
 ```
 # apt-get install apache2-mpm-itk mysql-server php5-mysql php5-gd
@@ -140,6 +138,10 @@ For most web applications it is necessary to make sure that the mod rewrite modu
 # a2enmod rewrite
 # apache2ctl restart
 ```
+
+===== MySQL =====
+
+For the currently supported project types MySQL will also need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
 
 After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
 
@@ -155,6 +157,16 @@ password=xxxxxx
 [mysqldump]
 user=root
 password=xxxxxx
+```
+
+===== PHP =====
+
+For the currently supported project types various PHP libraries will be needed.
+
+These packages were needed on a Debian server:
+
+```
+php5-intl php5-apc
 ```
 
 ==== Subversion - yes, we will use a code repository ====
