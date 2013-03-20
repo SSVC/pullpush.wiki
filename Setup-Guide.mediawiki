@@ -204,10 +204,19 @@ The scripts will be pulled down to the directory /usr/local/share and then links
 ```
 
 ```
-# ln -s /usr/share/pullush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
-# ln -s /usr/share/pullush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
+# ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
+# ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
 etc
 ```
+
+It is necessary to make the Pullpush scripts executable.
+
+```
+# chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
+# chmod 755 /usr/local/share/pullpush/pulldevfrombeta
+etc
+```
+
 We also need to set up the configuration file:
 
 ```
