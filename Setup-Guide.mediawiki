@@ -206,26 +206,25 @@ The scripts will be pulled down to the directory /usr/local/share and then links
 ```
 # ln -s /usr/share/pullush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
 # ln -s /usr/share/pullush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
-etc
+
+etc and then
+
+# chmod 755 /usr/share/pullush/pullinitialsitefromsource
+# chmod 755 /usr/share/pullush/pulldevfrombeta
 ```
-We also need to set up the configuration file:
+We also need to set up the configuration file.  First we make a copy of the file...
 
 ```
 # mkdir /etc/pullpush
 # cp /usr/local/share/pullpush/pullpush-example.conf /etc/pullpush/pullpush.conf
 ```
 
+...and then change the configuration settings as required.
+
 === Install configuration files ===
 
-It is planned to have a general configuration file at:
 
-```
-/etc/pullpush/pullpush.conf
-```
-
-but this is currently not used.
-
-The project configuration files should be created by the script pushinitialsitetobeta but note this this script is not available yet.
+NB - This section is not finished yet.
 
 For each project there will be a general configuration file at:
 
