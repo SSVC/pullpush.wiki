@@ -206,6 +206,10 @@ On most Linux systems Drush can be installed with:
 # drush
 ```
 
+==== Composer - very useful for PHP projects ====
+
+Composer can be used on a per project basis to manage Symfony installations and to manage PHP dependencies.  On Debian systems most of the PHP libraries are installed from the Apt package system - but PHP projects may need to have extra PHP libraries installed.  Also, Symfony can be managed with Composer to add additional bundles.
+
 === Setting up of Pullpush users ===
 
 Each developer should have a local account set up on the development server.  In addition to these accounts Pullpush needs to have some accounts set up for its own purposes - these are:
