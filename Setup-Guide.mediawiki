@@ -192,6 +192,12 @@ For Symfony it is necessary to set the timezone in the /etc/php5/apache2/php.ini
 date.timezone = Europe/London
 ```
 
+Also for Symfony the package PHP APC is recommended.  In Debian this is installed with:
+
+```
+# apt-get install php-apc
+```
+
 ==== Subversion - yes, we will use a code repository ====
 
 The current Pullpush scripts are designed to work with Subversion.  The subversion code repository could be installed on the development server although having a remote repository would provide an extra level of backup.  The subversion command line tools will need to be made available.
