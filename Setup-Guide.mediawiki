@@ -186,6 +186,12 @@ was set in
 /etc/php5/cli/conf.d/suhosin.ini
 ```
 
+For Symfony it is necessary to set the timezone in the /etc/php5/apache2/php.ini file.  For example add the line:
+
+```
+date.timezone = Europe/London
+```
+
 ==== Subversion - yes, we will use a code repository ====
 
 The current Pullpush scripts are designed to work with Subversion.  The subversion code repository could be installed on the development server although having a remote repository would provide an extra level of backup.  The subversion command line tools will need to be made available.
