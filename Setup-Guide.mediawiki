@@ -23,13 +23,15 @@ The Pullpush framework needs to be set up on a development server.  It is planne
 
 To enable it to work on a range of platforms it is based on using common tools and a widely available scripting language.  Enhancements may need to be made to accommodate different server platforms.
 
-To make it easier to work with a wide range of projects Pullpush groups projects by project type.  Currently the two supported project types are Drupal 6 and Drupal 7.
+To make it easier to work with a wide range of projects Pullpush groups projects by project type.  Currently the three supported project types are Drupal 6, Drupal 7 and Symfony.  
 
-== Overview - general points about the Pullpush setup ==
+It should be noted that Symfony is a lightweight framework and does not depend on having a database.  Therefore, the Symfony project type should be usable for most other lightweight frameworks.
+
+== Overview - General points about the Pullpush setup ==
 
 As Pullpush is designed to be generic we will explain some general principles of how it is set up.
 
-=== Development server - this is where we install Pullpush ===
+=== Development server - This is where we install Pullpush ===
 
 The Pullpush framework is designed to be deployed on a dedicated development server.  Very often developers will develop sites locally on a laptop or PC and then push changes/updates/etc up to a live server.  The Pullpush framework has been designed to encourage developers to work in a more collaborative way.  By working to a common beta version there is an emphasis on atomic and documented updates which are easily listed in a change log.
 
@@ -39,11 +41,11 @@ It is important to note that the development server needs to be a substantial ma
 
 Obviously, projects benefit from having ticket and documentation systems available.  Project managers particularly appreciate ticket systems which enable them to review project feature requests and to be able to prioritise these requests.  As a suggestion there is an open source documenation and ticket system which is built on the Drupal framework available from [http://drupal.org/project/openatrium Open Atrium].  This can be easily installed on to a Pullpush development server which is using the LAMP stack.
 
-=== Server platform - what can Pullpush run on? ===
+=== Server platform - What can Pullpush run on? ===
 
 Pullpush is based on scripts written in the [http://en.wikipedia.org/wiki/Bash_(Unix_shell) bash] scripting language.  Theoretically this means that Pullpush can be deployed on any platform which supports Bash.  However, Pullpush has been primarily been developed on the [http://en.wikipedia.org/wiki/LAMP_(software_bundle) LAMP] stack.
 
-==== LAMP - what we all use ====
+==== LAMP - What we all use ====
 
 Pullpush has been developed to be used primarily on the LAMP stack.
 
