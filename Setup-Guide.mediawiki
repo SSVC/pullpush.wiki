@@ -21,13 +21,13 @@
 
 The Pullpush framework needs to be set up on a development server.  It is planned that Pullpush should be fairly generic and should be able to work on a wide range of platforms and be used for a variety of projects.
 
-To enable it to work on a range of platforms it is based on using common tools and a widely available scripting language.  Enhancements may need to be made to accommodate different server platforms.
+To enable it to work on a range of platforms it is based on common tools and a widely available scripting language.  Enhancements may need to be made to accommodate different server platforms.
 
 To make it easier to work with a wide range of projects Pullpush groups projects by project type.  Currently the three supported project types are Drupal 6, Drupal 7 and Symfony.  
 
 It should be noted that Symfony is a lightweight framework and does not depend on having a database.  Therefore, the Symfony project type should be usable for most other lightweight frameworks.
 
-== Overview - General points about the Pullpush setup ==
+== Overview and general principles ==
 
 As Pullpush is designed to be generic we will explain some general principles of how it is set up.
 
@@ -92,8 +92,6 @@ Each project set up will have its project type set in its configuration file.
 
 At some point it is hoped that Pullpush should be packaged up for the main Linux distributions.  In the meantime Pullpush and its requirements will need to be installed manually.
 
-It is hoped that an installation script could be developed soon.  This would first of all check that the Pullpush dependencies are all available and then set up the users and the scripts.
-
 === Pullpush prerequisites - what does Pullpush need? ===
 
 These is a list of what needs to be installed, available or set up on the development server so that the Pullpush scripts can do their work.
@@ -102,31 +100,37 @@ These is a list of what needs to be installed, available or set up on the develo
 
 Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to add all developers to a 'wheel' group which allows them to use sudo to carry out any root level tasks.  Not all Linux distributions install sudo by default so it my be necessary to install sudo and to grant to appropriate rights to the developers.
 
+===== Debian setup =====
+
 To set up sudo on Debian run:
 
 ```
 # apt-get install sudo
 ```
 
-Then add the developers to the sudo group.
-
-```
-# adduser developer1 sudo
-```
-
-And to allow members of the sudo group to run commands without a password prompt use the command visudo and add the line:
+To allow members of the sudo group to run commands without a password prompt use the command visudo and add the line:
 
 ```
 %sudo ALL = NOPASSWD : ALL
 ```
 
+Then when adding a developer add them to the sudo group.
+
+```
+# adduser developer1 sudo
+```
+
 ==== LAMP services ====
 
-For Debian the following packages will set up the main LAMP services and libraries.
+The main LAMP components will need to be installed and set up.
 
 ===== Apache =====
 
-Apache will be installed as well as some related libraries.
+Pullpush has been developed to work on the Apache web server.  Other web servers may be added at a later date.
+
+====== Debian set up ======
+
+For Debian we are going to recommend using the ITK version of Apache.  This means that the Apache web server can be set to run as particular user account for each vhost.  So a web application's files can be kept under a server user account and the web server can be set to run as that user for that particular vhost.
 
 ```
 # apt-get install apache2-mpm-itk 
@@ -148,7 +152,6 @@ For the currently supported project types MySQL will also need to be installed. 
 ```
 # apt-get install mysql-server php5-mysql
 ```
-
 
 After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
 
