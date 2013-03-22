@@ -198,6 +198,14 @@ Also for Symfony the package PHP APC is recommended.  In Debian this is installe
 # apt-get install php-apc
 ```
 
+and is is recommended to turn off PHP short tags by setting:
+
+```
+short_open_tag = Off
+```
+
+in ```/etc/php5/apache2/php.ini```
+
 ==== Subversion - yes, we will use a code repository ====
 
 The current Pullpush scripts are designed to work with Subversion.  The subversion code repository could be installed on the development server although having a remote repository would provide an extra level of backup.  The subversion command line tools will need to be made available.
