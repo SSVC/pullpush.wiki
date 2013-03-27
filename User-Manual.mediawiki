@@ -129,6 +129,12 @@ Although the idea is that an initial site will be pushed up the chain and a beta
 
 NB - An initial site could also be created as a copy from an existing site.  This is very important as it means that site which have already been developed can be brought into a Pullpush development server and then developed using the full set of Pullpush tools.
 
+'''Usage'''
+
+```
+$ pullinitialsitefromsource <project type> <initial site name>
+```
+
 === pushinitialsitetobeta ===
 
 [[/images/pushinitialsitetobeta.png]]
