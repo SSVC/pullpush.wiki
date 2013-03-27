@@ -280,31 +280,19 @@ The scripts will be pulled down to the directory /usr/local/share and then links
 ```
 
 ```
-# ln -s /usr/share/pullush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
-# ln -s /usr/share/pullush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
-
-etc and then
-
-# chmod 755 /usr/share/pullush/pullinitialsitefromsource
-# chmod 755 /usr/share/pullush/pulldevfrombeta
-```
-We also need to set up the configuration file.  First we make a copy of the file...
-
-```
 # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
+# ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
 # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
-etc
 ```
-
-It is necessary to make the Pullpush scripts executable.
-
+etc and then
 ```
 # chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
+# chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
 # chmod 755 /usr/local/share/pullpush/pulldevfrombeta
-etc
 ```
+=== Install configuration files ===
 
-We also need to set up the configuration file:
+Set up the global configuration file.  First we make a copy of the file...
 
 ```
 # mkdir /etc/pullpush
@@ -313,20 +301,4 @@ We also need to set up the configuration file:
 
 ...and then change the configuration settings as required.
 
-=== Install configuration files ===
-
-NB - This section is not finished yet.
-
-For each project there will be a general configuration file at:
-
-```
-/etc/pullpush/projects/project1
-```
-
-and this will hold details for the beta, deploy and livecopy sites.
-
-Also, each developer will have a project configuration file at:
-
-```
-~/.pullpush/project1
-```
+Other configuration files will be created by the scripts.
