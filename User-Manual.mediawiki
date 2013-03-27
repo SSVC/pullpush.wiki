@@ -135,6 +135,15 @@ NB - An initial site could also be created as a copy from an existing site.  Thi
 $ pullinitialsitefromsource <project type> <initial site name>
 ```
 
+The current project types which can be used are:
+
+* drupal7 - A Drupal 7 site
+* drupal6 - A Drupal 6 site
+* symfonymysql - A Symfony framework with a MySQL database available for use.
+* phpmysql - No framework is installed - just a single PHP placeholder file and a MySQL database available to be used.
+
+
+
 === pushinitialsitetobeta ===
 
 [[/images/pushinitialsitetobeta.png]]
