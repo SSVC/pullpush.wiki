@@ -100,7 +100,7 @@ These is a list of what needs to be installed, available or set up on the develo
 
 Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to add all developers to a 'wheel' group which allows them to use sudo to carry out any root level tasks.  Not all Linux distributions install sudo by default so it my be necessary to install sudo and to grant to appropriate rights to the developers.
 
-===== Debian setup =====
+''' Debian setup '''
 
 To set up sudo on Debian run:
 
@@ -128,7 +128,7 @@ The main LAMP components will need to be installed and set up.
 
 Pullpush has been developed to work on the Apache web server.  Other web servers may be added at a later date.
 
-====== Debian set up ======
+''' Debian setup '''
 
 For Debian we are going to recommend using the ITK version of Apache.  This means that the Apache web server can be set to run as particular user account for each vhost.  So a web application's files can be kept under a server user account and the web server can be set to run as that user for that particular vhost.
 
@@ -252,6 +252,16 @@ Each developer should have a local account set up on the development server.  In
 * livecopy - this is the user account which holds sites which are copies of the current live site.  These are used to extract the live data from.
 
 Obviously, these should be thought of as reserved names and developer accounts should not use these names.
+
+'''Debian setup'''
+
+The users would be set up on Debian with:
+
+```
+# adduser --disabled-login --gecos "" beta
+# adduser --disabled-login --gecos "" deploy
+# adduser --disabled-login --gecos "" livecopy
+```
 
 === Install Pullpush scripts ===
 
