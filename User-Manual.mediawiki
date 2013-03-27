@@ -142,7 +142,7 @@ The current project types which can be used are:
 * symfonymysql - A Symfony framework with a MySQL database available for use.
 * phpmysql - No framework is installed - just a single PHP placeholder file and a MySQL database available to be used.
 
-
+The initial site name is used in the URL and database name and should be shorter than sixteen characters.
 
 === pushinitialsitetobeta ===
 
