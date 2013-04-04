@@ -217,6 +217,118 @@ The current Pullpush scripts are designed to work with Subversion.  The subversi
 
 It is hoped that Pullpush is developed further to be able to work with Git repositories.
 
+''' Debian setup '''
+
+This is now to set up Subversion on Debian and to enable access via HTTP.
+
+```
+# apt-get install subversion libapache2-svn
+```
+
+Then we are going to create an initial repository.  This repository is going to be mainly accessed via HTTP.
+
+```
+# mkdir /var/lib/svn
+# chown -R www-data:www-data /var/lib/svn
+```
+
+Then edit /etc/apache2/mods-available/dav_svn.conf to show:
+
+```
+# dav_svn.conf - Example Subversion/Apache configuration
+#                                                                                                                                                                                        
+# For details and further options see the Apache user manual and
+# the Subversion book.
+#                                                                                                                                                                                        
+# NOTE: for a setup with multiple vhosts, you will want to do this
+# configuration in /etc/apache2/sites-available/*, not here.
+
+# <Location URL> ... </Location>
+# URL controls how the repository appears to the outside world.
+# In this example clients access the repository as http://hostname/svn/
+# Note, a literal /svn should NOT exist in your document root.
+<Location /svn>
+
+  # Uncomment this to enable the repository
+  DAV svn
+
+  # Set this to the path to your repository
+  #SVNPath /var/lib/svn
+  # Alternatively, use SVNParentPath if you have multiple repositories under
+  # under a single directory (/var/lib/svn/repo1, /var/lib/svn/repo2, ...).
+  # You need either SVNPath and SVNParentPath, but not both.
+  SVNParentPath /var/lib/svn
+
+  # Access control is done at 3 levels: (1) Apache authentication, via
+  # any of several methods.  A "Basic Auth" section is commented out
+  # below.  (2) Apache <Limit> and <LimitExcept>, also commented out
+  # below.  (3) mod_authz_svn is a svn-specific authorization module
+  # which offers fine-grained read/write access control for paths
+  # within a repository.  (The first two layers are coarse-grained; you
+  # can only enable/disable access to an entire repository.)  Note that
+  # mod_authz_svn is noticeably slower than the other two layers, so if
+  # you don't need the fine-grained control, don't configure it.
+
+  # Basic Authentication is repository-wide.  It is not secure unless
+  # you are using https.  See the 'htpasswd' command to create and
+  # manage the password file - and the documentation for the
+  # 'auth_basic' and 'authn_file' modules, which you will need for this
+  # (enable them with 'a2enmod').
+  AuthType Basic
+  AuthName "Subversion Repository"
+  AuthUserFile /etc/apache2/dav_svn.passwd
+
+  Require valid-user
+
+  # To enable authorization via mod_authz_svn
+  #AuthzSVNAccessFile /etc/apache2/dav_svn.authz
+
+  # The following three lines allow anonymous read, but make
+  # committers authenticate themselves.  It requires the 'authz_user'
+  # module (enable it with 'a2enmod').
+  #<LimitExcept GET PROPFIND OPTIONS REPORT>
+    #Require valid-user
+  #</LimitExcept>
+
+</Location>
+
+```
+
+At this point it is worth checking that the auth_basic, authn_file and dav_svn modules are enabled.  It looks like the dav_svn module is enabled when the package was installed.
+
+Restart Apache to make sure all the modules are available.
+
+```
+# apache2ctl restart
+```
+
+Create an initial user for the repository as this will create the password file.  Use the server admin account to set up the first user if needed.
+
+```
+# htpasswd -c /etc/apache2/dav_svn.passwd serveradmin
+```
+
+Then carry out a test of the Subversion server with:
+
+```
+# svnadmin create /var/lib/svn/test1
+# chown -R www-data:www-data /var/lib/svn/test1
+```
+
+Login as a local user and checkout the test repository.
+
+```
+$ svn co http://localhost/svn/test1
+```
+
+As a check the repository should be available for viewing at:
+
+```
+http://localhost/svn/test1
+```
+
+Please note - this test repository should be left in as it will be used during the user set up to store the SVN password.
+
 ==== Drush - the Swiss army knife for Drupal ====
 
 The two currently supported project types are Drupal 6 and Drupal 7.  Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
@@ -262,6 +374,19 @@ The users would be set up on Debian with:
 # adduser --disabled-login --gecos "" deploy
 # adduser --disabled-login --gecos "" livecopy
 ```
+
+Users should also have their Subversion passwords set up with:
+
+```
+# su - username
+$ mkdir ~/tmp
+$ cd ~/tmp
+$ svn co http://localhost/svn/test1
+```
+
+When prompted the password should be supplied and stored.
+
+This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework works.
 
 === Install Pullpush scripts ===
 

@@ -142,7 +142,14 @@ The current project types which can be used are:
 * symfonymysql - A Symfony framework with a MySQL database available for use.
 * phpmysql - No framework is installed - just a single PHP placeholder file and a MySQL database available to be used.
 
-The initial site name is used in the URL and database name and should be shorter than sixteen characters.
+'''Setting up an initial site from an existing site'''
+
+It is possible to install any existing site as the initial site.  There are a couple of rules which need to be followed so that the initial site can be pushed up as a beta site.
+
+* The initial site name should be used as the directory name under /home/initial_sites/.
+* The database should be named as <username>initialsite<initialsitename>.
+
+It may be best to use the basic template of phpmysql to set up an initial site and then use the database created and the vhost created when importing the existing site.
 
 === pushinitialsitetobeta ===
 
