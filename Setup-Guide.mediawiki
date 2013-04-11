@@ -403,7 +403,7 @@ This is not ideal - but the password is stored in a way which means that it is n
 Also. an extra directory should be created under the livecopy user account at:
 
 ```
-/home/livecopy/datadumps
+/home/livecopy/data_dumps
 ```
 
 and this directory should be owned by the user livecopy.
