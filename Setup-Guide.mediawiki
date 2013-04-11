@@ -108,10 +108,13 @@ To set up sudo on Debian run:
 # apt-get install sudo
 ```
 
-To allow members of the sudo group to run commands without a password prompt use the command visudo and add the line:
+To allow members of the sudo group to run commands as other users without a password prompt use the command visudo and add the lines:
 
 ```
 %sudo ALL = NOPASSWD : ALL
+%sudo ALL = (beta) NOPASSWD : ALL
+%sudo ALL = (deploy) NOPASSWD : ALL
+%sudo ALL = (livecopy) NOPASSWD : ALL
 ```
 
 Then when adding a developer add them to the sudo group.
@@ -302,7 +305,7 @@ Restart Apache to make sure all the modules are available.
 # apache2ctl restart
 ```
 
-Create an initial user for the repository as this will create the password file.  Use the server admin account to set up the first user if needed.
+Create an initial user for the repository as this will create the password file.  Use the server admin account to set up the first user if needed.  This is being carried out here so that the commands in the later parts of this document do not have the '-c' set otherwise the password file would be recreated and the earlier passwords would be lost.
 
 ```
 # htpasswd -c /etc/apache2/dav_svn.passwd serveradmin
@@ -373,9 +376,18 @@ The users would be set up on Debian with:
 # adduser --disabled-login --gecos "" beta
 # adduser --disabled-login --gecos "" deploy
 # adduser --disabled-login --gecos "" livecopy
+# adduser --disabled-login --gecos "" developer1
+# adduser --disabled-login --gecos "" developer2
 ```
 
 Users should also have their Subversion passwords set up with:
+
+
+```
+# htpasswd /etc/apache2/dav_svn.passwd username
+```
+
+and then they should have their Subversion passwords saved with:
 
 ```
 # su - username
@@ -387,6 +399,14 @@ $ svn co http://localhost/svn/test1
 When prompted the password should be supplied and stored.
 
 This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework works.
+
+Also. an extra directory should be created under the livecopy user account at:
+
+```
+/home/livecopy/datadumps
+```
+
+and this directory should be owned by the user livecopy.
 
 === Install Pullpush scripts ===
 
