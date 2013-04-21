@@ -376,18 +376,20 @@ The users would be set up on Debian with:
 # adduser --disabled-login --gecos "" beta
 # adduser --disabled-login --gecos "" deploy
 # adduser --disabled-login --gecos "" livecopy
-# adduser --disabled-login --gecos "" developer1
-# adduser --disabled-login --gecos "" developer2
+# adduser developer1
+# adduser developer2
 ```
 
 Users should also have their Subversion passwords set up with:
 
 
 ```
-# htpasswd /etc/apache2/dav_svn.passwd username
+# htpasswd /etc/apache2/dav_svn.passwd developer1
+# htpasswd /etc/apache2/dav_svn.passwd developer2
+# htpasswd /etc/apache2/dav_svn.passwd developer3
 ```
 
-and then they should have their Subversion passwords saved with:
+and then they should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
 
 ```
 # su - username
@@ -396,28 +398,30 @@ $ cd ~/tmp
 $ svn co http://localhost/svn/test1
 ```
 
-When prompted the password should be supplied and stored.
+This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework can function.
 
-This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework works.
-
-Also. an extra directory should be created under the livecopy user account at:
+Also. an extra directory should be created under the livecopy user account as per:
 
 ```
-/home/livecopy/data_dumps
+# su - livecopy
+$ mkdir /home/livecopy/data_dumps
 ```
 
-and this directory should be owned by the user livecopy.
+Make sure this directory is owned by the user livecopy.
 
 === Install Pullpush scripts ===
 
-The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed in a server wide location.  These would normally be installed to:
+The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed on to the server.  The main scripts should be made available in a server wide location such as /usr/share/bin and the other files should be made available as well.
+
+''' Debian setup '''
+
+On Debian the Pullpush files should normally be installed into:
 
 ```
-/usr/local/bin
+/usr/local/share/pullpush
 ```
-This is how to install the scripts from the Github repository on a Debian server.
 
-The scripts will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
+The Pullpush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
 
 ```
 # cd /usr/local/share
@@ -428,12 +432,22 @@ The scripts will be pulled down to the directory /usr/local/share and then links
 # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
 # ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
 # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
+# ln -s /usr/local/share/pullpush/pushdevtobeta /usr/local/bin/pushdevtobeta
+# ln -s /usr/local/share/pullpush/pulldeployfrombeta /usr/local/bin/pulldeployfrombeta
+# ln -s /usr/local/share/pullpush/pulllivecopyfromdatadump /usr/local/bin/pulllivecopyfromdatadump
+# ln -s /usr/local/share/pullpush/pushlivecopydataintodeploy /usr/local/bin/pushlivecopydataintodeploy
+# ln -s /usr/local/share/pullpush/pushdeploytodatadump /usr/local/bin/pushdeploytodatadump
 ```
 etc and then
 ```
 # chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
 # chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
 # chmod 755 /usr/local/share/pullpush/pulldevfrombeta
+# chmod 755 /usr/local/share/pullpush/pushdevtobeta
+# chmod 755 /usr/local/share/pullpus/pulldeployfrombeta
+# chmod 755 /usr/local/share/pullpush/pulllivecopyfromdatadump
+# chmod 755 /usr/local/share/pullpush/pushlivecopydataintodeploy
+# chmod 755 /usr/local/share/pullpush/pushdeploytodatadump
 ```
 === Install configuration files ===
 
