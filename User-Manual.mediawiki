@@ -17,6 +17,18 @@
 |}
 
 
+== IMPORTANT ==
+
+The scripts are designed to work with four project types; drupal7, drupal6, symfonymysql and phpmysql.  They are also designed to work with two server types; debian and sles - and two Apache types; ITK and non-ITK.
+
+Please note, currently only drupal7 on debian with Apache type ITK is fully supported in all the scripts.
+
+It will not take much work to complete the scripts for all four project types and for both server types and for both Apache types - but this has not yet been completed.
+
+It is planned that these scripts can be expanded to handle other project types (codeignighter, zend etc) and other server types.
+
+Currently, please look closely at the scripts to see how they suit your needs.
+
 == Introduction ==
 
 This manual is intended to be used by site developers and system administrators to manage development and deployment of web applications.  The Pullpush framework should be set up on a development server as described in the [[Setup-Guide|Setup Guide]]
