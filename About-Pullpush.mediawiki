@@ -53,7 +53,7 @@ An important point to note is that the initial site could be pulled down as a va
 This diagram gives an overview of the framework and processes.  More details are available in the [[Setup-Guide|Setup Guide]] and the [[User-Manual|User Manual]].
 
 : NB - The names in bold next to the arrows are the script names.
-: NB - A key script is pushlivecopydataintodeploy - which means 'push live copy data into deploy'.  For Drupal sites this step installs and then uses the Drupal module http://drupal.org/project/data_export_import.  This module enables the three main Drupal data types of users, taxonomy terms and nodes to be exported from one site and imported into another one.
+: NB - A key script is pushlivecopydataintodeploy - which means 'push live copy data into deploy'.  For Drupal sites this step installs and then uses the Drupal module [[http://drupal.org/project/data_export_import|Data Export Import]].  This module enables the three main Drupal data types of users, taxonomy terms and nodes to be exported from one site and imported into another one.
 
 [[/images/pullpush_overview8_2.png]]
 
