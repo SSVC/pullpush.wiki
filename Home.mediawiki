@@ -2,6 +2,8 @@
 
 Welcome to '''PullPush''' - a web application development and deployment framework.
 
+Currently this framework is working fully for Drupal 7 but other project types such as Drupal 6 and Symfony are mostly completed as well.
+
 This wiki is the main source of documentation for the PullPush system.
 
 == Quick navigation ==
