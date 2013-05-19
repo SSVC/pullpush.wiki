@@ -498,7 +498,7 @@ etc and then
 # chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
 # chmod 755 /usr/local/share/pullpush/pulldevfrombeta
 # chmod 755 /usr/local/share/pullpush/pushdevtobeta
-# chmod 755 /usr/local/share/pullpus/pulldeployfrombeta
+# chmod 755 /usr/local/share/pullpush/pulldeployfrombeta
 # chmod 755 /usr/local/share/pullpush/pulllivecopyfromdatadump
 # chmod 755 /usr/local/share/pullpush/pushlivecopydataintodeploy
 # chmod 755 /usr/local/share/pullpush/pushdeploytodatadump
