@@ -79,6 +79,8 @@ Pullpush currently supports two Drupal project types and these normally use MySQ
 
 Pullpush could be enhanced to use generic tools to manipulate MySQL and this would mean that other project types could be added.
 
+At this point it would be an idea to install the 'phpmyadmin' package as this will install various packages which are needed for a Debian LAMP server.
+
 ===== PHP - and CSS and Javascript as well =====
 
 The files which are used in a web application are usually contain code written in a particular language.  Many different languages are used for building web applications with PHP being one of the most popular.  As well as the primary code files other file types are used such as CSS for styling and Javascript which is used to add client side (browser) functionality.
