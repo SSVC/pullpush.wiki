@@ -231,7 +231,7 @@ For the currently supported project types various PHP libraries will be needed.
 These packages were needed on a Debian server:
 
 ```
-apt-get install php5-intl curl php5-gd 
+apt-get install php5-intl curl php5-gd php-apc
 ```
 
 The tool Composer will be used to manage PHP dependencies in the Symfony projects.  To be able to used this tool the value:
@@ -252,13 +252,7 @@ For Symfony it is necessary to set the timezone in the /etc/php5/apache2/php.ini
 date.timezone = Europe/London
 ```
 
-Also for Symfony the package PHP APC is recommended.  In Debian this is installed with:
-
-```
-# apt-get install php-apc
-```
-
-and is is recommended to turn off PHP short tags by setting:
+For Symfony it is recommended to turn off PHP short tags by setting:
 
 ```
 short_open_tag = Off
