@@ -234,6 +234,12 @@ These packages were needed on a Debian server:
 apt-get install php5-intl curl php5-gd php-apc
 ```
 
+on wheezy these packages may be needed as well:
+
+```
+curl php5-cli php5-gd php5-intl php5-mcrypt
+```
+
 The tool Composer will be used to manage PHP dependencies in the Symfony projects.  To be able to used this tool the value:
 
 ```
