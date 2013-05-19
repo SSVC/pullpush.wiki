@@ -124,9 +124,49 @@ To allow members of the sudo group to run commands as other users without a pass
 
 ```
 %sudo ALL = NOPASSWD : ALL
+
 %sudo ALL = (beta) NOPASSWD : ALL
 %sudo ALL = (deploy) NOPASSWD : ALL
 %sudo ALL = (livecopy) NOPASSWD : ALL
+```
+
+This is a sample sudo configuration file:
+
+```
+#
+# This file MUST be edited with the 'visudo' command as root.
+#
+# Please consider adding local content in /etc/sudoers.d/ instead of
+# directly modifying this file.
+#
+# See the man page for details on how to write a sudoers file.
+#
+Defaults        env_reset
+Defaults        mail_badpass
+Defaults        secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Host alias specification
+
+# User alias specification
+
+# Cmnd alias specification
+
+# User privilege specification
+root    ALL=(ALL:ALL) ALL
+
+# Allow members of group sudo to execute any command
+
+# Lines adjusted from the standard wheezy setup. 
+# %sudo ALL=(ALL:ALL) ALL
+%sudo ALL = NOPASSWD : ALL
+
+%sudo ALL = (beta) NOPASSWD : ALL
+%sudo ALL = (deploy) NOPASSWD : ALL
+%sudo ALL = (livecopy) NOPASSWD : ALL
+
+# See sudoers(5) for more information on "#include" directives:
+
+#includedir /etc/sudoers.d
 ```
 
 Then when adding a developer add them to the sudo group.
