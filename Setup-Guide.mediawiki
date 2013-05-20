@@ -438,12 +438,15 @@ Users should also have their Subversion passwords set up with:
 
 
 ```
+# htpasswd /etc/apache2/dav_svn.passwd beta
+# htpasswd /etc/apache2/dav_svn.passwd deploy
+# htpasswd /etc/apache2/dav_svn.passwd livecopy
 # htpasswd /etc/apache2/dav_svn.passwd developer1
 # htpasswd /etc/apache2/dav_svn.passwd developer2
 # htpasswd /etc/apache2/dav_svn.passwd developer3
 ```
 
-and then they should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
+and then all accounts should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
 
 ```
 # su - username
