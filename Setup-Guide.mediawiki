@@ -190,8 +190,12 @@ Pullpush has been developed to work on the Apache web server.  Other web servers
 For Debian we are going to recommend using the ITK version of Apache.  This means that the Apache web server can be set to run as particular user account for each vhost.  So a web application's files can be kept under a server user account and the web server can be set to run as that user for that particular vhost.
 
 ```
-# apt-get install apache2-mpm-itk 
+# apt-get install apache2-mpm-itk libapache2-mod-php5
 ```
+
+NB - It's worth mentioning at this point that the specific installation of libapache2-mod-php5 is important.  If the package libapache2-mod-php5filter is installed then Drupal sites will not be able to run.  The bug has been reported at:
+
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=709023
 
 There may be other packages needed dependent on the projects being hosted.
 
