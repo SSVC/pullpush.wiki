@@ -450,8 +450,7 @@ and then all accounts should have their Subversion passwords saved.  This is ach
 
 ```
 # su - username
-$ mkdir ~/tmp
-$ cd ~/tmp
+$ mkdir ~/tmp && cd ~/tmp
 $ svn co http://localhost/svn/test1
 ```
 
