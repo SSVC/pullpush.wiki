@@ -219,6 +219,10 @@ The second use for the script is as the first stage of the deployment process.  
 
 This script is part of the deployment process.
 
+NB - For each project the livecopy will need to be set up for the first time by using the archive copy produced by the script pushdeploytodatadump.  This is to ensure that the livecopy site has its settings.php file set up.  This means that it is necessary to copy the file with _archive_ in its name from /home/deploy/data_dumps to /home/livecopy/data_dumps.  This means that the settings.php file will contain any custom settings from the deploy copy - this may or may not be what was needed and may need to be adjusted manually depending what settings are in the live site.  
+
+In reality, the settings should not be too different between the existing live site and the new site which has been developed.
+
 A live copy of the site would previsously have been dumped out to dump files which would have been uploaded to the dev server.  These dump files would normally be put into a directory under the livecopy user.
 
 This script then simply creates a copy of this live site on the dev server.  This is set up so that live data can be then be extracted to be merged into the deploy caopy.
