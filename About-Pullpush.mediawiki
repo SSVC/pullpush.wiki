@@ -55,7 +55,7 @@ This diagram gives an overview of the framework and processes.  More details are
 : NB - The names in bold next to the arrows are the script names.
 : NB - A key script is pushlivecopydataintodeploy - which means 'push live copy data into deploy'.  For Drupal sites this step installs and then uses the Drupal module [http://drupal.org/project/data_export_import Data Export Import].  This module enables the three main Drupal data types of users, taxonomy terms and nodes to be exported from one site and imported into another one.
 
-[[/images/pullpush_overview8_2.png]]
+[[/images/pullpush_overview.png]]
 
 === Web applications are everywhere ===
 
