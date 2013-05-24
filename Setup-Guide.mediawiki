@@ -399,7 +399,7 @@ Drush needs to be installed server wide so that all Pullpush scripts can access 
 On most Linux systems Drush can be installed with:
 
 ```
-# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | sudo tar -zxf - -C /usr/local/share
+# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
 # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
 # drush
 ```
