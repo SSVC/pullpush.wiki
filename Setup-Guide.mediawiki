@@ -171,7 +171,7 @@ root    ALL=(ALL:ALL) ALL
 #includedir /etc/sudoers.d
 ```
 
-Then when adding a developer add them to the sudo group.
+Then when adding a developer they can be added to the sudo group and this will allow them to run su without restrictions.
 
 ```
 # adduser developer1 sudo
@@ -459,6 +459,13 @@ $ svn co http://localhost/svn/test1
 ```
 
 This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework can function.
+
+Each developer account will need to be added to the sudo group so that they can run su without any restrictions.
+
+```
+# adduser developer1 sudo
+```
+
 
 Also. an extra directory should be created under the livecopy user account as per:
 
