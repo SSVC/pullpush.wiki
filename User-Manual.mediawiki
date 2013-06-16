@@ -1,3 +1,4 @@
+<div style="text-align:right;">
 {| align="right"
 | align="center" | [[/images/about_40_60.png]]
 |-
@@ -15,7 +16,7 @@
 |-
 | align="center" | '''[[User-Manual|User Manual]]'''
 |}
-
+</div>
 
 == IMPORTANT ==
 
