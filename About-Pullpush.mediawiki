@@ -1,9 +1,9 @@
 {| style="text-align: center; color: green;"
-| '''[[Home|Home]]''' 
-| '''[[About-Pullpush|About PullPush]]''' 
-| '''[[Community|Community]]''' 
-| '''[[Setup-Guide|Setup Guide]]''' 
-| '''[[User-Manual|User Manual]]'''
+! '''[[Home|Home]]''' 
+! '''[[About-Pullpush|About PullPush]]''' 
+! '''[[Community|Community]]''' 
+! '''[[Setup-Guide|Setup Guide]]''' 
+! '''[[User-Manual|User Manual]]'''
 |}
 
 
