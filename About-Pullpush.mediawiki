@@ -20,6 +20,19 @@
 | align="center" | '''[[User-Manual|User Manual]]'''
 |}
 
+
+{|
+| align="center" | '''[[About-Pullpush|About PullPush]]'''
+| align="center" | '''[[Community|Community]]'''
+| align="center" | '''[[Setup-Guide|Setup Guide]]'''
+| align="center" | '''[[User-Manual|User Manual]]'''
+|-
+| align="center" | [[/images/about_100_100.png]]
+| align="center" | [[/images/community_100_100.png]]
+| align="center" | [[/images/setup_100_100.png]]
+| align="center" | [[/images/manual_100_100.png]]
+|}
+
 == IMPORTANT ==
 
 The scripts are designed to work with four project types; drupal7, drupal6, symfonymysql and phpmysql.  They are also designed to work with two server types; debian and sles - and two Apache types; ITK and non-ITK.
