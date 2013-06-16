@@ -1,11 +1,10 @@
-{| style="color: black; background-color: #ffffcc;"
+{|
 ! '''[[Home|Home]]''' 
 ! '''[[About-Pullpush|About PullPush]]''' 
 ! '''[[Community|Community]]''' 
 ! '''[[Setup-Guide|Setup Guide]]''' 
 ! '''[[User-Manual|User Manual]]'''
 |}
-
 
 == IMPORTANT ==
 
