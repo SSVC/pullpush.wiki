@@ -1,4 +1,4 @@
-{| class="wikitable"
+{| style="text-align: center; color: green;"
 | '''[[Home|Home]]''' 
 | '''[[About-Pullpush|About PullPush]]''' 
 | '''[[Community|Community]]''' 
