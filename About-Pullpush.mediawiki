@@ -1,5 +1,5 @@
 {|
-| style="background-color:red; color:white" | '''[[Home|Home]]''' 
+| '''[[Home|Home]]''' 
 | '''[[About-Pullpush|About PullPush]]''' 
 | '''[[Community|Community]]''' 
 | '''[[Setup-Guide|Setup Guide]]''' 
