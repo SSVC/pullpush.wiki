@@ -1,4 +1,4 @@
-{| style="text-align: center; color: green;"
+{| style="color: black; background-color: #ffffcc;"
 ! '''[[Home|Home]]''' 
 ! '''[[About-Pullpush|About PullPush]]''' 
 ! '''[[Community|Community]]''' 
