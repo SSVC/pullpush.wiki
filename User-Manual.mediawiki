@@ -4,10 +4,10 @@
 | align="center" | '''[[Setup-Guide|Setup Guide]]'''
 | align="center" | '''[[User-Manual|User Manual]]'''
 |-
-| align="center" | [[/images/about_100_100.png]]
-| align="center" | [[/images/community_100_100.png]]
-| align="center" | [[/images/setup_100_100.png]]
-| align="center" | [[/images/manual_100_100.png]]
+| align="center" | [[/images/about_40_60.png]]
+| align="center" | [[/images/community_40_60.png]]
+| align="center" | [[/images/setup_40_60.png]]
+| align="center" | [[/images/manual_40_60.png]]
 |}
 
 
