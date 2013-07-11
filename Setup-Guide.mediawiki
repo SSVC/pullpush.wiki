@@ -92,10 +92,23 @@ The installing the operating system the initial setup of the server can be carri
 
 * [https://github.com/freewayprojects/linux-server-initial-setup-guide](Linux Server Initial Setup Guide) 
 
-==== Create a sudo admin group ====
+=== Ensure sudo is available ===
 
-Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to use sudo and add all developers to an admin group (sometimes called 'wheel') which allows them to use sudo to carry out any root level tasks.  Not all Linux distributions install sudo by default so it my be necessary to install sudo and to grant appropriate rights to the developers.
+Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to use sudo and add all developers to an admin group (usually called 'wheel' or 'sudo') which allows them to use sudo to carry out root level tasks.  Not all Linux distributions install sudo by default.
 
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|}
+
+To install sudo use:
+
+```
+# apt-get install sudo
+```
 
 {|
 ! Distribution
@@ -107,99 +120,89 @@ Since developers will be working with beta, deploy and livecopy versions of the 
 
 Ubuntu has sudo installed by default.
 
+Note that in early versions of Ubuntu (pre 11.04) the user could gain full root privileges by being added to the group 'admin'.  Ubuntu has now standardised on the group 'sudo' for root level access.
+
+==== LAMP services ====
+
+The main LAMP components will need to be installed and set up.
+
+Currently, Pullpush has been developed to work with the Apache web server and the MySQL database server.  Other web servers and database servers may be added at a later date.
+
+In general Pullpush has been set up to work with project types which use PHP - but other languages/interpreters can be used if they are installed.
+
+NB - Pullpush itself does not rely on PHP.
+
 {|
 ! Distribution
 ! Version
 |-
 | Debian
 | All versions
+|-
+| Ubuntu
+| All versions
 |}
 
+We can use the tasksel tool to install the LAMP packages.  First we are going to check the packages which would be installed with:
 
-''' Debian setup '''
+    
+    root@server1:~# tasksel --task-packages lamp-server
+    mysql-client-core-5.1
+    libwrap0
+    apache2
+    libaprutil1-dbd-sqlite3
+    tcpd
+    libapache2-mod-php5
+    apache2.2-common
+    apache2-utils
+    php5-common
+    libaprutil1-ldap
+    libaprutil1
+    php5-mysql
+    mysql-server-core-5.1
+    libdbi-perl
+    mysql-server
+    libplrpc-perl
+    apache2.2-bin
+    libdbd-mysql-perl
+    libhtml-template-perl
+    libnet-daemon-perl
+    libapr1
+    mysql-server-5.1
+    libmysqlclient16
+    ssl-cert
+    apache2-mpm-prefork
+    mysql-common
+    mysql-client-5.1
+    root@server1:~#
 
-To set up sudo on Debian run:
+The important points to note here are that the apache2-mpm-prefork version of Apache is installed which is preferable for heavy PHP based sites.  Also, libapache2-mod-php5 should be chosen as it is preferable to the other options.
 
-```
-# apt-get install sudo
-```
+During the installation it will be necessary to supply a password for the root user of MySQL.
 
-To allow members of the sudo group to run commands as other users without a password prompt use the command visudo and add the lines:
+===== Apache configuration =====
 
-```
-%sudo ALL = NOPASSWD : ALL
+'''Change to Apache ITK'''
 
-%sudo ALL = (beta) NOPASSWD : ALL
-%sudo ALL = (deploy) NOPASSWD : ALL
-%sudo ALL = (livecopy) NOPASSWD : ALL
-```
+There are two types of Apache server which can be used; Standard Apache and Apache ITK.
 
-This is a sample sudo configuration file:
+Using the ITK version of Apache means that the Apache web server can be set to run as particular user account for each vhost.  So a web application's files can be kept under a server user account and the web server can be set to run as that user for that particular vhost.
 
-```
-#
-# This file MUST be edited with the 'visudo' command as root.
-#
-# Please consider adding local content in /etc/sudoers.d/ instead of
-# directly modifying this file.
-#
-# See the man page for details on how to write a sudoers file.
-#
-Defaults        env_reset
-Defaults        mail_badpass
-Defaults        secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+It is also worth noting that Apache ITK is also a prefork version of Apache so is safer to use on heavy PHP based sites than a worker version of Apache.
 
-# Host alias specification
+At this point the Apache server can be switched to the ITK version by using:
 
-# User alias specification
+    root@server1:~# apt-get -s install apache2-mpm-itk
 
-# Cmnd alias specification
-
-# User privilege specification
-root    ALL=(ALL:ALL) ALL
-
-# Allow members of group sudo to execute any command
-
-# Lines adjusted from the standard wheezy setup. 
-# %sudo ALL=(ALL:ALL) ALL
-%sudo ALL = NOPASSWD : ALL
-
-%sudo ALL = (beta) NOPASSWD : ALL
-%sudo ALL = (deploy) NOPASSWD : ALL
-%sudo ALL = (livecopy) NOPASSWD : ALL
-
-# See sudoers(5) for more information on "#include" directives:
-
-#includedir /etc/sudoers.d
-```
-
-Then when adding a developer they can be added to the sudo group and this will allow them to run su without restrictions.
-
-```
-# adduser developer1 sudo
-```
-
-==== LAMP services ====
-
-The main LAMP components will need to be installed and set up.
-
-===== Apache =====
-
-Pullpush has been developed to work on the Apache web server.  Other web servers may be added at a later date.
-
-''' Debian setup '''
-
-For Debian we are going to recommend using the ITK version of Apache.  This means that the Apache web server can be set to run as particular user account for each vhost.  So a web application's files can be kept under a server user account and the web server can be set to run as that user for that particular vhost.
-
-```
-# apt-get install apache2-mpm-itk libapache2-mod-php5
-```
 
 NB - It's worth mentioning at this point that the specific installation of libapache2-mod-php5 is important.  If the package libapache2-mod-php5filter is installed then Drupal sites will not be able to run.  The bug has been reported at:
 
 http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=709023
 
 There may be other packages needed dependent on the projects being hosted.
+
+
+
 
 For most web applications it is necessary to make sure that the mod rewrite module is enabled.  On Debian this is achieved with:
 
