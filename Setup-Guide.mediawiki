@@ -178,11 +178,15 @@ We can use the tasksel tool to install the LAMP packages.  First we are going to
 
 The important points to note here are that the apache2-mpm-prefork version of Apache is installed which is preferable for heavy PHP based sites.  Also, libapache2-mod-php5 should be chosen as it is preferable to the other options.
 
+NB - It's worth mentioning at this point that the specific installation of libapache2-mod-php5 is important.  If the package libapache2-mod-php5filter is installed then Drupal sites will not be able to run.  The bug has been reported at:
+
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=709023
+
 During the installation it will be necessary to supply a password for the root user of MySQL.
 
 ===== Apache configuration =====
 
-'''Change to Apache ITK'''
+====== Change to Apache ITK ======
 
 There are two types of Apache server which can be used; Standard Apache and Apache ITK.
 
@@ -194,46 +198,28 @@ At this point the Apache server can be switched to the ITK version by using:
 
     root@server1:~# apt-get -s install apache2-mpm-itk
 
+====== Enable mod_rewrite ======
 
-NB - It's worth mentioning at this point that the specific installation of libapache2-mod-php5 is important.  If the package libapache2-mod-php5filter is installed then Drupal sites will not be able to run.  The bug has been reported at:
+For most web applications it is necessary to make sure that the mod rewrite module is enabled.  This is achieved with:
 
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=709023
+    # a2enmod rewrite
+    # apache2ctl restart
 
-There may be other packages needed dependent on the projects being hosted.
+===== MySQL configuration =====
 
+After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents like:
 
+    [mysqladmin]
+    user=root
+    password=xxxxxx
 
+    [mysql]
+    user=root
+    password=xxxxxx
 
-For most web applications it is necessary to make sure that the mod rewrite module is enabled.  On Debian this is achieved with:
-
-```
-# a2enmod rewrite
-# apache2ctl restart
-```
-
-===== MySQL =====
-
-For the currently supported project types MySQL will also need to be installed.  Pullpush will also need to be able to use the MySQL command line tools such as mysql and mysqldump.
-
-```
-# apt-get install mysql-server php5-mysql
-```
-
-After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents similar to:
-
-```
-[mysqladmin]
-user=root
-password=xxxxxx
-
-[mysql]
-user=root
-password=xxxxxx
-
-[mysqldump]
-user=root
-password=xxxxxx
-```
+    [mysqldump]
+    user=root
+    password=xxxxxx
 
 ===== PHP =====
 
