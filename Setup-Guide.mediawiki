@@ -221,179 +221,135 @@ After MySQL is installed it is necessary for the root user to be able to run mys
     user=root
     password=xxxxxx
 
+After the .my.cnf file has been created it should be protected by setting its permissions:
+
+    root@server1:~# chmod 600 .my.cnf
+
+Then test the login works by running
+
+    root@server1:~# mysql
+
+and check that the login works OK.  To exit type '\q'.
+
+    mysql> \q
+    Bye
+    root@webdev1:~#
+
 ===== PHP =====
 
-For the currently supported project types various PHP libraries will be needed.
+====== Extra PHP packages
 
-These packages were needed on a Debian server:
+Extra packages may be needed for enable to Drupal sites to run and for Drush to function.  These are the current recommeneded packages to install:
 
-```
-apt-get install php5-intl curl php5-gd php-apc
-```
+    root@server1:~# apt-get -s install php5-intl curl php5-gd php5-mcrypt php5-cli
 
-on wheezy these packages may be needed as well:
+====== Phpmyadmin ======
 
-```
-curl php5-cli php5-gd php5-intl php5-mcrypt
-```
+As an aid for developers phpmyadmin could be installed.
 
-The tool Composer will be used to manage PHP dependencies in the Symfony projects.  To be able to used this tool the value:
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
 
-```
-suhosin.executor.include.whitelist = phar
-```
+    root@server1:~# apt-get install phpmyadmin
 
-was set in 
-
-```
-/etc/php5/cli/conf.d/suhosin.ini
-```
-
-For Symfony it is necessary to set the timezone in the /etc/php5/apache2/php.ini file.  For example add the line:
-
-```
-date.timezone = Europe/London
-```
-
-For Symfony it is recommended to turn off PHP short tags by setting:
-
-```
-short_open_tag = Off
-```
-
-in /etc/php5/apache2/php.ini
+This will also install extra PHP packages which are used by many PHP based web applications.
 
 ==== Subversion - yes, we will use a code repository ====
 
-The current Pullpush scripts are designed to work with Subversion.  The subversion code repository could be installed on the development server although having a remote repository would provide an extra level of backup.  The subversion command line tools will need to be made available.
+The current Pullpush scripts are designed to work with Subversion.  The Subversion code repository could either be installed on the development server or a remote repository (which would provide an extra level of backup).
 
-It is hoped that Pullpush is developed further to be able to work with Git repositories.
+It is hoped that Pullpush is developed further to be able to work with Git repositories as well.
 
-''' Debian setup '''
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
 
-This is now to set up Subversion on Debian and to enable access via HTTP.
+This is now to set up Subversion to enable access via HTTP.  There are other protocols which can be used with Subversion but HTTP is relatively simple and will work across most networks.
 
-```
-# apt-get install subversion libapache2-svn
-```
+    # apt-get install subversion libapache2-svn
 
 Then we are going to create an initial repository.  This repository is going to be mainly accessed via HTTP.
 
-```
-# mkdir /var/lib/svn
-# chown -R www-data:www-data /var/lib/svn
-```
+    # mkdir /var/lib/svn
+    # chown -R www-data:www-data /var/lib/svn
 
-Then edit /etc/apache2/mods-available/dav_svn.conf to show:
+Then edit /etc/apache2/mods-available/dav_svn.conf - the following settings need to be enabled by uncommenting the lines.
 
-```
-# dav_svn.conf - Example Subversion/Apache configuration
-#                                                                                                                                                                                        
-# For details and further options see the Apache user manual and
-# the Subversion book.
-#                                                                                                                                                                                        
-# NOTE: for a setup with multiple vhosts, you will want to do this
-# configuration in /etc/apache2/sites-available/*, not here.
+    <Location /svn>
 
-# <Location URL> ... </Location>
-# URL controls how the repository appears to the outside world.
-# In this example clients access the repository as http://hostname/svn/
-# Note, a literal /svn should NOT exist in your document root.
-<Location /svn>
+    DAV svn
+    SVNParentPath /var/lib/svn
+    AuthType Basic
+    AuthName "Subversion Repository"
+    AuthUserFile /etc/apache2/dav_svn.passwd
 
-  # Uncomment this to enable the repository
-  DAV svn
+    </Location /svn>
 
-  # Set this to the path to your repository
-  #SVNPath /var/lib/svn
-  # Alternatively, use SVNParentPath if you have multiple repositories under
-  # under a single directory (/var/lib/svn/repo1, /var/lib/svn/repo2, ...).
-  # You need either SVNPath and SVNParentPath, but not both.
-  SVNParentPath /var/lib/svn
+To enable authentication for all actions including reading we need to eneble 'Require valid-user'.  We should leave the 'LimitExcept' lines commented out so the users will have to log in for any actions.
 
-  # Access control is done at 3 levels: (1) Apache authentication, via
-  # any of several methods.  A "Basic Auth" section is commented out
-  # below.  (2) Apache <Limit> and <LimitExcept>, also commented out
-  # below.  (3) mod_authz_svn is a svn-specific authorization module
-  # which offers fine-grained read/write access control for paths
-  # within a repository.  (The first two layers are coarse-grained; you
-  # can only enable/disable access to an entire repository.)  Note that
-  # mod_authz_svn is noticeably slower than the other two layers, so if
-  # you don't need the fine-grained control, don't configure it.
-
-  # Basic Authentication is repository-wide.  It is not secure unless
-  # you are using https.  See the 'htpasswd' command to create and
-  # manage the password file - and the documentation for the
-  # 'auth_basic' and 'authn_file' modules, which you will need for this
-  # (enable them with 'a2enmod').
-  AuthType Basic
-  AuthName "Subversion Repository"
-  AuthUserFile /etc/apache2/dav_svn.passwd
-
-  Require valid-user
-
-  # To enable authorization via mod_authz_svn
-  #AuthzSVNAccessFile /etc/apache2/dav_svn.authz
-
-  # The following three lines allow anonymous read, but make
-  # committers authenticate themselves.  It requires the 'authz_user'
-  # module (enable it with 'a2enmod').
-  #<LimitExcept GET PROPFIND OPTIONS REPORT>
-    #Require valid-user
-  #</LimitExcept>
-
-</Location>
-
-```
+    #<LimitExcept GET PROPFIND OPTIONS REPORT>
+      Require valid-user
+    #</LimitExcept>
 
 At this point it is worth checking that the auth_basic, authn_file and dav_svn modules are enabled.  It looks like the dav_svn module is enabled when the package was installed.
 
 Restart Apache to make sure all the modules are available.
 
-```
-# apache2ctl restart
-```
+    # apache2ctl restart
 
 Create an initial user for the repository as this will create the password file.  Use the server admin account to set up the first user if needed.  This is being carried out here so that the commands in the later parts of this document do not have the '-c' set otherwise the password file would be recreated and the earlier passwords would be lost.
 
-```
-# htpasswd -c /etc/apache2/dav_svn.passwd serveradmin
-```
+    # htpasswd -c /etc/apache2/dav_svn.passwd admin
 
 Then carry out a test of the Subversion server with:
 
-```
-# svnadmin create /var/lib/svn/test1
-# chown -R www-data:www-data /var/lib/svn/test1
-```
-
-Login as a local user and checkout the test repository.
-
-```
-$ svn co http://localhost/svn/test1
-```
+    # svnadmin create /var/lib/svn/test1
+    # chown -R www-data:www-data /var/lib/svn/test1
 
 As a check the repository should be available for viewing at:
 
-```
-http://localhost/svn/test1
-```
+    http://server/svn/test1
 
 Please note - this test repository should be left in as it will be used during the user set up to store the SVN password.
 
 ==== Drush - the Swiss army knife for Drupal ====
 
-The two currently supported project types are Drupal 6 and Drupal 7.  Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
+Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
 
 Drush needs to be installed server wide so that all Pullpush scripts can access it easily.
 
-On most Linux systems Drush can be installed with:
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
 
-```
-# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
-# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
-# drush
-```
+On most Linux systems Drush can be installed by downloading the latest version of Drush and then running the command 'drush'.  After it has been downloaded drush can be updated using drush itself.
+
+    # wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
+    # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
+    # drush
+    # drush dl drush
 
 ==== Composer - very useful for PHP projects ====
 
