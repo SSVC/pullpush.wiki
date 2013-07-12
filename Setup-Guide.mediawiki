@@ -440,29 +440,25 @@ The Pullpush files will be pulled down to the directory /usr/local/share and the
     # cd /usr/local/share
     # git clone https://github.com/SSVC/pullpush.git
 
-<code>
-# ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
-# ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
-# ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
-# ln -s /usr/local/share/pullpush/pushdevtobeta /usr/local/bin/pushdevtobeta
-# ln -s /usr/local/share/pullpush/pulldeployfrombeta /usr/local/bin/pulldeployfrombeta
-# ln -s /usr/local/share/pullpush/pulllivecopyfromdatadump /usr/local/bin/pulllivecopyfromdatadump
-# ln -s /usr/local/share/pullpush/pushlivecopydataintodeploy /usr/local/bin/pushlivecopydataintodeploy
-# ln -s /usr/local/share/pullpush/pushdeploytodatadump /usr/local/bin/pushdeploytodatadump
-</code>
+    # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
+    # ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
+    # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
+    # ln -s /usr/local/share/pullpush/pushdevtobeta /usr/local/bin/pushdevtobeta
+    # ln -s /usr/local/share/pullpush/pulldeployfrombeta /usr/local/bin/pulldeployfrombeta
+    # ln -s /usr/local/share/pullpush/pulllivecopyfromdatadump /usr/local/bin/pulllivecopyfromdatadump
+    # ln -s /usr/local/share/pullpush/pushlivecopydataintodeploy /usr/local/bin/pushlivecopydataintodeploy
+    # ln -s /usr/local/share/pullpush/pushdeploytodatadump /usr/local/bin/pushdeploytodatadump
 
 etc and then
 
-<code>
-# chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
-# chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
-# chmod 755 /usr/local/share/pullpush/pulldevfrombeta
-# chmod 755 /usr/local/share/pullpush/pushdevtobeta
-# chmod 755 /usr/local/share/pullpush/pulldeployfrombeta
-# chmod 755 /usr/local/share/pullpush/pulllivecopyfromdatadump
-# chmod 755 /usr/local/share/pullpush/pushlivecopydataintodeploy
-# chmod 755 /usr/local/share/pullpush/pushdeploytodatadump
-</code>
+    # chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
+    # chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
+    # chmod 755 /usr/local/share/pullpush/pulldevfrombeta
+    # chmod 755 /usr/local/share/pullpush/pushdevtobeta
+    # chmod 755 /usr/local/share/pullpush/pulldeployfrombeta
+    # chmod 755 /usr/local/share/pullpush/pulllivecopyfromdatadump
+    # chmod 755 /usr/local/share/pullpush/pushlivecopydataintodeploy
+    # chmod 755 /usr/local/share/pullpush/pushdeploytodatadump
 
 === Install configuration files ===
 
