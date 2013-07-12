@@ -431,6 +431,10 @@ The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) sh
 | All versions
 |}
 
+Installing Pullpush can be most easily using get.  So first git will need to be installed:
+
+    # apt-get install git-core
+
 The Pullpush files should normally be installed into:
 
     /usr/local/share/pullpush
