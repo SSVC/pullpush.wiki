@@ -106,9 +106,7 @@ Since developers will be working with beta, deploy and livecopy versions of the 
 
 To install sudo use:
 
-```
-# apt-get install sudo
-```
+    # apt-get install sudo
 
 {|
 ! Distribution
@@ -122,7 +120,7 @@ Ubuntu has sudo installed by default.
 
 Note that in early versions of Ubuntu (pre 11.04) the user could gain full root privileges by being added to the group 'admin'.  Ubuntu has now standardised on the group 'sudo' for root level access.
 
-==== LAMP services ====
+=== LAMP services ===
 
 The main LAMP components will need to be installed and set up.
 
@@ -184,9 +182,9 @@ http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=709023
 
 During the installation it will be necessary to supply a password for the root user of MySQL.
 
-===== Apache configuration =====
+==== Apache configuration ====
 
-====== Change to Apache ITK ======
+===== Change to Apache ITK =====
 
 There are two types of Apache server which can be used; Standard Apache and Apache ITK.
 
@@ -196,16 +194,16 @@ It is also worth noting that Apache ITK is also a prefork version of Apache so i
 
 At this point the Apache server can be switched to the ITK version by using:
 
-    root@server1:~# apt-get -s install apache2-mpm-itk
+    root@server1:~# apt-get install apache2-mpm-itk
 
-====== Enable mod_rewrite ======
+===== Enable mod_rewrite =====
 
 For most web applications it is necessary to make sure that the mod rewrite module is enabled.  This is achieved with:
 
     # a2enmod rewrite
     # apache2ctl restart
 
-===== MySQL configuration =====
+==== MySQL configuration ====
 
 After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents like:
 
@@ -235,15 +233,15 @@ and check that the login works OK.  To exit type '\q'.
     Bye
     root@webdev1:~#
 
-===== PHP =====
+==== PHP ====
 
-====== Extra PHP packages
+===== Extra PHP packages =====
 
 Extra packages may be needed for enable to Drupal sites to run and for Drush to function.  These are the current recommeneded packages to install:
 
-    root@server1:~# apt-get -s install php5-intl curl php5-gd php5-mcrypt php5-cli
+    root@server1:~# apt-get install php5-intl curl php5-gd php5-mcrypt php5-cli
 
-====== Phpmyadmin ======
+===== Phpmyadmin =====
 
 As an aid for developers phpmyadmin could be installed.
 
@@ -262,7 +260,7 @@ As an aid for developers phpmyadmin could be installed.
 
 This will also install extra PHP packages which are used by many PHP based web applications.
 
-==== Subversion - yes, we will use a code repository ====
+=== Subversion - yes, we will use a code repository ===
 
 The current Pullpush scripts are designed to work with Subversion.  The Subversion code repository could either be installed on the development server or a remote repository (which would provide an extra level of backup).
 
@@ -327,7 +325,7 @@ As a check the repository should be available for viewing at:
 
 Please note - this test repository should be left in as it will be used during the user set up to store the SVN password.
 
-==== Drush - the Swiss army knife for Drupal ====
+=== Drush - the Swiss army knife for Drupal ===
 
 Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
 
@@ -344,24 +342,16 @@ Drush needs to be installed server wide so that all Pullpush scripts can access 
 | All versions
 |}
 
+To use Drush the command line version of PHP needs to be installed:
+
+    root@server1:~# apt-get install php5-cli
+
 On most Linux systems Drush can be installed by downloading the latest version of Drush and then running the command 'drush'.  After it has been downloaded drush can be updated using drush itself.
 
-    # wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
-    # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
-    # drush
-    # drush dl drush
-
-==== Composer - very useful for PHP projects ====
-
-Composer can be used on a per project basis to manage Symfony installations and to manage PHP dependencies.  On Debian systems most of the PHP libraries are installed from the Apt package system - but PHP projects may need to have extra PHP libraries installed.  Also, Symfony can be managed with Composer to add additional bundles.
-
-To install Composer system wide run:
-
-```
-# cd ~
-# curl -sS https://getcomposer.org/installer | php
-# mv composer.phar /usr/local/bin/composer
-```
+    root@server1:~# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
+    root@server1:~# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
+    root@server1:~# drush
+    root@server1:~# drush dl drush --destination=/usr/local/share
 
 === Setting up of Pullpush users ===
 
@@ -373,53 +363,56 @@ Each developer should have a local account set up on the development server.  In
 
 Obviously, these should be thought of as reserved names and developer accounts should not use these names.
 
-'''Debian setup'''
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
 
-The users would be set up on Debian with:
-
-```
-# adduser --disabled-login --gecos "" beta
-# adduser --disabled-login --gecos "" deploy
-# adduser --disabled-login --gecos "" livecopy
-# adduser developer1
-# adduser developer2
-```
+<code>
+root@server1:~# adduser --disabled-login --gecos "" beta
+root@server1:~# adduser --disabled-login --gecos "" deploy
+root@server1:~# adduser --disabled-login --gecos "" livecopy
+root@server1:~# adduser developer1
+root@server1:~# adduser developer2
+</code>
 
 Users should also have their Subversion passwords set up with:
 
-
-```
-# htpasswd /etc/apache2/dav_svn.passwd beta
-# htpasswd /etc/apache2/dav_svn.passwd deploy
-# htpasswd /etc/apache2/dav_svn.passwd livecopy
-# htpasswd /etc/apache2/dav_svn.passwd developer1
-# htpasswd /etc/apache2/dav_svn.passwd developer2
-# htpasswd /etc/apache2/dav_svn.passwd developer3
-```
+<code>
+root@server1:~# htpasswd /etc/apache2/dav_svn.passwd beta
+root@server1:~# htpasswd /etc/apache2/dav_svn.passwd deploy
+root@server1:~# htpasswd /etc/apache2/dav_svn.passwd livecopy
+root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer1
+root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer2
+root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer3
+</code>
 
 and then all accounts should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
 
-```
+<code>
 # su - username
 $ mkdir ~/tmp && cd ~/tmp
 $ svn co http://localhost/svn/test1
-```
+</code>
 
 This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework can function.
 
-Each developer account will need to be added to the sudo group so that they can run su without any restrictions.
+Each developer account will need to be added to the sudo group so that they can run super user commands.
 
-```
-# adduser developer1 sudo
-```
-
+    # adduser developer1 sudo
+    # adduser developer2 sudo
+    # adduser developer3 sudo
 
 Also. an extra directory should be created under the livecopy user account as per:
 
-```
-# su - livecopy
-$ mkdir /home/livecopy/data_dumps
-```
+    # su - livecopy
+    $ mkdir /home/livecopy/data_dumps
 
 Make sure this directory is owned by the user livecopy.
 
@@ -427,22 +420,27 @@ Make sure this directory is owned by the user livecopy.
 
 The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) should be installed on to the server.  The main scripts should be made available in a server wide location such as /usr/share/bin and the other files should be made available as well.
 
-''' Debian setup '''
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
 
-On Debian the Pullpush files should normally be installed into:
+The Pullpush files should normally be installed into:
 
-```
-/usr/local/share/pullpush
-```
+    /usr/local/share/pullpush
 
 The Pullpush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
 
-```
-# cd /usr/local/share
-# git clone https://github.com/SSVC/pullpush.git
-```
+    # cd /usr/local/share
+    # git clone https://github.com/SSVC/pullpush.git
 
-```
+<code>
 # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
 # ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
 # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
@@ -451,9 +449,11 @@ The Pullpush files will be pulled down to the directory /usr/local/share and the
 # ln -s /usr/local/share/pullpush/pulllivecopyfromdatadump /usr/local/bin/pulllivecopyfromdatadump
 # ln -s /usr/local/share/pullpush/pushlivecopydataintodeploy /usr/local/bin/pushlivecopydataintodeploy
 # ln -s /usr/local/share/pullpush/pushdeploytodatadump /usr/local/bin/pushdeploytodatadump
-```
+</code>
+
 etc and then
-```
+
+<code>
 # chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
 # chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
 # chmod 755 /usr/local/share/pullpush/pulldevfrombeta
@@ -462,15 +462,14 @@ etc and then
 # chmod 755 /usr/local/share/pullpush/pulllivecopyfromdatadump
 # chmod 755 /usr/local/share/pullpush/pushlivecopydataintodeploy
 # chmod 755 /usr/local/share/pullpush/pushdeploytodatadump
-```
+</code>
+
 === Install configuration files ===
 
 Set up the global configuration file.  First we make a copy of the file...
 
-```
-# mkdir /etc/pullpush
-# cp /usr/local/share/pullpush/pullpush-example.conf /etc/pullpush/pullpush.conf
-```
+    # mkdir /etc/pullpush
+    # cp /usr/local/share/pullpush/pullpush-example.conf /etc/pullpush/pullpush.conf
 
 ...and then change the configuration settings as required.
 
