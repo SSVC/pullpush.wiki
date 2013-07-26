@@ -233,6 +233,8 @@ and check that the login works OK.  To exit type '\q'.
     Bye
     root@webdev1:~#
 
+NB - For Ubuntu it appears to be necessary to add the same .my.cnf configuration file to all the developers home directories for the sudo to be able to run the mysql commands.
+
 ==== PHP ====
 
 ===== Extra PHP packages =====
