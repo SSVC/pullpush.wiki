@@ -390,13 +390,11 @@ Finally, users will need to be able to run Subversion commands without being pro
 
 Create the required user accounts.
 
-<code>
-root@server1:~# adduser --disabled-login --gecos "" beta
-root@server1:~# adduser --disabled-login --gecos "" deploy
-root@server1:~# adduser --disabled-login --gecos "" livecopy
-root@server1:~# adduser developer1
-root@server1:~# adduser developer2
-</code>
+    root@server1:~# adduser --disabled-login --gecos "" beta
+    root@server1:~# adduser --disabled-login --gecos "" deploy
+    root@server1:~# adduser --disabled-login --gecos "" livecopy
+    root@server1:~# adduser developer1
+    root@server1:~# adduser developer2
 
 Enable users to be able to run root commands.  This is achieved by adding the user to the group sudo.
 
