@@ -120,7 +120,7 @@ Ubuntu has sudo installed by default.
 
 Note that in early versions of Ubuntu (pre 11.04) the user could gain full root privileges by being added to the group 'admin'.  Ubuntu has now standardised on the group 'sudo' for root level access.
 
-=== LAMP services ===
+=== Install LAMP services ===
 
 The main LAMP components will need to be installed and set up.
 
@@ -142,7 +142,6 @@ NB - Pullpush itself does not rely on PHP.
 |}
 
 We can use the tasksel tool to install the LAMP packages.  First we are going to check the packages which would be installed with:
-
     
     root@server1:~# tasksel --task-packages lamp-server
     mysql-client-core-5.1
@@ -192,60 +191,67 @@ Using the ITK version of Apache means that the Apache web server can be set to r
 
 It is also worth noting that Apache ITK is also a prefork version of Apache so is safer to use on heavy PHP based sites than a worker version of Apache.
 
-At this point the Apache server can be switched to the ITK version by using:
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+The Apache server can be switched to the ITK version by using:
 
     root@server1:~# apt-get install apache2-mpm-itk
 
+This will remove the current Apache installation and replace it with the ITK version.
+
 ===== Enable mod_rewrite =====
 
-For most web applications it is necessary to make sure that the mod rewrite module is enabled.  This is achieved with:
+For most web applications it is necessary to make sure that the mod rewrite module is enabled.  
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+This is achieved with:
 
     # a2enmod rewrite
     # apache2ctl restart
-
-==== MySQL configuration ====
-
-After MySQL is installed it is necessary for the root user to be able to run mysql commands without being prompted for a password.  To enable this a file should be placed in the root user's home directory called .my.cnf with the contents like:
-
-    [mysqladmin]
-    user=root
-    password=xxxxxx
-
-    [mysql]
-    user=root
-    password=xxxxxx
-
-    [mysqldump]
-    user=root
-    password=xxxxxx
-
-After the .my.cnf file has been created it should be protected by setting its permissions:
-
-    root@server1:~# chmod 600 .my.cnf
-
-Then test the login works by running
-
-    root@server1:~# mysql
-
-and check that the login works OK.  To exit type '\q'.
-
-    mysql> \q
-    Bye
-    root@webdev1:~#
-
-NB - For Ubuntu it appears to be necessary to add the same .my.cnf configuration file to all the developers home directories for the sudo to be able to run the mysql commands.
 
 ==== PHP ====
 
 ===== Extra PHP packages =====
 
-Extra packages may be needed for enable to Drupal sites to run and for Drush to function.  These are the current recommeneded packages to install:
+Extra packages may be needed for enable to Drupal sites to run and for Drush to function.  
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+These are the current recommeneded packages to install:
 
     root@server1:~# apt-get install php5-intl curl php5-gd php5-mcrypt php5-cli
 
 ===== Phpmyadmin =====
 
-As an aid for developers phpmyadmin could be installed.
+As an aid for developers phpmyadmin could be installed.  This is purely optional but on some distributions it will pull in extra packages which will be useful.
 
 {|
 ! Distribution
@@ -365,6 +371,12 @@ Each developer should have a local account set up on the development server.  In
 
 Obviously, these should be thought of as reserved names and developer accounts should not use these names.
 
+The developer accounts will currently need to be able to run commands as the root user.  This is not ideal but this will be tightened up in later versions of Pullpush.
+
+Also, the developers will need to be able to run MySQL commands as the MySQL root user.  Again, this may not be ideal and should be tightened up in future versions of Pullpush.
+
+Finally, users will need to be able to run Subversion commands without being prompted.
+
 {|
 ! Distribution
 ! Version
@@ -376,6 +388,8 @@ Obviously, these should be thought of as reserved names and developer accounts s
 | All versions
 |}
 
+Create the required user accounts.
+
 <code>
 root@server1:~# adduser --disabled-login --gecos "" beta
 root@server1:~# adduser --disabled-login --gecos "" deploy
@@ -384,7 +398,40 @@ root@server1:~# adduser developer1
 root@server1:~# adduser developer2
 </code>
 
-Users should also have their Subversion passwords set up with:
+Enable users to be able to run root commands.  This is achieved by adding the user to the group sudo.
+
+    # adduser developer1 sudo
+    # adduser developer2 sudo
+
+Enable developers to be able to run MySQL commands as root.  To enable this a file should be placed in the user's home directory called .my.cnf with the contents as:
+
+    [mysqladmin]
+    user=root
+    password=xxxxxx
+
+    [mysql]
+    user=root
+    password=xxxxxx
+
+    [mysqldump]
+    user=root
+    password=xxxxxx
+
+After the .my.cnf file has been created it should be protected by setting its permissions:
+
+    developer1@server1:~$ chmod 600 .my.cnf
+
+Then test the login works by running
+
+    developer1@server1:~$ mysql
+
+and check that the login works OK.  To exit type '\q'.
+
+    mysql> \q
+    Bye
+    root@webdev1:~#
+
+Set up Subversion access without being prompted for a password.  First of all the Subversion passwords for the accounts should be set.
 
 <code>
 root@server1:~# htpasswd /etc/apache2/dav_svn.passwd beta
@@ -395,7 +442,7 @@ root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer2
 root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer3
 </code>
 
-and then all accounts should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
+Then all accounts should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
 
 <code>
 # su - username
@@ -404,19 +451,6 @@ $ svn co http://localhost/svn/test1
 </code>
 
 This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework can function.
-
-Each developer account will need to be added to the sudo group so that they can run super user commands.
-
-    # adduser developer1 sudo
-    # adduser developer2 sudo
-    # adduser developer3 sudo
-
-Also. an extra directory should be created under the livecopy user account as per:
-
-    # su - livecopy
-    $ mkdir /home/livecopy/data_dumps
-
-Make sure this directory is owned by the user livecopy.
 
 === Install Pullpush scripts ===
 
