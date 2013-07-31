@@ -92,6 +92,17 @@ The installing the operating system the initial setup of the server can be carri
 
 * [https://github.com/freewayprojects/linux-server-initial-setup-guide](Linux Server Initial Setup Guide) 
 
+=== Set up wildcard on the FQDN ===
+
+The Pullpush framework will be setting up many copies of sites and creating vhosts for each site.  Therefore, it makes sense to have the wildcard domain name of *.fqdn.of.server set up.
+
+This means that the various sites set up will respond without any further configuration.  Site name examples are:
+
+    dev1-is-proj1.servername.lan
+    beta-proj2.servername.lan
+    deploy-proj2.servername.lan
+    dev2-proj2.servername.lan
+    
 === Ensure sudo is available ===
 
 Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to use sudo and add all developers to an admin group (usually called 'wheel' or 'sudo') which allows them to use sudo to carry out root level tasks.  Not all Linux distributions install sudo by default.
