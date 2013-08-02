@@ -442,24 +442,20 @@ and check that the login works OK.  To exit type '\q'.
 
 Set up Subversion access without being prompted for a password.  First of all the Subversion passwords for the accounts should be set.
 
-<code>
-root@server1:~# htpasswd /etc/apache2/dav_svn.passwd beta
-root@server1:~# htpasswd /etc/apache2/dav_svn.passwd deploy
-root@server1:~# htpasswd /etc/apache2/dav_svn.passwd livecopy
-root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer1
-root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer2
-root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer3
-</code>
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd beta
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd deploy
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd livecopy
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer1
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer2
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer3
 
 Then all accounts should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
 
-<code>
-# su - username
-$ mkdir ~/tmp && cd ~/tmp
-$ svn co http://localhost/svn/test1
-</code>
+    # su - username
+    $ mkdir ~/tmp && cd ~/tmp
+    $ svn co http://localhost/svn/test1
 
-This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a devlopment server and that the developers are given a high level of access so the Pullpush framework can function.
+This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a development server and that the developers are given a high level of access so the Pullpush framework can function.
 
 === Install Pullpush scripts ===
 
