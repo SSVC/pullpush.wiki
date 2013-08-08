@@ -374,6 +374,10 @@ On most Linux systems Drush can be installed by downloading the latest version o
 
 === Setting up of Pullpush users ===
 
+VERY IMPORTANT!
+
+Each developer account name should be no longer than eight characters.  This is due to the limitation of MySQL on usernames being no longer than sixteen characters.  Pullpush creates separate database user accounts for each database to be safe - and the MySQL username has to be a combination of the developer name and either the initial site name or the project name.
+
 Each developer should have a local account set up on the development server.  In addition to these accounts Pullpush needs to have some accounts set up for its own purposes - these are:
 
 * beta - this is the user account which holds the beta copies of the projects.
