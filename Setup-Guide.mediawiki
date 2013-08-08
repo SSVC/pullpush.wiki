@@ -239,6 +239,38 @@ This is achieved with:
     # a2enmod rewrite
     # apache2ctl restart
 
+===== Change permissions of files created by Apache =====
+
+When files are created by an Apache web server which is not ITK the files and directories are created with with the ownership of the account the web server is running as - in Debian this is www-data.
+
+Pullpush needs to work with all files in a website - and some of them may be owned by the user account on the server.  I.e. If the site is stored in /home/dev1/projects/proj1/web then the files will be mostly owned by the user dev1.  Files created by the web server (e.g. when a file is uploaded via the web application) will be owned by the web server account.
+
+To be able to get these files accessible and modifiable by both accounts the default permissions need to be changed.  Also, the dev account needs to be added to the www-data group and the www-user needs to be added to the dev primary group.
+
+The addition of users to other groups is carried out by the scripts.
+
+However, the web server needs to be set up so that its umask setting is 002.  This means that new files are created with permissions rwxrwxr-w and not rwxr-xr-x which is usually the default.
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+Edit the file /etc/apache2/envvars and add
+
+    umask 002
+
+Then stop and then start Apache to get the setting to take effect.
+
+    root@server1:~# apache2ctl stop
+    root@server1:~# apache2ctl start
+
 ==== PHP ====
 
 ===== Extra PHP packages =====
