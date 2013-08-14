@@ -462,6 +462,8 @@ Enable developers to be able to run MySQL commands as root.  To enable this a fi
     user=root
     password=xxxxxx
 
+NB - This should also be placed in the deploy user's home directory.
+
 After the .my.cnf file has been created it should be protected by setting its permissions:
 
     developer1@server1:~$ chmod 600 .my.cnf
