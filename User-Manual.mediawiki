@@ -162,6 +162,10 @@ An important part of what this script does is to put the code into the code repo
 
 Once the site has been pushed up and a beta site created then the initial site is no longer needed.  If the developer needs to carry out work on the site then they would need to run pulldevfrombeta to get their own development copy from the beta.
 
+At this point there may be settings files which need to be dealt with.  Generally a file which contains database connection settings will need to be handled carefully.
+
+For Drupal, there may be a requirement to keep a copy of the initial settings file which may contain other settings.  This is generally copied to a safe copy - then when other sites are set up (dev, deploy, etc) this copy of the settings file is used as a basis for a new settings file.
+
 === pulldevfrombeta ===
 
 [[/images/pulldevfrombeta.png]]
