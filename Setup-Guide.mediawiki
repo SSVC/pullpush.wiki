@@ -404,6 +404,54 @@ On most Linux systems Drush can be installed by downloading the latest version o
     root@server1:~# drush
     root@server1:~# drush dl drush --destination=/usr/local/share
 
+=== Xdebug ===
+
+Xdebug is not needed by the Pullpush framework - therefore it does not need to be installed.  However, we are setting up a PHP development server and it is a very useful tool.
+
+==== Set up on the server ====
+
+The xdebug module needs to be added to the Apache server.  This means that Apache will send messages back about the code being currently executed.
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+Install the xdebug package with 
+
+    root@server1:~# apt-get install php5-xdebug
+
+And carry out some basic set up by editing the file:
+
+    /etc/php5/apache/conf.d/xdebug.ini
+
+and adding
+
+    xdebug.remote_enable=1
+    xdebug.remote_handler=dbgp
+    xdebug.remote_mode=req
+    xdebug.remote_host=127.0.0.1
+    xdebug.remote_port=9000
+
+after the first line which should be something like:
+
+    ; configuration for php xdebug module
+    zend_extension="/usr/lib/php5/20090626/xdebug.so"
+
+NB - Be careful about which file is being edited as there are a few xdebug.ini files installed.
+
+==== Client set up ====
+
+On the developer's workstation a client tool such as Netbeans or Eclipse would be used to connect to the Apache server.  If the server and the client are on the same subnet then the client should be able to directly connect to the server.  However, if the client is behind a NAT router then the server will not be able to directly connect to the client.  In this case an SSH tunnel is necessary - this routes the traffic the server sends out on port 9000 (the xdebug port) through to port 9000 on the client machine.  To set up the tunnel use:
+
+    $ ssh -R 9000:localhost:9000 dev1@server1
+
 === Setting up of Pullpush users ===
 
 VERY IMPORTANT!
