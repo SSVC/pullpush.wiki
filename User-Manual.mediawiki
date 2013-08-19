@@ -85,7 +85,7 @@ This is the workflow used when a beta site os to be deployed as a live site.  Th
 
 [[/images/deployment_workflow.png]]
 
-It is important to note that the initial stages of this workflow can be run on their own without needing to run through the whole workflow.  This means that developers and stakeholders can carry out extensive testing before running the whole process and making the beta site the new live site.
+It is important to note that the initial stages of this workflow can be run on their own without needing to run through the whole workflow.  This means that developers and stakeholders can carry out extensive testing before running the whole process and making the beta site the new live site.  For example, extensive QA testing can be carried out on generated copies of the deploy site prior to carrying out a full deployment run.
 
 In this workflow the developers will need to liaise with the sysadmins who are responsible for maintaining the live systems.  Of course, the developers may also maintain the live systems but very often there is a separation between the two.
 
@@ -94,12 +94,16 @@ To keep site downtime to a minimum all steps should be scripted so they can be t
 These are the main steps:
 
 * The script pulldeployfrombeta is run to create the deploy copy.  
-* The system admins on th elive server run a script to dump the live site to files on the dev server.
+* The system admins on the live server run a script to dump the live site to files on the dev server.
 * The script pushlivecopydataintodeploy is run to merge in the live data to the deploy copy.
 * The script pushdeploytodatadump is run to create dump files of the new merged site.
 * The live system admins will then run a script to load this data into the new live site and switch to the new site.
 
 If all these processes are scripted then time taken to update the live site can be kept to a minimum.  Also, the scripts can be run many times before the final run and tested and the sites produced can be tested.
+
+To cut down deployment time the deploy website is not copied to a whole new set of files or tarred up to a single tar file.  Instead the actual files which make up the deploy site should be copied to the live server.  This enables the files to be copied across to the live server via a tool such as rsync.  This way - if initial deployment runs have been carried out then there may be a fairly minimal amount of file changes which need to be transmitted which keeps the deployment time to a minimum.
+
+Similarly, when the live site is dumped down from the live server to the dev server the files are put straight into the document root of the livecopy site.  Again, this allows for tools such as rsync to be used which can keep the trasmission time to a minimum.
 
 == Scripts ==
 
