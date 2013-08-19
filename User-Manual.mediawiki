@@ -224,9 +224,10 @@ The live server should have scripts in place which
 
 * Put the live site into 'read-only' mode.
 * Create a database dump file and copy it over to the dev server
-** This database dump file should be copied over as /home/livecopy/projects/<project name>/db/database_dump.sql
-* The site files should then be copied into /home/livecopy/projects/<project name>/web
+** This database dump file should be copied over as /home/livecopy/projects/[project name]/db/database_dump.sql
+* The site files should then be copied into /home/livecopy/projects/[project name]/web
 ** A tool such as rsync can be used to make the copying as fast as possible.
+
 
 === pushlivecopydataintodeploy ===
 
@@ -259,13 +260,13 @@ The files will be in a standard location so that the scripts on the live server 
 
 The location of the database dump file is:
 
-    /home/deploy/projects/<project name>/db/database_dump.sql
+    /home/deploy/projects/[project name]/db/database_dump.sql
 
 The scripts on the live server should be set to run with a single parameter which should be the project name.
 
 The location of the site files will be the actual location of the files as they are currently on the deploy site.  So the site files will be at:
 
-    /home/deploy/projects/<project name>/web/
+    /home/deploy/projects/[project name]/web/
 
 Once the database dump has finished the live system administrators should then import the files to the live server and create a new site from them.
 
