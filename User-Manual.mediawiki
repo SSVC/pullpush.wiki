@@ -247,6 +247,18 @@ Some projects may have been customised and may have extra data held in the datab
 
 This is a simple script which dumps out the deploy site to data dump files.  This is used as part of the deployment process.
 
-Once the dump has finished the live system administrators should then import these dump files to the live server and create a new site from them.
+The files will be in a standard location so that the scripts on the live server know exactly where to pick them up from.
+
+The location of the database dump file is:
+
+    /home/deploy/projects/<project name>/db/database_dump.sql
+
+The scripts on the live server should be set to run with a single parameter which should be the project name.
+
+The location of the site files will be the actual location of the files as they are currently on the deploy site.  So the site files will be at:
+
+    /home/deploy/projects/<project name>/web/
+
+Once the database dump has finished the live system administrators should then import the files to the live server and create a new site from them.
 
 After testing has been completed this site can then become the new live site.
