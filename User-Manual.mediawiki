@@ -227,6 +227,7 @@ The live server should have scripts in place which
 ** This database dump file should be copied over as /home/livecopy/projects/[project name]/db/database_dump.sql
 * The site files should then be copied into /home/livecopy/projects/[project name]/web
 ** A tool such as rsync can be used to make the copying as fast as possible.
+** For Drupal the settings.php file will be altered to use the DB settings for the dev server.
 
 
 === pushlivecopydataintodeploy ===
