@@ -290,7 +290,7 @@ Extra packages may be needed for enable to Drupal sites to run and for Drush to 
 
 These are the current recommeneded packages to install:
 
-    root@server1:~# apt-get install php5-intl curl php5-gd php5-mcrypt php5-cli
+    root@server1:~# apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
 
 ===== Phpmyadmin =====
 
