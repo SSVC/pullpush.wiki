@@ -429,7 +429,7 @@ Install the xdebug package with
 
 And carry out some basic set up by editing the file:
 
-    /etc/php5/apache/conf.d/xdebug.ini
+    /etc/php5/conf.d/xdebug.ini
 
 and adding
 
