@@ -408,7 +408,11 @@ On most Linux systems Drush can be installed by downloading the latest version o
 
 Xdebug is not needed by the Pullpush framework - therefore it does not need to be installed.  However, we are setting up a PHP development server and it is a very useful tool.
 
-==== Set up on the server ====
+==== Set up when the client is behind a NAT router ====
+
+This is for the scenario where a dev server is set up with a public IP address - and the client workstation accesses the internet from behind a NAT router.  Care needs to be taken here that xdebug is not made available to all clients.
+
+===== Server set up =====
 
 The xdebug module needs to be added to the Apache server.  This means that Apache will send messages back about the code being currently executed.
 
@@ -448,9 +452,55 @@ NB - Be careful about which file is being edited as there are a few xdebug.ini f
 
 ==== Client set up ====
 
-On the developer's workstation a client tool such as Netbeans or Eclipse would be used to connect to the Apache server.  If the server and the client are on the same subnet then the client should be able to directly connect to the server.  However, if the client is behind a NAT router then the server will not be able to directly connect to the client.  In this case an SSH tunnel is necessary - this routes the traffic the server sends out on port 9000 (the xdebug port) through to port 9000 on the client machine.  To set up the tunnel use:
+On the developer's workstation a client tool such as Netbeans or Eclipse would be used to connect to the Apache server.  From the client an SSH tunnel is necessary - this routes the traffic the server sends out to the localhost on port 9000 (the xdebug port) through to port 9000 on the client machine.  To set up the tunnel use:
 
     $ ssh -R 9000:localhost:9000 dev1@server1
+
+==== Set up when the client is on the same subnet as the dev server ====
+
+This is for the scenario where a dev server is set up on the same subnet as the dev server.
+
+===== Server set up =====
+
+The xdebug module needs to be added to the Apache server.  This means that Apache will send messages back about the code being currently executed.
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+Install the xdebug package with 
+
+    root@server1:~# apt-get install php5-xdebug
+
+And carry out some basic set up by editing the file:
+
+    /etc/php5/conf.d/xdebug.ini
+
+and adding
+
+    xdebug.remote_enable=1
+    xdebug.remote_handler=dbgp
+    xdebug.remote_mode=req
+    xdebug.remote_connect_back=1
+    xdebug.remote_port=9000
+
+after the first line which should be something like:
+
+    ; configuration for php xdebug module
+    zend_extension="/usr/lib/php5/20090626/xdebug.so"
+
+NB - Be careful about which file is being edited as there are a few xdebug.ini files installed.
+
+==== Client set up ====
+
+On the developer's workstation a client tool such as Netbeans or Eclipse would be used to connect to the Apache server.  The server should be able to talk directly back to the clients application.
 
 === Setting up of Pullpush users ===
 
