@@ -145,9 +145,6 @@ NB - Pullpush itself does not rely on PHP.
 ! Distribution
 ! Version
 |-
-| Debian
-| All versions
-|-
 | Ubuntu
 | All versions
 |}
@@ -184,13 +181,23 @@ We can use the tasksel tool to install the LAMP packages.  First we are going to
     mysql-client-5.1
     root@server1:~#
 
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|}
+
+    root@server1:~# apt-get -s install apache2-mpm-itk mysql-server phpmyadmin
+
+==== Notes about the Apache version ====
+
 The important points to note here are that the apache2-mpm-prefork version of Apache is installed which is preferable for heavy PHP based sites.  Also, libapache2-mod-php5 should be chosen as it is preferable to the other options.
 
 NB - It's worth mentioning at this point that the specific installation of libapache2-mod-php5 is important.  If the package libapache2-mod-php5filter is installed then Drupal sites will not be able to run.  The bug has been reported at:
 
 http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=709023
-
-During the installation it will be necessary to supply a password for the root user of MySQL.
 
 ==== Apache configuration ====
 
