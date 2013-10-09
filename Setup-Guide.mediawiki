@@ -191,9 +191,9 @@ We can use the tasksel tool to install the LAMP packages.  First we are going to
 
 For Debian we can install the basics of the LAMP package with the following.
 
-    root@server1:~# apt-get -s install apache2 mysql-server php5
+    root@server1:~# apt-get -s install apache2 mysql-server php5 php5-mysql
 
-It is important to make sure that the libapache2-mod-php5 package is installed as this provides the connection between Apache and PHP.  On current versions of Debian this package is pulled in as a dependency.
+It is important to make sure that the libapache2-mod-php5 package is installed as this provides the connection between Apache and PHP.  On current versions of Debian this package is pulled in as a dependency.  Also, the php5-mysql package will be needed so that PHP can talk to MySQL.
 
 It should be noted that this will produce a very minimal LAMP install.  For various web applications it will be necessary to install extra packages as required.
 
@@ -258,7 +258,7 @@ When files are created by an Apache web server which is not ITK the files and di
 
 Pullpush needs to work with all files in a website - and some of them may be owned by the user account on the server.  I.e. If the site is stored in /home/dev1/projects/proj1/web then the files will be mostly owned by the user dev1.  Files created by the web server (e.g. when a file is uploaded via the web application) will be owned by the web server account.
 
-To be able to get these files accessible and modifiable by both accounts the default permissions need to be changed.  Also, the dev account needs to be added to the www-data group and the www-user needs to be added to the dev primary group.
+To be able to get these files accessible and modifiable by both accounts the default permissions need to be changed.  Also, the dev account needs to be added to the www-data group and the www-data account needs to be added to the dev primary group.
 
 The addition of users to other groups is carried out by the scripts.
 
@@ -301,7 +301,7 @@ Extra packages may be needed for enable to Drupal sites to run and for Drush to 
 | All versions
 |}
 
-These are the current recommeneded packages to install:
+These are the current recommended packages to install:
 
     root@server1:~# apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
 
