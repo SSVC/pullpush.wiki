@@ -189,7 +189,13 @@ We can use the tasksel tool to install the LAMP packages.  First we are going to
 | All versions
 |}
 
-    root@server1:~# apt-get -s install apache2-mpm-itk mysql-server phpmyadmin
+For Debian we can install the basics of the LAMP package with the following.
+
+    root@server1:~# apt-get -s install apache2 mysql-server php5
+
+It is important to make sure that the libapache2-mod-php5 package is installed as this provides the connection between Apache and PHP.  On current versions of Debian this package is pulled in as a dependency.
+
+It should be noted that this will produce a very minimal LAMP install.  For various web applications it will be necessary to install extra packages as required.
 
 ==== Notes about the Apache version ====
 
