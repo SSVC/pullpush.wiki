@@ -586,16 +586,16 @@ Finally, users will need to be able to run Subversion commands without being pro
 
 Create the required user accounts.
 
-    root@server1:~# adduser --disabled-login --gecos "" beta
-    root@server1:~# adduser --disabled-login --gecos "" deploy
-    root@server1:~# adduser --disabled-login --gecos "" livecopy
-    root@server1:~# adduser developer1
-    root@server1:~# adduser developer2
+    # adduser --disabled-login --gecos "" beta
+    # adduser --disabled-login --gecos "" deploy
+    # adduser --disabled-login --gecos "" livecopy
+    # adduser dev1
+    # adduser dev2
 
 Enable users to be able to run root commands.  This is achieved by adding the user to the group sudo.
 
-    # adduser developer1 sudo
-    # adduser developer2 sudo
+    # adduser dev1 sudo
+    # adduser dev2 sudo
 
 Enable developers to be able to run MySQL commands as root.  To enable this a file should be placed in the user's home directory called .my.cnf with the contents as:
 
@@ -632,15 +632,14 @@ Set up Subversion access without being prompted for a password.  First of all th
     root@server1:~# htpasswd /etc/apache2/dav_svn.passwd beta
     root@server1:~# htpasswd /etc/apache2/dav_svn.passwd deploy
     root@server1:~# htpasswd /etc/apache2/dav_svn.passwd livecopy
-    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer1
-    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer2
-    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd developer3
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd dev1
+    root@server1:~# htpasswd /etc/apache2/dav_svn.passwd dev2
 
 Then all accounts should have their Subversion passwords saved.  This is achieved by checking out the test repository and selecting 'yes' when asked to save the password.
 
     # su - username
-    $ mkdir ~/tmp && cd ~/tmp
-    $ svn co http://localhost/svn/test1
+    $ mkdir ~/tmp && cd ~/tmp && svn co http://localhost/svn/pullpushsetup
+    $ svn co http://localhost/svn/pullpushsetup
 
 This is not ideal - but the password is stored in a way which means that it is not easily accessible to the other users.  Bear in mind that this is a development server and that the developers are given a high level of access so the Pullpush framework can function.
 
@@ -667,6 +666,14 @@ The Pullpush files will be pulled down to the directory /usr/local/share and the
 
     # cd /usr/local/share
     # git clone https://github.com/SSVC/pullpush.git
+
+NB - If Github access allows Pullpush to be updated the user can push code changes by using:
+
+    # git config --global user.name "Your Name Here"
+    # git config --global user.email "your_email@example.com"
+    # git config --global credential.helper cache
+
+After the Pullpush files have been downloaded to the server they can be made runnable by using:
 
     # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
     # ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
