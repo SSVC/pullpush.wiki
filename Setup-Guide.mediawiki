@@ -662,38 +662,32 @@ Installing Pullpush can be most easily using git.  The Pullpush files should nor
 
     /usr/local/share/pullpush
 
-The Pullpush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.
+The Pullpush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the scripts.  If the git commands are run by root then the files will not be editable by normal users.
 
     # cd /usr/local/share
     # git clone https://github.com/SSVC/pullpush.git
 
-NB - If Github access allows Pullpush to be updated the user can push code changes by using:
+NB - If Github access allows Pullpush to be updated the user can push code changes by setting up some config values...
 
     # git config --global user.name "Your Name Here"
     # git config --global user.email "your_email@example.com"
     # git config --global credential.helper cache
 
+...and then changes can be carried out, committed and pushed up to Github.
+
 After the Pullpush files have been downloaded to the server they can be made runnable by using:
 
-    # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
-    # ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
-    # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
-    # ln -s /usr/local/share/pullpush/pushdevtobeta /usr/local/bin/pushdevtobeta
     # ln -s /usr/local/share/pullpush/pulldeployfrombeta /usr/local/bin/pulldeployfrombeta
+    # ln -s /usr/local/share/pullpush/pulldevfrombeta /usr/local/bin/pulldevfrombeta
+    # ln -s /usr/local/share/pullpush/pulldevfromdatadump /usr/local/bin/pulldevfromdatadump
+    # ln -s /usr/local/share/pullpush/pullinitialsitefromsource /usr/local/bin/pullinitialsitefromsource
     # ln -s /usr/local/share/pullpush/pulllivecopyfromdatadump /usr/local/bin/pulllivecopyfromdatadump
-    # ln -s /usr/local/share/pullpush/pushlivecopydataintodeploy /usr/local/bin/pushlivecopydataintodeploy
     # ln -s /usr/local/share/pullpush/pushdeploytodatadump /usr/local/bin/pushdeploytodatadump
-
-etc and then
-
-    # chmod 755 /usr/local/share/pullpush/pullinitialsitefromsource
-    # chmod 755 /usr/local/share/pullpush/pushinitialsitetobeta
-    # chmod 755 /usr/local/share/pullpush/pulldevfrombeta
-    # chmod 755 /usr/local/share/pullpush/pushdevtobeta
-    # chmod 755 /usr/local/share/pullpush/pulldeployfrombeta
-    # chmod 755 /usr/local/share/pullpush/pulllivecopyfromdatadump
-    # chmod 755 /usr/local/share/pullpush/pushlivecopydataintodeploy
-    # chmod 755 /usr/local/share/pullpush/pushdeploytodatadump
+    # ln -s /usr/local/share/pullpush/pushdevtobeta /usr/local/bin/pushdevtobeta
+    # ln -s /usr/local/share/pullpush/pushinitialsitetobeta /usr/local/bin/pushinitialsitetobeta
+    # ln -s /usr/local/share/pullpush/pushlivecopydataintodeploy /usr/local/bin/pushlivecopydataintodeploy
+    # ln -s /usr/local/share/pullpush/pushinitialsitetotrash /usr/local/bin/pushinitialsitetotrash
+    # ln -s /usr/local/share/pullpush/pushprojecttotrash /usr/local/bin/pushprojecttotrash
 
 === Install configuration files ===
 
