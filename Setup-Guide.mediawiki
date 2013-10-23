@@ -592,6 +592,8 @@ Create the required user accounts.
     # adduser dev1
     # adduser dev2
 
+NB - It may be necessary to add the developer accounts to the AllowUsers directive in the /etc/ssh/sshd_config file and restart the open-ssh server.
+
 Enable users to be able to run root commands.  This is achieved by adding the user to the group sudo.
 
     # adduser dev1 sudo
