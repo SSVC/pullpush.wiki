@@ -8,7 +8,7 @@
 
 == IMPORTANT ==
 
-The scripts are designed to work with four project types; drupal7, drupal6, symfonymysql and phpmysql.  They are also designed to work with two server types; debian and sles - and two Apache types; ITK and non-ITK.
+The scripts are currently designed to work with two project types; drupal7 and drupal6.  They are also designed to work with two server types; debian and ubuntu. - and two Apache types; ITK and non-ITK.
 
 Please note, currently only drupal7 on debian with Apache type ITK is fully supported in all the scripts.
 
