@@ -389,6 +389,12 @@ As a check the repository should be available for viewing at:
 
 Please note - this test repository should be left in as it will be used during the user set up to store the SVN password.
 
+=== Git - we need Git as well ===
+
+We will install Git as we use it to install Drush and the actual Pullpush scripts.  To install Git run:
+
+    # apt-get install git-core
+
 === Drush - the Swiss army knife for Drupal ===
 
 Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
@@ -622,11 +628,7 @@ The Pullpush scripts (which are held at [[https://github.com/SSVC/pullpush]]) sh
 | All versions
 |}
 
-Installing Pullpush can be most easily using git.  So first git will need to be installed:
-
-    # apt-get install git-core
-
-The Pullpush files should normally be installed into:
+Installing Pullpush can be most easily using git.  The Pullpush files should normally be installed into:
 
     /usr/local/share/pullpush
 
