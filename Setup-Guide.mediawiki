@@ -8,25 +8,19 @@
 
 == IMPORTANT ==
 
-The scripts are currently designed to work with two project types; drupal7 and drupal6.  They are also designed to work with two server types; debian and ubuntu. - and two Apache types; ITK and non-ITK.
+The scripts are currently designed to work with two project types; drupal7 and drupal6.  They are also designed to work with two server types; debian and ubuntu.
 
-Please note, currently only drupal7 on debian with Apache type ITK is fully supported in all the scripts.
-
-It will not take much work to complete the scripts for all four project types and for both server types and for both Apache types - but this has not yet been completed.
-
-It is planned that these scripts can be expanded to handle other project types (codeignighter, zend etc) and other server types.
-
-Currently, please look closely at the scripts to see how they suit your needs.
+Pullpush can be expanded to work with other project types and other Linux distributions.  It is hoped that other project types such as Symfony, Codeignighter, etc and other distributions will be added at a later date.
 
 == Introduction ==
 
 The Pullpush framework is designed to be deployed on a dedicated development server.  Very often developers will develop sites locally on a laptop or PC and then push changes/updates/etc up to a live server.  The Pullpush framework has been designed to encourage developers to work in a more collaborative way.  By working to a common beta version there is an emphasis on atomic and documented updates which are easily listed in a change log.
 
-Another advantage to using a development server is that versions at various stages of development can be shown to project stakeholders.  This encourages regular feedback and testing by the stakeholders which keeps them more closely involved in the development process.
+Another advantage to using a development server is that versions at various stages of development can be shown to project stakeholders by sending URL's from the development server.  This encourages regular feedback and testing by the stakeholders which keeps them more closely involved in the development process.
 
 It is important to note that the development server needs to be a substantial machine and in many ways it should be equivalent in capability to the server used for the live sites.  The server will at times be hosting a complete copy of the live site and during same data export/import processes it will at times be carrying out fairly intensive tasks.
 
-Obviously, projects benefit from having ticket and documentation systems available.  Project managers particularly appreciate ticket systems which enable them to review project feature requests and to be able to prioritise these requests.  As a suggestion there is an open source documenation and ticket system which is built on the Drupal framework available from [http://drupal.org/project/openatrium Open Atrium].  This can usually be installed on to a Pullpush development server alongside Pullpush.
+Obviously, projects benefit from having ticket and documentation systems available.  Project managers particularly appreciate ticket systems which enable them to review project feature requests and to be able to prioritise these requests.  As a suggestion there is an open source documentaion and ticket system which is built on the Drupal framework available from [http://drupal.org/project/openatrium Open Atrium].  This can usually be installed on to a Pullpush development server alongside Pullpush.
 
 == Development server specifications ==
 
@@ -42,7 +36,6 @@ The current list of supported operating systems is:
 
  * Debian
  * Ubuntu
- * SLES - not fully supported.
 
 === Apache ===
 
@@ -54,9 +47,7 @@ Currently Pullpush supports standard Apache and the Apache ITK version.  Apache 
 
 === MySQL ===
 
-Pullpush currently supports two Drupal project types and these normally use MySQL databases.  Some of the scripts use a Drupal specific tool called Drush to copy and synchronise the underlying MySQL databases.  This is used as it helps with dealing with the settings files.
-
-Pullpush could be enhanced to use generic tools to manipulate MySQL and this would mean that other project types could be added.
+Pullpush currently supports two Drupal project types and these normally use MySQL databases.  This means that it would be relatively easy to add further project types which use PHP and MySQL.
 
 === PHP - and CSS and Javascript as well ===
 
@@ -99,9 +90,9 @@ The Pullpush framework will be setting up many copies of sites and creating vhos
 This means that the various sites set up will respond without any further configuration.  Site name examples are:
 
     dev1-is-proj1.servername.lan
-    beta-proj2.servername.lan
-    deploy-proj2.servername.lan
-    dev2-proj2.servername.lan
+    beta-pr-proj2.servername.lan
+    deploy-pr-proj2.servername.lan
+    dev2-pr-proj2.servername.lan
     
 === Ensure sudo is available ===
 
@@ -135,11 +126,7 @@ Note that in early versions of Ubuntu (pre 11.04) the user could gain full root 
 
 The main LAMP components will need to be installed and set up.
 
-Currently, Pullpush has been developed to work with the Apache web server and the MySQL database server.  Other web servers and database servers may be added at a later date.
-
-In general Pullpush has been set up to work with project types which use PHP - but other languages/interpreters can be used if they are installed.
-
-NB - Pullpush itself does not rely on PHP.
+Currently, Pullpush has been developed to work with the Apache web server and the MySQL database server.  Other web servers and database servers may be added at a later date.  In general Pullpush has been set up to work with project types which use PHP - but other languages/interpreters can be used if they are installed.
 
 {|
 ! Distribution
@@ -234,7 +221,7 @@ This will remove the current Apache installation and replace it with the ITK ver
 
 ===== Enable mod_rewrite =====
 
-For most web applications it is necessary to make sure that the mod rewrite module is enabled.  
+For most web applications it is necessary to make sure that the mod rewrite module is enabled.  Drupal sites will not work unless rewrite has been enabled.  
 
 {|
 ! Distribution
@@ -254,6 +241,8 @@ This is achieved with:
 
 ===== Change permissions of files created by Apache =====
 
+NB - This only applies if the version of Apache is not the ITK version.
+
 When files are created by an Apache web server which is not ITK the files and directories are created with with the ownership of the account the web server is running as - in Debian this is www-data.
 
 Pullpush needs to work with all files in a website - and some of them may be owned by the user account on the server.  I.e. If the site is stored in /home/dev1/projects/proj1/web then the files will be mostly owned by the user dev1.  Files created by the web server (e.g. when a file is uploaded via the web application) will be owned by the web server account.
@@ -262,7 +251,7 @@ To be able to get these files accessible and modifiable by both accounts the def
 
 The addition of users to other groups is carried out by the scripts.
 
-However, the web server needs to be set up so that its umask setting is 002.  This means that new files are created with permissions rwxrwxr-w and not rwxr-xr-x which is usually the default.
+Alos, the web server needs to be set up so that its umask setting is 002.  This means that new files are created with permissions rwxrwxr-w and not rwxr-xr-x which is usually the default.
 
 {|
 ! Distribution
@@ -274,6 +263,15 @@ However, the web server needs to be set up so that its umask setting is 002.  Th
 | Ubuntu
 | All versions
 |}
+
+Add the dev users and the www-data account to each others groups so they can work with each others files.
+
+    # adduser dev1 www-data
+    # adduser dev2 www-data
+    # adduser www-data dev1
+    # adduser www-data dev2
+
+Change Apache setting so that files created are group writable as well as owner writable.
 
 Edit the file /etc/apache2/envvars and add
 
@@ -380,12 +378,12 @@ Create an initial user for the repository as this will create the password file.
 
 Then carry out a test of the Subversion server with:
 
-    # svnadmin create /var/lib/svn/test1
-    # chown -R www-data:www-data /var/lib/svn/test1
+    # svnadmin create /var/lib/svn/pullpushsetup
+    # chown -R www-data:www-data /var/lib/svn/pullpushsetup
 
 As a check the repository should be available for viewing at:
 
-    http://server/svn/test1
+    http://server/svn/pullpushsetup
 
 Please note - this test repository should be left in as it will be used during the user set up to store the SVN password.
 
@@ -412,7 +410,9 @@ NB - If the server has been set up according to https://github.com/freewayprojec
 
 Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
 
-Drush needs to be installed server wide so that all Pullpush scripts can access it easily.
+Drush needs to be installed server wide so that all Pullpush scripts can access it easily.  Installing Drush can be most easily using git. Drush files should normally be installed into:
+
+    /usr/local/share/drush
 
 {|
 ! Distribution
@@ -424,16 +424,6 @@ Drush needs to be installed server wide so that all Pullpush scripts can access 
 | Ubuntu
 | All versions
 |}
-
-To use Drush the command line version of PHP needs to be installed:
-
-    root@server1:~# apt-get install php5-cli
-
-NB - This may already be installed during the set up of the LAMP server.
-
-Installing Drush can be most easily using git. Drush files should normally be installed into:
-
-    /usr/local/share/drush
 
 The Drush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the drush executable.
 
@@ -473,7 +463,7 @@ And carry out some basic set up by editing the file:
 
     /etc/php5/conf.d/xdebug.ini
 
-or 
+or possibly
 
     /etc/php5/conf.d/20-xdebug.ini
 
@@ -504,7 +494,7 @@ On the developer's workstation a client tool such as Netbeans or Eclipse would b
 
 ==== Set up when the client is on the same subnet as the dev server ====
 
-This is for the scenario where a dev server is set up on the same subnet as the dev server.
+This is for the scenario where a dev server is set up on the same subnet as the developer's workstations.
 
 ===== Server set up =====
 
@@ -599,7 +589,7 @@ Enable users to be able to run root commands.  This is achieved by adding the us
     # adduser dev1 sudo
     # adduser dev2 sudo
 
-Enable developers to be able to run MySQL commands as root.  To enable this a file should be placed in the user's home directory called .my.cnf with the contents as:
+Enable developers and the deploy user to be able to run MySQL commands as root.  To enable this a file should be placed in the home directories called .my.cnf with the contents as:
 
     [mysqladmin]
     user=root
@@ -612,8 +602,6 @@ Enable developers to be able to run MySQL commands as root.  To enable this a fi
     [mysqldump]
     user=root
     password=xxxxxx
-
-NB - This should also be placed in the deploy user's home directory.
 
 After the .my.cnf file has been created it should be protected by setting its permissions:
 
@@ -629,7 +617,7 @@ and check that the login works OK.  To exit type '\q'.
     Bye
     root@webdev1:~#
 
-Set up Subversion access without being prompted for a password.  First of all the Subversion passwords for the accounts should be set.
+Set up Subversion access without being prompted for a password.  First of all the Subversion passwords for the accounts should be set - make a note of the passwords used as these will be needed later.
 
     root@server1:~# htpasswd /etc/apache2/dav_svn.passwd beta
     root@server1:~# htpasswd /etc/apache2/dav_svn.passwd deploy
@@ -669,13 +657,11 @@ The Pullpush files will be pulled down to the directory /usr/local/share and the
     # cd /usr/local/share
     # git clone https://github.com/SSVC/pullpush.git
 
-NB - If Github access allows Pullpush to be updated the user can push code changes by setting up some config values...
+NB - If Github access allows Pullpush to be updated then user can push code changes after setting up some config values.
 
     # git config --global user.name "Your Name Here"
     # git config --global user.email "your_email@example.com"
     # git config --global credential.helper cache
-
-...and then changes can be carried out, committed and pushed up to Github.
 
 After the Pullpush files have been downloaded to the server they can be made runnable by using:
 
@@ -698,6 +684,5 @@ Set up the global configuration file.  First we make a copy of the file...
     # mkdir /etc/pullpush
     # cp /usr/local/share/pullpush/pullpush-example.conf /etc/pullpush/pullpush.conf
 
-...and then change the configuration settings as required.
+...and then change the configuration settings in /etc/pullpush/pullpush.conf as appropriate.
 
-Other configuration files will be created by the scripts.
