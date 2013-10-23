@@ -391,9 +391,22 @@ Please note - this test repository should be left in as it will be used during t
 
 === Git - we need Git as well ===
 
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
 We will install Git as we use it to install Drush and the actual Pullpush scripts.  To install Git run:
 
     # apt-get install git-core
+
+NB - If the server has been set up according to https://github.com/freewayprojects/linux-server-initial-setup-guide then git-core will be installed already.
 
 === Drush - the Swiss army knife for Drupal ===
 
@@ -416,12 +429,18 @@ To use Drush the command line version of PHP needs to be installed:
 
     root@server1:~# apt-get install php5-cli
 
-On most Linux systems Drush can be installed by downloading the latest version of Drush and then running the command 'drush'.  After it has been downloaded drush can be updated using drush itself.
+NB - This may already be installed during the set up of the LAMP server.
 
-    root@server1:~# wget --quiet -O - http://ftp.drupal.org/files/projects/drush-7.x-5.8.tar.gz  | tar -zxf - -C /usr/local/share
-    root@server1:~# ln -s /usr/local/share/drush/drush /usr/local/bin/drush
-    root@server1:~# drush
-    root@server1:~# drush dl drush --destination=/usr/local/share
+Installing Drush can be most easily using git. Drush files should normally be installed into:
+
+    /usr/local/share/drush
+
+The Drush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the drush executable.
+
+    # cd /usr/local/share
+    # git clone https://github.com/drush-ops/drush.git
+
+    # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
 
 === Xdebug ===
 
