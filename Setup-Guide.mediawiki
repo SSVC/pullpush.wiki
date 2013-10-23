@@ -473,6 +473,10 @@ And carry out some basic set up by editing the file:
 
     /etc/php5/conf.d/xdebug.ini
 
+or 
+
+    /etc/php5/conf.d/20-xdebug.ini
+
 and adding
 
     xdebug.remote_enable=1
@@ -487,6 +491,10 @@ after the first line which should be something like:
     zend_extension="/usr/lib/php5/20090626/xdebug.so"
 
 NB - Be careful about which file is being edited as there are a few xdebug.ini files installed.
+
+Restart Apache to make sure all the xdebug is available.
+
+    # apache2ctl restart
 
 ==== Client set up ====
 
@@ -520,6 +528,10 @@ Install the xdebug package with
 And carry out some basic set up by editing the file:
 
     /etc/php5/conf.d/xdebug.ini
+
+or 
+
+    /etc/php5/conf.d/20-xdebug.ini
 
 and adding
 
