@@ -432,6 +432,30 @@ The Drush files will be pulled down to the directory /usr/local/share and then l
 
     # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
 
+=== APC ===
+
+APC should be added as this improves the performance of PHP sites.
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+    # apt-get install php-apc
+
+And then the line 
+
+; 05/11/2013 - kbailey
+apc.rfc1867 = 1
+
+was added the the file /etc/php5/apache2/php.ini and then Apache was restarted.
+
 === Xdebug ===
 
 Xdebug is not needed by the Pullpush framework - therefore it does not need to be installed.  However, we are setting up a PHP development server and it is a very useful tool.
@@ -687,4 +711,3 @@ Set up the global configuration file.  First we make a copy of the file...
     # cp /usr/local/share/pullpush/pullpush-example.conf /etc/pullpush/pullpush.conf
 
 ...and then change the configuration settings in /etc/pullpush/pullpush.conf as appropriate.
-
