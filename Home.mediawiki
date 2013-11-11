@@ -4,7 +4,7 @@ Welcome to '''PullPush''' - a web application development and deployment framewo
 
 Currently this framework has primarily been developed for Drupal 6 and Drupal 7 but other project types such as Symfony could easily be supported.
 
-This project consists of configuration instructions and scripts to manage web applications on a development server.  For further information please refer to https://github.com/SSVC/pullpush/wiki
+This project consists of configuration instructions and scripts to manage web applications on a development server.
 
 This wiki is the main source of documentation for the PullPush system.
 
