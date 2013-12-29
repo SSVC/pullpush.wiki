@@ -286,6 +286,8 @@ Then stop and then start Apache to get the setting to take effect.
 
 ===== Extra PHP packages =====
 
+====== Drush ======
+
 Extra packages may be needed for enable to Drupal sites to run and for Drush to function.  
 
 {|
@@ -302,6 +304,23 @@ Extra packages may be needed for enable to Drupal sites to run and for Drush to 
 These are the current recommended packages to install:
 
     root@server1:~# apt-get install php5-intl php5-curl php5-gd php5-mcrypt php5-cli
+
+====== APC ======
+
+Some sites (like Wordpress) seem to require APC these days.
+
+{|
+! Distribution
+! Version
+|-
+| Debian
+| All versions
+|-
+| Ubuntu
+| All versions
+|}
+
+    root@server1:~# apt-get install php-apc
 
 ===== Phpmyadmin =====
 
