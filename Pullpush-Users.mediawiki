@@ -20,7 +20,7 @@
 | align="center" | '''[[User-Manual|User Manual]]'''
 |}
 
-'''If you are using Pullpush and want to be listed here, please email kevin.bailey@ssvc.com.'''
+'''If you are using Pullpush and want to be listed here, please email kbailey@freewayprojects.com.'''
 
 {| class="wikitable"
 ! Company Name !! Pullpush usage description
