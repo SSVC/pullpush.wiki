@@ -96,7 +96,9 @@ This means that the various sites set up will respond without any further config
 
 === Ensure sudo is available ===
 
-Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to use sudo and add all developers to an admin group (usually called 'wheel' or 'sudo') which allows them to use sudo to carry out root level tasks.  Not all Linux distributions install sudo by default.
+Since developers will be working with beta, deploy and livecopy versions of the site they will need to be able to have enhanced privileges to be allowed to carry out various tasks.  The easiest way to do this is to use sudo and add all developers to an admin group (usually called 'wheel' or 'sudo') which allows them to use sudo to carry out root level tasks.  Debian and Ubuntu seem to have standardised on the name 'sudo' for this superuser group - and later in this setup we will be adding the developer accounts to this group.
+
+Not all Linux distributions install sudo by default - e.g. for Debian sudo needs to be installed.
 
 {|
 ! Distribution
