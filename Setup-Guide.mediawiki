@@ -89,11 +89,10 @@ The Pullpush framework will be setting up many copies of sites and creating vhos
 
 This means that the various sites set up will respond without any further configuration.  Site name examples are:
 
-    dev1-is-proj1.servername.lan
-    beta-pr-proj2.servername.lan
-    deploy-pr-proj2.servername.lan
-    dev2-pr-proj2.servername.lan
-    
+ * dev1-is-proj1.servername.lan
+ * beta-pr-proj2.servername.lan
+ * deploy-pr-proj2.servername.lan
+ * dev2-pr-proj2.servername.lan
 
 === Ensure sudo is available ===
 
