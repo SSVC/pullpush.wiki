@@ -118,6 +118,9 @@ To install sudo use:
 |-
 | Ubuntu
 | All versions
+|-
+| Debian
+| 7.0
 |}
 
 Ubuntu has sudo installed by default.
