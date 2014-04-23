@@ -702,11 +702,14 @@ The Pullpush files will be pulled down to the directory /usr/local/share and the
     # cd /usr/local/share
     # git clone https://github.com/SSVC/pullpush.git
 
-NB - If Github access allows Pullpush to be updated then user can push code changes after setting up some config values.
+NB - If Github access allows Pullpush to be updated then user can push code changes after setting up some config values.  Cloning would need to be carried out over SSH.  The root user would need to create a keypair and the public key would need to be uploaded to Github.  Commands would then be:
 
     # git config --global user.name "Your Name Here"
     # git config --global user.email "your_email@example.com"
     # git config --global credential.helper cache
+
+    # cd /usr/local/share
+    # git clone git@github.com:SSVC/pullpush.git
 
 After the Pullpush files have been downloaded to the server they can be made runnable by using:
 
