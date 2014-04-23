@@ -634,6 +634,8 @@ Enable users to be able to run root commands.  This is achieved by adding the us
     # adduser dev1 sudo
     # adduser dev2 sudo
 
+NB - It will probably be necessary to log out and log in again (or reboot) to get the sudo function working.
+
 Enable developers and the deploy user to be able to run MySQL commands as root.  To enable this a file should be placed in the home directories called .my.cnf with the contents as:
 
     [mysqladmin]
