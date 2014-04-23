@@ -434,10 +434,6 @@ NB - If the server has been set up according to https://github.com/freewayprojec
 
 Drush is a command line tool which can carry out a variety of tasks related specifically to Drupal such as clearing out caches and synchronising databases.
 
-Drush needs to be installed server wide so that all Pullpush scripts can access it easily.  Installing Drush can be most easily using git. Drush files should normally be installed into:
-
-    /usr/local/share/drush
-
 {|
 ! Distribution
 ! Version
@@ -449,12 +445,11 @@ Drush needs to be installed server wide so that all Pullpush scripts can access 
 | All versions
 |}
 
-The Drush files will be pulled down to the directory /usr/local/share and then links will be made in /usr/local/bin to the drush executable.
+Drush can be installed via package management.  If a newer version of drush is required then follow the instructions at the drush website.
 
-    # cd /usr/local/share
-    # git clone https://github.com/drush-ops/drush.git
+    # apt-get install drush
 
-    # ln -s /usr/local/share/drush/drush /usr/local/bin/drush
+After installing the package it may be necessary to login again to be able to run drush command line.  This can sometimes be achieved by typing 'bash' at the command line.
 
 === APC ===
 
