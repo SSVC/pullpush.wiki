@@ -327,6 +327,24 @@ Some sites (like Wordpress) seem to require APC these days.
 
     root@server1:~# apt-get install php-apc
 
+===== MySQL =====
+
+By default MySQL ships with a my.cnf file which is designed to use very little RAM.  This is a safety feature to ensure MySQL runs OK even if it has been installed on to a server with very little resources in terms of RAM available etc.
+
+Standard installs of MySQL supply alternative configuration files called:
+
+    my-medium.cnf
+    my-large.cnf
+    my-huge.cnf
+
+These files should be checked and the comments at the top of these files examined.  It may be possible to switch to a different configuration file which will make better use of the RAM available.
+
+NB - If using my-huge.cnf the line: 
+
+    user = mysql 
+
+needs to be added to the file in the mysqld section - as it is in the original my.cnf.  Otherwise the MySQL server will refuse to start.
+
 ===== Phpmyadmin =====
 
 As an aid for developers phpmyadmin could be installed.  This is purely optional but on some distributions it will pull in extra packages which will be useful.
