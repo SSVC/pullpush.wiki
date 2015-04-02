@@ -173,6 +173,10 @@ We can use the tasksel tool to install the LAMP packages.  First we are going to
     mysql-client-5.1
     root@server1:~#
 
+Then the LAMP packages were installed with:
+
+    root@server1:~# tasksel install lamp-server
+
 {|
 ! Distribution
 ! Version
